@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep the Prevention site one click away</title>
+<meta name="description" content="Save the Prevention site to your favourites and pin it to your taskbar in Edge or Chrome. Each one takes less than a minute.">
+<meta property="og:title" content="Keep the Prevention site one click away">
+<meta property="og:description" content="Save the Prevention site to your favourites and pin it to your taskbar in Edge or Chrome. Each one takes less than a minute.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://tpmcafs.github.io/nj4s-stories/one-click-away/thumb.png">
+<meta property="og:url" content="https://tpmcafs.github.io/nj4s-stories/one-click-away/">
+<style>
+:root{
+  --teal:#0F4C5C; --teal-2:#156072; --teal-soft:#E4EEF0;
+  --green:#1E8A5A; --green-soft:#E3F3EA;
+  --ink:#1F2328; --muted:#5A6570; --line:#D7DEE2; --paper:#F6F8F9; --white:#fff;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:16px}
+a{color:var(--teal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* header */
+.top{background:var(--teal);color:#fff}
+.top .wrap{padding-top:34px;padding-bottom:40px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:14px 0 14px;font-weight:700;letter-spacing:-.01em}
+.lede{max-width:640px;margin:0;color:#DCE9EC}
+.lede p{margin:0 0 8px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{appearance:none;border:0;font:inherit;font-weight:600;border-radius:8px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:#fff;color:var(--teal)}
+.btn-primary:hover{background:var(--green-soft)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.copied{font-size:14px;color:#BFE6D0;align-self:center;opacity:0;transition:opacity .2s}
+.copied.show{opacity:1}
+
+/* picker */
+.picker{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-22px auto 0;position:relative}
+.pick{background:#fff;border:2px solid transparent;border-radius:var(--r);padding:14px 16px;text-align:left;cursor:pointer;font:inherit;color:inherit;box-shadow:0 2px 10px rgba(15,76,92,.10);display:flex;gap:12px;align-items:flex-start}
+.pick:hover{border-color:var(--line)}
+.pick[aria-selected="true"]{border-color:var(--green)}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.pick b{display:block;font-size:15px;line-height:1.3}
+.pick small{color:var(--muted);font-size:13px}
+.done-badge{margin-left:auto;flex:none;font-size:12px;color:var(--green);font-weight:600;visibility:hidden}
+.pick.is-done .done-badge{visibility:visible}
+
+/* panel */
+.panel{display:none;margin:26px 0 10px;background:#fff;border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+.panel.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.steps{padding:24px 24px 20px}
+.steps h2{margin:0 0 4px;font-size:22px;color:var(--teal)}
+.steps .sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:3px;margin:0 0 14px}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;padding:6px 14px;border-radius:6px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--teal);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+ol.list{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.list li{counter-increment:s;position:relative;padding:10px 12px 10px 46px;border-radius:8px;cursor:pointer;margin-bottom:4px;border:1px solid transparent}
+ol.list li::before{content:counter(s);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;border:2px solid var(--green);color:var(--green);font-weight:700;font-size:13px;display:grid;place-items:center}
+ol.list li:hover{background:var(--paper)}
+ol.list li.active{background:var(--green-soft);border-color:#BFE0CC}
+ol.list li.active::before{background:var(--green);color:#fff}
+.tip{margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--green);background:var(--paper);font-size:14px;border-radius:0 8px 8px 0}
+.foot-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.nav{display:flex;gap:8px}
+.nav button,.mark{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
+.nav button:hover,.mark:hover{border-color:var(--teal)}
+.mark[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+kbd{font-family:inherit;font-size:.88em;background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+
+/* demo stage */
+.stage{background:linear-gradient(160deg,#E9F1F3,#F7FAFB);padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:380px;border-left:1px solid var(--line)}
+.cap{font-size:13px;color:var(--muted);text-align:center;min-height:20px}
+.win{background:#fff;border-radius:10px;box-shadow:0 8px 28px rgba(15,76,92,.16);overflow:visible;position:relative;font-size:13px}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#EEF1F3;border-radius:10px 10px 0 0}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:#C9D1D6;display:block}
+.addr{flex:1;background:#fff;border-radius:999px;padding:5px 12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.ico{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#45525C;font-size:15px;position:relative;flex:none}
+.favbar{display:flex;gap:6px;padding:5px 10px;border-bottom:1px solid var(--line);min-height:30px;align-items:center;font-size:12px;color:var(--muted)}
+.chip{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--ink)}
+.chip.new{background:var(--green-soft);border-color:#9FD2B5;opacity:0;transform:translateY(-4px);transition:.35s}
+.favbar.show .chip.new{opacity:1;transform:none}
+.sp{padding:0}
+.sphead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.logo{width:30px;height:30px;border-radius:7px;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px}
+.sphead b{font-size:15px}
+.favbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:6px;padding:4px 8px;color:var(--ink);background:none;font:inherit;font-size:12.5px;cursor:pointer;position:relative}
+.favbtn .st{font-size:15px;color:#45525C}
+.favbtn.on .st{color:var(--green)}
+.spbody{padding:14px;display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.blk{background:var(--paper);border-radius:6px;height:46px}.blk.t{height:96px;background:var(--teal-soft)}
+.ring{outline:3px solid var(--green);outline-offset:3px;border-radius:7px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{outline-color:rgba(30,138,90,.35)}}
+.menu{position:absolute;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:5px;min-width:190px;z-index:3;font-size:12.5px;display:none}
+.menu.show{display:block}
+.menu div{padding:6px 10px;border-radius:5px;display:flex;justify-content:space-between;gap:16px;color:var(--ink)}
+.menu div.hl{background:var(--green-soft);outline:2px solid var(--green)}
+.menu .sep{height:1px;background:var(--line);padding:0;margin:4px 0}
+.dlg{position:absolute;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.16);padding:12px 14px;width:240px;z-index:4;font-size:12.5px;display:none}
+.dlg.show{display:block}
+.dlg h4{margin:0 0 8px;font-size:13.5px}
+.fld{border:1px solid var(--line);border-radius:5px;padding:4px 8px;margin:3px 0 8px;color:var(--ink)}
+.fld.hl{border-color:var(--green);box-shadow:0 0 0 2px var(--green-soft)}
+.dlg .row{display:flex;justify-content:flex-end;gap:6px}
+.dlg .b{border-radius:5px;padding:3px 10px;border:1px solid var(--line)}
+.dlg .b.p{background:var(--teal);color:#fff;border-color:var(--teal)}
+.dlg .b.p.hl{outline:2px solid var(--green);outline-offset:2px}
+.task{margin-top:12px;background:#1F2A30;border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:8px;position:relative}
+.task .tb{position:relative;width:30px;height:30px;border-radius:6px;background:#33424A;display:grid;place-items:center;color:#C9D6DC;font-size:12px;font-weight:700}
+.task .tb.app{background:var(--teal);color:#fff;opacity:0;transform:scale(.6);transition:.35s}
+.task.show .tb.app{opacity:1;transform:none}
+.task .tb.app.pinned::after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:12px;height:3px;border-radius:2px;background:#7FD3A6}
+.task .menu{bottom:46px;top:auto}
+.sign{margin:22px 0 40px;color:var(--muted);font-size:15px}
+.sign p{margin:0 0 6px}
+@media (max-width:760px){
+  .picker{grid-template-columns:1fr;margin-top:-18px}
+  .panel.on{grid-template-columns:minmax(0,1fr)}
+  .stage{overflow:hidden}
+  .win .menu[data-el="menu2"]{right:120px!important}
+  .stage{border-left:0;border-top:1px solid var(--line);min-height:340px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="tag">SharePoint tip</span>
+    <h1>Keep the Prevention site one click away</h1>
+    <div class="lede">
+      <p>Hello team,</p>
+      <p>If you still go looking through your emails for the link to this site, here is a quicker way. Pick whichever suits you, or do all three. Each one takes less than a minute.</p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" id="openSite" href="https://childrensaidandfami.sharepoint.com/sites/Prevention" target="_blank" rel="noopener">Open the Prevention site ↗</a>
+      <button class="btn btn-ghost" id="copyLink" type="button">Copy the link</button>
+      <span class="copied" id="copied">Copied</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="picker" role="tablist" aria-label="Ways to keep the site handy">
+    <button class="pick" role="tab" aria-selected="true" data-p="sp" id="tab-sp"><span class="num">1</span><span><b>SharePoint favourites</b><small>Star the site once</small></span><span class="done-badge">✓ Done</span></button>
+    <button class="pick" role="tab" aria-selected="false" data-p="br" id="tab-br"><span class="num">2</span><span><b>Browser favourites</b><small>Edge or Chrome bar</small></span><span class="done-badge">✓ Done</span></button>
+    <button class="pick" role="tab" aria-selected="false" data-p="tk" id="tab-tk"><span class="num">3</span><span><b>Pin to your taskbar</b><small>Opens like Outlook or Teams</small></span><span class="done-badge">✓ Done</span></button>
+  </div>
+
+  <!-- 1. SharePoint favourites -->
+  <section class="panel on" id="p-sp" role="tabpanel" aria-labelledby="tab-sp">
+    <div class="steps">
+      <h2>Add the site to your SharePoint favourites</h2>
+      <p class="sub">Click a step to see where it is.</p>
+      <ol class="list">
+        <li>Open the Prevention site home page.</li>
+        <li>At the top right, click the star next to <strong>Add to favorites</strong>.</li>
+        <li>The star turns solid and the button changes to <strong>Added to favorites</strong>.</li>
+        <li>The site now shows in your favourites on the SharePoint start page and in the SharePoint app in Microsoft 365.</li>
+      </ol>
+      <div class="foot-row">
+        <div class="nav"><button type="button" data-prev>← Back</button><button type="button" data-next>Next →</button></div>
+        <button class="mark" type="button" aria-pressed="false">I've done this</button>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="win sp">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">childrensaidandfami.sharepoint.com/sites/Prevention</span></div>
+        <div class="sphead">
+          <span class="logo">NJ</span><b>Prevention</b>
+          <span class="favbtn" data-el="favbtn"><span class="st" data-el="star">☆</span><span data-el="favtxt">Add to favorites</span></span>
+        </div>
+        <div class="spbody"><div class="blk t"></div><div class="blk t"></div><div class="blk"></div><div class="blk"></div></div>
+        <div class="favbar" data-el="spstart" style="border-top:1px solid var(--line);border-bottom:0;display:none"><span>SharePoint start › Favourites:</span><span class="chip">Prevention ★</span></div>
+      </div>
+      <div class="cap" data-el="cap"></div>
+    </div>
+  </section>
+
+  <!-- 2. Browser favourites -->
+  <section class="panel" id="p-br" role="tabpanel" aria-labelledby="tab-br">
+    <div class="steps">
+      <h2>Add it to your browser favourites</h2>
+      <p class="sub">Works the same way in Edge and Chrome.</p>
+      <ol class="list">
+        <li>With the site open, press <kbd data-key>Ctrl</kbd> + <kbd>D</kbd>, or click the star at the right end of the address bar.</li>
+        <li>In Edge, save it to the <strong>Favorites bar</strong>. In Chrome, save it to the <strong>Bookmarks bar</strong>.</li>
+        <li>Give it a short name like <strong>NJ4S Prevention</strong> so it is easy to spot.</li>
+      </ol>
+      <p class="tip">Can't see the favourites bar? Press <kbd data-key>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>. Works in both browsers.</p>
+      <div class="foot-row">
+        <div class="nav"><button type="button" data-prev>← Back</button><button type="button" data-next>Next →</button></div>
+        <button class="mark" type="button" aria-pressed="false">I've done this</button>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="win">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">childrensaidandfami.sharepoint.com/sites/Prevention</span><span class="ico" data-el="addrstar">☆</span><span class="ico">⋯</span></div>
+        <div class="favbar" data-el="favbar"><span class="chip">Outlook</span><span class="chip">Teams</span><span class="chip new">★ NJ4S Prevention</span></div>
+        <div class="spbody"><div class="blk t"></div><div class="blk t"></div><div class="blk"></div><div class="blk"></div></div>
+        <div class="dlg" data-el="bmdlg" style="top:44px;right:10px">
+          <h4>Favorite added</h4>
+          Name<div class="fld" data-el="bmname">Prevention - Home</div>
+          Folder<div class="fld" data-el="bmfolder">Other favorites</div>
+          <div class="row"><span class="b">Remove</span><span class="b p" data-el="bmdone">Done</span></div>
+        </div>
+      </div>
+      <div class="cap" data-el="cap"></div>
+    </div>
+  </section>
+
+  <!-- 3. Taskbar -->
+  <section class="panel" id="p-tk" role="tabpanel" aria-labelledby="tab-tk">
+    <div class="steps">
+      <h2>Pin it to your taskbar</h2>
+      <p class="sub">If you are on the site every day, pin it to the taskbar at the bottom of your screen and open it the same way you open Outlook or Teams. Just pick the browser you use.</p>
+      <div class="seg" role="group" aria-label="Browser">
+        <button type="button" data-b="edge" aria-pressed="true">Microsoft Edge</button>
+        <button type="button" data-b="chrome" aria-pressed="false">Google Chrome</button>
+      </div>
+      <ol class="list" data-for="edge">
+        <li>Open the Prevention site.</li>
+        <li>Click the three dots (<strong>...</strong>) at the top right.</li>
+        <li>Go to <strong>More tools</strong>, then <strong>Pin to taskbar</strong>.</li>
+        <li>Click <strong>Pin</strong> if it asks. The site icon now sits on your taskbar.</li>
+      </ol>
+      <ol class="list" data-for="chrome" hidden>
+        <li>Open the Prevention site.</li>
+        <li>Click the three dots (<strong>⋮</strong>) at the top right.</li>
+        <li>Go to <strong>Cast, save, and share</strong>, then <strong>Install page as app</strong>.</li>
+        <li>Change the name to <strong>NJ4S Prevention</strong> and click <strong>Next</strong>, then follow the prompts to finish. The site opens in its own window.</li>
+        <li>Right-click its icon on the taskbar and choose <strong>Pin to taskbar</strong>.</li>
+      </ol>
+      <div class="foot-row">
+        <div class="nav"><button type="button" data-prev>← Back</button><button type="button" data-next>Next →</button></div>
+        <button class="mark" type="button" aria-pressed="false">I've done this</button>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="win">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">childrensaidandfami.sharepoint.com/sites/Prevention</span><span class="ico">☆</span><span class="ico" data-el="dots">⋯</span></div>
+        <div class="spbody"><div class="blk t"></div><div class="blk t"></div><div class="blk"></div><div class="blk"></div></div>
+        <div class="menu" data-el="menu1" style="top:40px;right:8px"></div>
+        <div class="menu" data-el="menu2" style="top:150px;right:205px"></div>
+        <div class="dlg" data-el="tkdlg" style="top:60px;left:50%;transform:translateX(-50%)">
+          <h4 data-el="tkdlgtitle">Pin to taskbar?</h4>
+          <div data-el="tkdlgbody"></div>
+          <div class="row"><span class="b">Cancel</span><span class="b p" data-el="tkdlgok">Pin</span></div>
+        </div>
+      </div>
+      <div class="task" data-el="task">
+        <span class="tb">⊞</span><span class="tb">Ol</span><span class="tb">Tm</span>
+        <span class="tb app" data-el="appicon">NJ</span>
+        <div class="menu" data-el="tkmenu" style="left:110px"><div>NJ4S Prevention</div><div class="sep"></div><div class="hl">Pin to taskbar</div><div>Close window</div></div>
+      </div>
+      <div class="cap" data-el="cap"></div>
+    </div>
+  </section>
+
+  <div class="sign">
+    <p>Browsers move their menus around a bit with updates, so if yours looks different, give me a shout and we will sort it out together. Any trouble, send me a message on Teams.</p>
+    <p>Tinashe</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var SITE="https://childrensaidandfami.sharepoint.com/sites/Prevention";
+  var isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+  if(isMac){document.querySelectorAll('[data-key]').forEach(function(k){k.textContent='Cmd';});}
+
+  /* storage, wrapped: may be unavailable */
+  function load(){try{return JSON.parse(localStorage.getItem('nj4s-oneclick')||'{}')}catch(e){return {}}}
+  function save(o){try{localStorage.setItem('nj4s-oneclick',JSON.stringify(o))}catch(e){}}
+  var doneState=load();
+
+  /* copy link */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var c=document.getElementById('copied');
+    function ok(){c.classList.add('show');setTimeout(function(){c.classList.remove('show')},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(SITE).then(ok,fallback)}else fallback();
+    function fallback(){var t=document.createElement('textarea');t.value=SITE;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(t)}
+  });
+
+  function $(root,name){return root.querySelector('[data-el="'+name+'"]')}
+
+  /* demo renderers: each takes (stage, stepIndex) */
+  var demos={
+    sp:function(s,i){
+      var btn=$(s,'favbtn'),star=$(s,'star'),txt=$(s,'favtxt'),start=$(s,'spstart');
+      var on=i>=2;
+      btn.classList.toggle('on',on);star.textContent=on?'★':'☆';txt.textContent=on?'Added to favorites':'Add to favorites';
+      btn.classList.toggle('ring',i===1||i===2);
+      start.style.display=i===3?'flex':'none';
+      return ['This is the Prevention site home page.','The star is at the top right of the page, under the address bar.','Solid star, and the label now reads Added to favorites.','You will find it under Favourites on the SharePoint start page.'][i];
+    },
+    br:function(s,i){
+      var star=$(s,'addrstar'),dlg=$(s,'bmdlg'),name=$(s,'bmname'),folder=$(s,'bmfolder'),bar=$(s,'favbar'),done=$(s,'bmdone');
+      star.classList.toggle('ring',i===0);
+      dlg.classList.toggle('show',i>=1&&i<=2);
+      folder.textContent=i>=1?'Favorites bar':'Other favorites';folder.classList.toggle('hl',i===1);
+      name.textContent=i>=2?'NJ4S Prevention':'Prevention - Home';name.classList.toggle('hl',i===2);
+      done.classList.toggle('hl',i===2);
+      bar.classList.toggle('show',i===3);
+      return ['Press '+(isMac?'Cmd':'Ctrl')+' + D, or click this star.','Pick the Favorites bar (Bookmarks bar in Chrome).','Short name, then Done.','There it is, on the bar under the address.'][i];
+    },
+    tk:function(s,i,b){
+      var dots=$(s,'dots'),m1=$(s,'menu1'),m2=$(s,'menu2'),dlg=$(s,'tkdlg'),task=$(s,'task'),app=$(s,'appicon'),tkm=$(s,'tkmenu');
+      var title=$(s,'tkdlgtitle'),body=$(s,'tkdlgbody'),okb=$(s,'tkdlgok');
+      [m1,m2,dlg,tkm].forEach(function(x){x.classList.remove('show')});
+      dots.textContent=b==='chrome'?'⋮':'⋯';
+      dots.classList.toggle('ring',i===1);
+      task.classList.remove('show');app.classList.remove('pinned');okb.classList.remove('hl');
+      if(b==='edge'){
+        m1.innerHTML='<div>New tab</div><div>Favorites</div><div>History</div><div class="sep"></div><div'+(i===2?' class="hl"':'')+'>More tools<span>›</span></div><div>Settings</div>';
+        m2.innerHTML='<div>Save page as</div><div class="hl">Pin to taskbar</div><div>Pin to Start</div><div>Developer tools</div>';
+        if(i===2){m1.classList.add('show');m2.classList.add('show')}
+        if(i===3){title.textContent='Pin to taskbar?';body.innerHTML='Name<div class="fld">Prevention - Home</div>';okb.textContent='Pin';okb.classList.add('hl');dlg.classList.add('show');task.classList.add('show');app.classList.add('pinned')}
+        return ['Start on the Prevention site.','The three dots sit at the top right of Edge.','More tools, then Pin to taskbar.','Click Pin and the icon lands on your taskbar.'][i];
+      } else {
+        m1.innerHTML='<div>New tab</div><div>Bookmarks and lists</div><div>History</div><div class="sep"></div><div'+(i===2?' class="hl"':'')+'>Cast, save, and share<span>›</span></div><div>Settings</div>';
+        m2.innerHTML='<div class="hl">Install page as app…</div><div>Create QR code</div><div>Save page as…</div>';
+        if(i===2){m1.classList.add('show');m2.classList.add('show')}
+        if(i===3){title.textContent='Install this page as an app';body.innerHTML='Name<div class="fld hl">NJ4S Prevention</div>';okb.textContent='Next';okb.classList.add('hl');dlg.classList.add('show')}
+        if(i===4){task.classList.add('show');tkm.classList.add('show');app.classList.add('pinned')}
+        return ['Start on the Prevention site.','The three dots (⋮) sit at the top right of Chrome.','Cast, save, and share, then Install page as app.','Name it NJ4S Prevention and click Next.','Right-click the new icon and choose Pin to taskbar.'][i];
+      }
+    }
+  };
+
+  document.querySelectorAll('.panel').forEach(function(panel){
+    var key=panel.id.slice(2),stage=panel.querySelector('.stage'),cap=$(stage,'cap');
+    var browser='edge',idx=0;
+    function list(){return panel.querySelector('ol.list:not([hidden])')}
+    function render(){
+      var items=list().querySelectorAll('li');
+      if(idx>=items.length)idx=items.length-1;
+      items.forEach(function(li,n){li.classList.toggle('active',n===idx)});
+      cap.textContent=demos[key](stage,idx,browser)||'';
+      panel.querySelector('[data-prev]').disabled=idx===0;
+      panel.querySelector('[data-next]').disabled=idx===items.length-1;
+    }
+    panel.querySelectorAll('ol.list').forEach(function(ol){
+      ol.querySelectorAll('li').forEach(function(li,n){li.addEventListener('click',function(){idx=n;render()})});
+    });
+    panel.querySelector('[data-prev]').addEventListener('click',function(){if(idx>0){idx--;render()}});
+    panel.querySelector('[data-next]').addEventListener('click',function(){idx++;render()});
+    panel.querySelectorAll('.seg button').forEach(function(b){
+      b.addEventListener('click',function(){
+        browser=b.dataset.b;
+        panel.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+        panel.querySelectorAll('ol.list').forEach(function(ol){ol.hidden=ol.dataset.for!==browser});
+        idx=0;render();
+      });
+    });
+    var mark=panel.querySelector('.mark'),tab=document.getElementById('tab-'+key);
+    function paintDone(){var d=!!doneState[key];mark.setAttribute('aria-pressed',d);mark.textContent=d?'✓ Done':"I've done this";tab.classList.toggle('is-done',d)}
+    mark.addEventListener('click',function(){doneState[key]=!doneState[key];save(doneState);paintDone()});
+    paintDone();render();
+  });
+
+  /* tabs */
+  var tabs=document.querySelectorAll('.pick');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t.dataset.p)});
+  })});
+})();
+</script>
+</body>
+</html>
