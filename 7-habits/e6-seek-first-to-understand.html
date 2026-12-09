@@ -244,6 +244,25 @@ body.noedge .edge{display:none}
 .eye{transition:transform .25s ease-out;transform-box:fill-box;transform-origin:center}
 
 .manage{position:absolute;top:840px;left:50%;transform:translateX(-50%);padding:18px 34px;border:2px solid rgba(234,244,246,.4);border-radius:999px;font:700 18px var(--head);letter-spacing:.24em;color:rgba(234,244,246,.6)}
+/* presenters: edit names on the slide */
+.s-profiles .manage{cursor:pointer;z-index:3;transition:color .3s,border-color .3s,background .3s}
+.s-profiles.editing .manage{color:#03111D;background:#fff;border-color:#fff}
+.profiles[data-n="4"]{gap:70px}
+.profiles[data-n="4"] .prof .face{width:230px;height:230px}
+.s-profiles.editing .prof{cursor:default}
+.s-profiles.editing .prof span{min-width:200px;padding:6px 16px;border-radius:12px;border:2px dashed rgba(234,244,246,.45);color:#fff;text-align:center;outline:none;cursor:text}
+.s-profiles.editing .prof span:focus{border-style:solid;border-color:#7fd3da;background:rgba(127,211,218,.12)}
+.s-profiles.editing .prof .bubble{display:none}
+.prof{position:relative}
+.pdel{position:absolute;right:6px;top:6px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font:700 40px/1 var(--body);box-shadow:0 10px 24px rgba(0,0,0,.45);cursor:pointer}
+.padd{display:flex;flex-direction:column;align-items:center;gap:26px}
+.padd .pface{width:260px;height:260px;border-radius:50%;display:grid;place-items:center;border:4px dashed rgba(234,244,246,.4);font:300 120px/1 var(--body);color:rgba(234,244,246,.7);transition:transform .5s var(--spring),border-color .3s}
+.padd:hover .pface{transform:scale(1.05);border-color:#fff}
+.padd span{font:500 34px var(--body);color:var(--mist)}
+.profiles[data-n="3"] .padd .pface,.profiles[data-n="4"] .padd .pface{width:230px;height:230px}
+.profiles[data-n="5"]{gap:44px}
+.profiles[data-n="5"] .prof .face{width:200px;height:200px}
+.profiles[data-n="5"] .prof span{font-size:28px}
 
 /* ---------------- 3 home ---------------- */
 .s-home video,.s-home .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -3084,12 +3103,44 @@ byId.sting.el.addEventListener("click", () => { if (cur === 0 && started) next()
 
 /* ---------------- 2 profiles: friendly face (blink, smile, tilt, look) ---------------- */
 H.profiles = { next() { go(byId[EPCFG.afterProfiles].i, { mode: "iris", at: { x: 960, y: 530 } }); return true; } };
-$$(".prof").forEach((p) => p.addEventListener("click", () => {
-  presenter = { who: p.dataset.who, col: p.dataset.col }; setAvatar();
-  $$(".prof").forEach((q) => q.classList.toggle("hot", q === p));
-  toast(`Presenting: ${presenter.who}`);
-  go(byId[EPCFG.afterProfiles].i, { mode: "iris", at: centerOf($(".face", p)) });
-}));
+/* who is presenting: 1 to 5 people, names editable on the slide (MANAGE PROFILES), remembered on this device and shared by every episode */
+const PCOLS = ["#18A0AE", "#FF6B5B", "#F1DFC0", "#9B7BFF", "#5AA2F8"], PHI = ["Hi there!", "Hey!", "Hi!", "Hello!", "Hiya!"], PMAX = 5, PKEY = "hp-presenters", PCUR = "hp-presenter-current";
+const PEP = typeof EPCFG !== "undefined" && EPCFG.code ? "hp-presenters-" + EPCFG.code : "";
+let PEOPLE = $$(".prof").map((p) => ({ who: p.dataset.who, col: p.dataset.col, hi: ($(".bubble", p) || {}).textContent || "Hi!" }));
+try { const sv = JSON.parse(localStorage.getItem(PKEY) || (PEP && localStorage.getItem(PEP)) || "null"); if (Array.isArray(sv) && sv.length) PEOPLE = sv.slice(0, PMAX); } catch (e) {}
+const savePeople = () => { try { localStorage.setItem(PKEY, JSON.stringify(PEOPLE)); } catch (e) {} };
+const PS = byId.profiles.el, PBOX = $(".profiles", PS), MAN = $(".manage", PS);
+function bindProf(p) {
+  const f = $(".face", p);
+  const happy = () => { f.classList.remove("happy"); void f.offsetWidth; f.classList.add("happy"); clearTimeout(f._h); f._h = setTimeout(() => f.classList.remove("happy"), 1600); };
+  p.addEventListener("pointerenter", happy); p.addEventListener("pointerdown", happy);
+  p.addEventListener("click", (e) => {
+    if (PS.classList.contains("editing")) { if (e.target.closest(".pdel")) { e.stopPropagation(); readNames(); PEOPLE.splice(+p.dataset.i, 1); drawProfs(true); SFX.whoosh(); } return; }
+    presenter = { who: p.dataset.who, col: p.dataset.col }; setAvatar(); try { localStorage.setItem(PCUR, JSON.stringify(presenter)); } catch (e) {}
+    $$(".prof").forEach((q) => q.classList.toggle("hot", q === p));
+    toast(`Presenting: ${presenter.who}`);
+    go(byId[EPCFG.afterProfiles].i, { mode: "iris", at: centerOf($(".face", p)) });
+  });
+}
+function readNames() { $$(".prof span", PBOX).forEach((sp, i) => { const t = sp.textContent.replace(/\s+/g, " ").trim(); if (PEOPLE[i]) PEOPLE[i].who = t || PEOPLE[i].who; }); }
+function drawProfs(edit) {
+  PBOX.innerHTML = PEOPLE.map((q, i) => `<button class="prof" data-i="${i}" data-who="${q.who.replace(/"/g, "&quot;")}" data-col="${q.col}"><div class="face"></div><span${edit ? ' contenteditable="true" spellcheck="false"' : ""}></span><i class="bubble"></i>${edit && PEOPLE.length > 1 ? '<b class="pdel" title="Remove">×</b>' : ""}</button>`).join("") + (edit && PEOPLE.length < PMAX ? '<button class="padd"><div class="pface">+</div><span>Add</span></button>' : "");
+  $$(".prof", PBOX).forEach((p, i) => { $("span", p).textContent = PEOPLE[i].who; $(".bubble", p).textContent = PEOPLE[i].hi || "Hi!"; $(".face", p).innerHTML = face(PEOPLE[i].col); bindProf(p); });
+  $$(".prof span[contenteditable]", PBOX).forEach((sp) => { sp.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); sp.blur(); } }); sp.addEventListener("click", (e) => e.stopPropagation()); });
+  const ad = $(".padd", PBOX);
+  if (ad) ad.addEventListener("click", (e) => { e.stopPropagation(); readNames(); const used = PEOPLE.map((q) => q.col); PEOPLE.push({ who: "Name", col: PCOLS.find((c) => !used.includes(c)) || PCOLS[PEOPLE.length % PCOLS.length], hi: PHI[PEOPLE.length % PHI.length] }); drawProfs(true); const sp = $$(".prof span", PBOX).pop(); sp.focus(); document.getSelection().selectAllChildren(sp); SFX.pop(); });
+  PBOX.dataset.n = PEOPLE.length;
+}
+MAN.setAttribute("role", "button");
+MAN.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (PS.classList.toggle("editing")) { MAN.textContent = "DONE"; drawProfs(true); toast("Tap a name to change it · + to add · × to remove"); }
+  else { readNames(); savePeople(); MAN.textContent = "MANAGE PROFILES"; drawProfs(false); toast(PEOPLE.length === 1 ? "1 presenter" : PEOPLE.length + " presenters"); }
+});
+drawProfs(false);
+try { const c = JSON.parse(localStorage.getItem(PCUR) || "null"); if (c && PEOPLE.some((q) => q.who === c.who)) presenter = { who: c.who, col: c.col }; } catch (e) {}
+if (!PEOPLE.some((q) => q.who === presenter.who)) presenter = { who: PEOPLE[0].who, col: PEOPLE[0].col };
+setAvatar();
 addEventListener("pointermove", (e) => {
   if (!onSlide("profiles")) return;
   $$(".prof .face").forEach((f) => {
@@ -3112,11 +3163,6 @@ function faceMood(f, cls, ms) { f.classList.add(cls); setTimeout(() => f.classLi
     else faceMood(f, "blush", 1600);
   });
 })();
-$$(".prof").forEach((p) => {
-  const f = $(".face", p);
-  const happy = () => { f.classList.remove("happy"); void f.offsetWidth; f.classList.add("happy"); clearTimeout(f._h); f._h = setTimeout(() => f.classList.remove("happy"), 1600); };
-  p.addEventListener("pointerenter", happy); p.addEventListener("pointerdown", happy);
-});
 
 /* ---------------- 4 home ---------------- */
 H.home = {
