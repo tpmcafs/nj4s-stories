@@ -246,6 +246,91 @@ body{background:#0E3B5C;background:radial-gradient(ellipse at 50% 60%,#15527F 0%
 .acct{line-height:1.1}
 .acct .bar i{height:13px}
 .panel .note{font-size:18px}
+:root{--spring:cubic-bezier(.34,1.56,.64,1)}
+/* Kai and Milo (same art as the E5 deck) */
+.kid{position:absolute;left:0;top:0;width:300px;height:440px;z-index:2}
+.kid svg{position:absolute;left:0;top:0;width:300px;height:440px;overflow:visible}
+.kid.m svg{transform:scaleX(-1)}
+.kid .all,.kid .hd,.kid .aF,.kid .aB,.kid .mo,.kid .eyes,.kid .pu,.kid .wv{transform-box:view-box}
+.kid .all{transform-origin:150px 425px;animation:kbreathe 3.2s ease-in-out infinite}
+@keyframes kbreathe{50%{transform:translateY(-3px) scaleY(1.012)}}
+.kid .hd{transform-origin:150px 230px;transition:transform .45s var(--spring)}
+.kid .aF{transform-origin:205px 252px;transition:transform .4s var(--spring)}
+.kid .aB{transform-origin:95px 252px;transition:transform .4s var(--spring)}
+.kid .br path{transform-box:fill-box;transform-origin:center;transition:transform .3s var(--spring)}
+.kid .eyes{transform-origin:150px 148px;animation:kblink 4.6s infinite}
+.kid.m .eyes{animation-delay:1.7s}
+@keyframes kblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.kid .pu{transition:transform .35s}
+.kid .mo{transform-origin:150px 180px;transform:scaleY(0);transition:transform .2s}
+.kid .ms,.kid .mf,.kid .fl,.kid .wv{transition:opacity .25s}
+.kid .mf,.kid .fl,.kid .wv{opacity:0}
+.kid.talk .ms,.kid.yell .ms,.kid.huff .ms,.kid.happy .ms{opacity:0}
+.kid.talk .mo{animation:kjaw .24s ease-in-out infinite alternate}
+.kid.talk .aF{animation:kexplain 1.5s ease-in-out infinite}
+@keyframes kjaw{from{transform:scaleY(.2)}to{transform:scaleY(.95)}}
+@keyframes kexplain{0%,100%{transform:rotate(-32deg)}50%{transform:rotate(-58deg)}}
+.kid.yell .mo{animation:kjaw .13s linear infinite alternate}
+.kid.yell .all{animation:kshake .11s linear infinite}
+@keyframes kshake{0%{transform:translate(-4px,0) rotate(-1.2deg)}50%{transform:translate(4px,-3px) rotate(1.2deg)}100%{transform:translate(-2px,1px)}}
+.kid.yell .aF{animation:kwave .28s ease-in-out infinite alternate}
+.kid.yell .aB{animation:kwaveb .33s ease-in-out infinite alternate}
+@keyframes kwave{from{transform:rotate(-55deg)}to{transform:rotate(-110deg)}}
+@keyframes kwaveb{from{transform:rotate(35deg)}to{transform:rotate(90deg)}}
+.kid.yell .hd{transform:translateX(10px) rotate(7deg)}
+.kid.yell .fl{opacity:.3}
+.kid.yell .br .l,.kid.huff .br .l{transform:translateY(5px) rotate(22deg)}
+.kid.yell .br .r,.kid.huff .br .r{transform:translateY(5px) rotate(-22deg)}
+.kid.huff .mf{opacity:1}
+.kid.huff .aF{transform:rotate(58deg)}.kid.huff .aB{transform:rotate(-58deg)}
+.kid.huff .hd{transform:rotate(-14deg) translateY(-4px)}
+.kid.huff .pu{transform:translate(-9px,-4px)}
+.kid.listen .hd{animation:knod 1.4s ease-in-out infinite}
+@keyframes knod{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-8deg) translateY(7px)}}
+.kid.listen .br path{transform:translateY(-6px)}
+.kid.listen .wv{opacity:1;animation:kwv 1.2s ease-in-out infinite}
+@keyframes kwv{50%{opacity:.35}}
+.kid.happy .all{animation:khop .55s ease-in-out infinite}
+@keyframes khop{50%{transform:translateY(-16px)}}
+.kid .mg{opacity:0;transition:opacity .25s}.kid.happy .mg{opacity:1}
+.kid.happy .aF{transform:rotate(-150deg)}.kid.happy .aB{transform:rotate(150deg)}
+.kid.happy .br path{transform:translateY(-6px)}
+.kid.sad .ms{opacity:0}.kid.sad .mf{opacity:1}.kid.sad .hd{transform:rotate(9deg) translateY(8px)}.kid.sad .aF{transform:rotate(8deg)}.kid.sad .aB{transform:rotate(-8deg)}
+/* Thursday 8:30 p.m. epilogue */
+.epi{position:relative;height:430px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#123a5e 0%,#0b2742 64%,#3a2a1e 64%,#2b1f16 100%)}
+.epi .tv{position:absolute;left:50%;top:30px;width:300px;height:178px;transform:translateX(-50%);border-radius:12px;background:#05101b;border:8px solid #1d2b36;box-shadow:0 0 70px rgba(90,162,248,.4);animation:tvglow 2.4s ease-in-out infinite}
+@keyframes tvglow{50%{box-shadow:0 0 100px rgba(90,162,248,.6)}}
+.epi .tv::after{content:"";position:absolute;left:50%;bottom:-30px;width:80px;height:22px;transform:translateX(-50%);background:#1d2b36;border-radius:0 0 8px 8px}
+.scr{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;overflow:hidden;border-radius:4px}
+.scr.game{background:radial-gradient(ellipse at 50% 120%,#e0a530 0 30%,#1f6f3a 31%,#14532b)}
+.scr.game b{font-size:22px}.scr.game em{font-style:normal;font-size:34px;color:#fff}
+.scr .live{position:absolute;left:10px;top:8px;padding:2px 8px;border-radius:4px;background:var(--red);font-size:11px;animation:blink 1s steps(2) infinite}
+.scr.show{background:radial-gradient(circle at 30% 30%,#b98cff,#4b2a8a 60%,#22124a)}
+.scr.show b{font-size:22px;line-height:1.1}
+.scr.flick{animation:flick 1.6s steps(1) infinite}
+@keyframes flick{0%{opacity:1}50%{opacity:0}}
+.epi .couch{position:absolute;left:50%;bottom:52px;width:470px;height:112px;transform:translateX(-50%);border-radius:28px 28px 10px 10px;background:linear-gradient(180deg,#d4574a,#9a3329)}
+.epi .couch::before{content:"";position:absolute;left:-22px;right:-22px;bottom:-8px;height:62px;border-radius:20px;background:linear-gradient(180deg,#c0473a,#82281f)}
+.epi .kw{position:absolute;bottom:18px;width:180px;height:264px;z-index:2}
+.epi .kw .kid{transform:scale(.6);transform-origin:0 0}
+.epi .tab{position:absolute;right:46px;bottom:150px;width:84px;height:58px;border-radius:8px;border:4px solid #1d2b36;background:#05101b;z-index:3;box-shadow:0 0 30px rgba(185,140,255,.6);animation:fbob 2s ease-in-out infinite}
+@keyframes fbob{50%{transform:translateY(-6px)}}
+.epi .tab .scr b{font-size:10px}
+.epi .cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:cfall linear infinite;z-index:4}
+@keyframes cfall{to{transform:translateY(470px) rotate(540deg)}}
+.epi .stamp{position:absolute;right:16px;top:16px;z-index:5;padding:6px 14px;border-radius:8px;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.04em;text-transform:uppercase;transform:rotate(6deg);animation:pop .6s .4s ease-out both}
+.epi .stamp.w{background:var(--good);color:#03111D}.epi .stamp.l{background:var(--bad);color:#03111D}
+/* statement */
+.acct .bar i.gain{background:var(--gold);animation:cellIn .45s var(--spring) both;animation-delay:var(--dl)}
+@keyframes cellIn{from{transform:scaleY(0);background:#fff}to{transform:none}}
+.acct .bar i.lost{animation:cellOut .7s ease both;animation-delay:var(--dl)}
+@keyframes cellOut{from{background:var(--bad)}to{background:var(--panel-2)}}
+.acct .d{opacity:0;animation:pop .5s ease-out both;animation-delay:var(--dl)}
+.bigsum{font-family:var(--display);font-weight:700;font-size:58px;line-height:1;letter-spacing:.02em}
+.bigsum .arr{color:var(--muted);font-size:40px;margin:0 10px}
+.bigsum .to{color:var(--gold)}
+.slim{display:grid;gap:6px;font-size:16px;color:var(--muted)}
+.slim b{color:var(--fg)}
 </style>
 <div class="app">
   <header class="hud">
@@ -507,7 +592,8 @@ const NEEDS = {
 
 const PBA_MAP = {'“I was wrong. I\'m sorry.':'+honest', '“Sorry if you were offended.”':'-honest', 'Fix it. Five minutes':'+promise', 'Act like you forgot':'-honest',
   'That\'s awesome. I\'m happy for you':'+kind', '“Must be nice.”':'-gentle', 'Hide your score':'-gentle', 'Ask Sam: “How did you study':'+talent', '“Fine. Whatever. Take it.”':'-gentle'};
-const STEPS = ['title','carry','scene','d0','d1','d2','d3','d4','needs','d5','d6','end'];
+const STEPS = ['title','carry','scene','d0','d1','d2','d3','d4','needs','d5','epi','d6','end'];
+const WI = DS.findIndex(d => d.workshop);
 const fresh = () => ({screen:'title', poster:HF.freshPoster(), rba:null, start:null, di:0, hist:[], last:null, mind:null, ww:null});
 let state = fresh(), stack = [], confirmRestart = false;
 const timer = HF.Timer(paintTimer);
@@ -525,6 +611,12 @@ function startRBA(p){
 function save(){ S.save({state, stack}); }
 function snap(){ stack.push(JSON.stringify(state)); if(stack.length > 150) stack.shift(); }
 function back(){ if(!stack.length) return; state = JSON.parse(stack.pop()); go(); }
+function rewindWS(){
+  for(let i = stack.length - 1; i >= 0; i--){
+    const st = JSON.parse(stack[i]);
+    if(st.screen === 'decide' && st.di === WI){ stack = stack.slice(0, i); state = st; HF.sfx.whoosh(); return go(); }
+  }
+}
 function go(){ timer.stop(); confirmRestart = false; save(); render(); document.getElementById('main').scrollTop = 0; }
 function to(sc){ snap(); state.screen = sc; go(); }
 const optsFor = (d, s) => { const list = d.o(s); return HF.order(DS.indexOf(d) + 21, list.length).map(i => list[i]); };
@@ -550,10 +642,12 @@ function next(){
   if(s.screen === 'reveal'){
     snap();
     if(DS[s.di].war){ s.screen = 'needs'; return go(); }
+    if(DS[s.di].workshop){ s.screen = 'epi'; return go(); }
     if(s.di < DS.length - 1){ s.di++; s.screen = 'decide'; } else s.screen = 'end';
     return go();
   }
   if(s.screen === 'needs'){ snap(); s.di++; s.screen = 'decide'; return go(); }
+  if(s.screen === 'epi'){ snap(); s.di++; s.screen = 'decide'; return go(); }
 }
 
 const nextBtn = (label, dis) => `<div class="btns"><button class="btn primary big" data-act="next"${dis ? ' disabled' : ''}>${label} →</button></div>`;
@@ -568,6 +662,71 @@ function rbaHTML(hit){
 function squadNow(){
   const s = state; const tot = WHO.reduce((a, w) => a + s.rba[w], 0), st = WHO.reduce((a, w) => a + s.start[w], 0);
   return clamp(P().s + Math.round((tot - st) / 4));
+}
+const kid = (skin, hair, shirt, dark, curly) => `<svg viewBox="0 0 300 440"><g class="all">
+    <ellipse cx="150" cy="428" rx="96" ry="11" fill="rgba(0,0,0,.28)"/>
+    <rect x="112" y="350" width="32" height="66" rx="15" fill="#12304d"/><rect x="156" y="350" width="32" height="66" rx="15" fill="#12304d"/>
+    <ellipse cx="124" cy="417" rx="25" ry="12" fill="#EAF4F6"/><ellipse cx="178" cy="417" rx="25" ry="12" fill="#EAF4F6"/>
+    <rect x="138" y="212" width="24" height="24" fill="${skin}"/>
+    <rect x="82" y="226" width="136" height="142" rx="48" fill="${shirt}"/>
+    <path d="M112 320h76v24a14 14 0 0 1-14 14h-48a14 14 0 0 1-14-14z" fill="${dark}" opacity=".45"/>
+    <path d="M140 236v34M160 236v34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <g class="aB"><path d="M95 252L88 338" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><circle cx="88" cy="346" r="16" fill="${skin}"/></g>
+    <g class="aF"><path d="M205 252L212 338" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><circle cx="212" cy="346" r="16" fill="${skin}"/></g>
+    <g class="hd">
+      <circle cx="76" cy="156" r="15" fill="${skin}"/><circle cx="224" cy="156" r="15" fill="${skin}"/>
+      <circle cx="150" cy="150" r="76" fill="${skin}"/>
+      <circle class="fl" cx="150" cy="160" r="70" fill="#ff3b2f"/>
+      ${curly ? `<g fill="${hair}"><circle cx="92" cy="112" r="30"/><circle cx="120" cy="86" r="32"/><circle cx="156" cy="78" r="33"/><circle cx="190" cy="90" r="31"/><circle cx="214" cy="118" r="24"/><circle cx="80" cy="138" r="18"/><circle cx="222" cy="140" r="14"/></g>`
+              : `<path d="M73 152C66 84 116 60 160 64c46 4 72 34 66 88-12-30-34-46-70-46-20 0-30 10-44 18-14 8-26 14-39 28z" fill="${hair}"/>`}
+      <g class="eyes"><ellipse cx="125" cy="148" rx="14" ry="15" fill="#fff"/><ellipse cx="175" cy="148" rx="14" ry="15" fill="#fff"/>
+        <g class="pu"><circle cx="130" cy="150" r="8" fill="#0A2E4F"/><circle cx="180" cy="150" r="8" fill="#0A2E4F"/><circle cx="133" cy="147" r="2.6" fill="#fff"/><circle cx="183" cy="147" r="2.6" fill="#fff"/></g></g>
+      <g class="br" stroke="${hair}" stroke-width="7" stroke-linecap="round"><path class="l" d="M110 120l28-5"/><path class="r" d="M162 115l28 5"/></g>
+      <circle cx="106" cy="177" r="11" fill="#FF6B5B" opacity=".22"/><circle cx="194" cy="177" r="11" fill="#FF6B5B" opacity=".22"/>
+      <path class="ms" d="M132 181q18 16 36 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path class="mf" d="M134 193q16-12 32 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path class="mg" d="M124 176h52q-3 30-26 30t-26-30z" fill="#4a1712"/><path class="mg" d="M136 196q14-9 28 0q-14 10-28 0z" fill="#e46a6a"/><g class="mo"><ellipse cx="150" cy="188" rx="18" ry="14" fill="#4a1712"/><ellipse cx="150" cy="196" rx="10" ry="5" fill="#e46a6a"/></g>
+      <g class="wv" stroke="#7fd3da" stroke-width="5" fill="none" stroke-linecap="round"><path d="M244 140q8 16 0 32"/><path d="M258 130q14 26 0 52"/></g>
+    </g></g></svg>`;
+const KAI = kid("#8D5A3B", "#1b1410", "#18A0AE", "#0f7f8b", true), MILO = kid("#E2B48C", "#4a2c1a", "#FF6B5B", "#d94f40", false);
+const kidAt = (w, pose, left) => `<div class="kw" style="left:${left}px"><div class="kid ${w}${pose ? ' ' + pose : ''}">${w === 'k' ? KAI : MILO}</div></div>`;
+function wsPlan(s){
+  const h = [...s.hist].reverse().find(x => x.di === WI); const t = h ? h.t : '';
+  return t.includes('phone app') ? 'A' : t.includes('tablet') ? 'D' : t.includes('coin') ? 'coin' : 'switch';
+}
+const EPI = {
+  A:{ww:true, tv:'game', k:['happy', 120], m:['happy', 330], title:'Both of them won', text:'Milo saw every minute of the premiere. Now Kai has the TV for the 4th quarter, and Milo is cheering right next to him.'},
+  D:{ww:true, tv:'game', tab:true, k:['happy', 120], m:['happy', 380], title:'Both of them won', text:'Milo watched the premiere on the kitchen tablet. Kai got the big screen. Tomorrow night Kai does the dishes, and Milo is still grinning about it.'},
+  coin:{ww:false, tv:'game', k:['', 150], m:['sad', 420], title:'Kai won. Milo didn’t.', text:'Kai won the coin flip. Milo missed the premiere, and tomorrow everyone at lunch will talk about it. Luck isn’t a win-win.'},
+  'switch':{ww:false, tv:'flick', k:['huff', 120], m:['huff', 400], title:'Nobody really won', text:'Click. Every 15 minutes they switched. Kai missed the big finish and Milo missed the big twist. Both lost a little.'}
+};
+function tvHTML(kind){
+  const game = `<div class="scr game"><span class="live">Live</span><b>4th quarter</b><em>88 : 86</em></div>`;
+  const show = `<div class="scr show"><b>Season<br>premiere</b></div>`;
+  return kind === 'flick' ? game + show.replace('scr show', 'scr show flick') : game;
+}
+function epiHTML(e){
+  const cf = e.ww ? `<div class="cf">${Array.from({length:22}, (_, i) => `<i style="left:${(i * 47) % 100}%;background:${['#F1DFC0','#2CBCC8','#FF6B5B','#ffb84d','#b98cff'][i % 5]};animation-duration:${2.4 + (i % 5) * .5}s;animation-delay:${(i % 7) * .35}s"></i>`).join('')}</div>` : '';
+  return `<div class="epi">${cf}<div class="tv">${tvHTML(e.tv)}</div><div class="couch"></div>${kidAt('k', e.k[0], e.k[1])}${kidAt('m', e.m[0], e.m[1])}${e.tab ? `<div class="tab"><div class="scr show"><b>Premiere</b></div></div>` : ''}<span class="stamp ${e.ww ? 'w' : 'l'}">${e.ww ? 'Win-Win' : 'No win-win'}</span></div>`;
+}
+function rbaAnim(){
+  const s = state;
+  return `<div class="panel rba"><h4>Kai's Relationship Bank Accounts · start → now</h4>${WHO.map((w, wi) => {
+    const a = s.start[w], b = s.rba[w], d = b - a, base = wi * 0.35 + 0.6;
+    const cells = Array.from({length:10}, (_, i) => {
+      if(i < Math.min(a, b)) return '<i class="on"></i>';
+      if(i >= a && i < b) return `<i class="gain" style="--dl:${(base + (i - a) * 0.09).toFixed(2)}s"></i>`;
+      if(i >= b && i < a) return `<i class="lost" style="--dl:${(base + (a - i) * 0.09).toFixed(2)}s"></i>`;
+      return '<i></i>';
+    }).join('');
+    return `<div class="acct${b <= 3 ? ' low' : ''}"><span class="who">${w}</span><div class="bar">${cells}</div><span class="v">${b}${d ? ` <span class="d" style="--dl:${(base + 0.4).toFixed(2)}s;color:${d > 0 ? 'var(--gold)' : 'var(--bad)'}">${d > 0 ? '+' : '−'}${Math.abs(d)}</span>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+function countUp(){
+  const el = document.getElementById('cnt'); if(!el) return;
+  const a = Number(el.dataset.from), b = Number(el.dataset.to), t0 = performance.now(), dur = 2200;
+  const f = now => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(a + (b - a) * (1 - Math.pow(1 - k, 3))); if(k < 1) requestAnimationFrame(f); else if(b > a) HF.sfx.unlock(); };
+  requestAnimationFrame(f);
 }
 function mindHTML(on){ return `<div class="mind">${['WL','LW','LL','WW'].map(k => `<div class="${MIND[k].cls}${on === k ? ' on' : ''}"><b>${MIND[k].name}</b><span>${MIND[k].nick}</span></div>`).join('')}</div>`; }
 
@@ -592,7 +751,7 @@ function render(){
       </div>
       <div class="panel">
         <h4>How to play</h4>
-        <ol><li>Push pause: 10 seconds of silent thinking.</li><li>3, 2, 1: everyone shows 1 to 4 fingers.</li><li>Click the most popular choice. Listen for the cha-ching.</li></ol>
+        <ol><li>Push pause: 10 seconds of silent thinking.</li><li>3, 2, 1: everyone shows 1 to 4 fingers.</li><li>Click the most popular choice. Did Kai make a deposit or a withdrawal?</li></ol>
         <h4>The six deposits</h4>
         <p class="note">Keep promises · Small acts of kindness · Be loyal · Listen · Apologize · Set clear expectations</p>
       </div></div></section>`;
@@ -631,7 +790,7 @@ function render(){
   else if(s.screen === 'reveal'){
     const l = s.last, d = DS[l.di];
     const sum = Object.values(l.fx).reduce((a, b) => a + b, 0);
-    const big = sum > 0 ? `<span class="cha dep">Cha-ching! ${l.dep}</span>` : sum < 0 ? `<span class="cha wd">Withdrawal: ${l.wd}</span>` : `<span class="cha zero">No change</span>`;
+    const big = sum > 0 ? `<span class="cha dep">Deposit! ${l.dep}</span>` : sum < 0 ? `<span class="cha wd">Withdrawal: ${l.wd}</span>` : `<span class="cha zero">No change</span>`;
     h = `<section class="screen"><div class="split">
       <div class="stack">
         <div class="eyebrow"><b>${d.day}</b> · ${d.time}</div>
@@ -642,7 +801,8 @@ function render(){
         ${l.mind ? mindHTML(l.mind) : ''}
         ${d.war && l.mind !== 'WW' ? `<p class="note">Plot twist: Mom rewinds the scene. “Let's try that again. What does each of you actually need?”</p>` : ''}
         ${d.workshop && l.ww ? HF.bankHTML('Bank moment · Win-win', 'That plan is a real win-win. Anyone who suggested a different win-win for Kai and Milo out loud: H$1 at Checkout.') : ''}
-        ${nextBtn(d.war ? 'What do they actually need?' : l.di < DS.length - 1 ? `${DS[l.di + 1].day}${DS[l.di + 1].day === d.day ? ', later' : ''}` : 'Check the accounts')}
+        ${d.workshop && !l.ww ? `<p class="note">Mom: “Is that really a win for both of you?” Rewind and look for a plan where nobody loses.</p><div class="btns"><button class="btn primary big" data-act="back">⟲ Rewind: find the win-win</button><button class="btn ghost" data-act="next">Keep this plan →</button></div>`
+          : nextBtn(d.war ? 'What do they actually need?' : d.workshop ? 'Thursday, 8:30 p.m.' : l.di < DS.length - 1 ? `${DS[l.di + 1].day}${DS[l.di + 1].day === d.day ? ', later' : ''}` : 'Check the accounts')}
       </div>
       ${rbaHTML(l.fx)}</div></section>`;
   }
@@ -657,34 +817,45 @@ function render(){
       <p class="tagline">When both people say what they need, win-win shows up.</p>
       ${nextBtn('Find the win-win')}</section>`;
   }
+  else if(s.screen === 'epi'){
+    const e = EPI[wsPlan(s)];
+    h = `<section class="screen"><div class="split">
+      ${epiHTML(e)}
+      <div class="stack">
+        <div class="eyebrow"><b>Thursday</b> · 8:30 p.m.</div>
+        <h2>${e.title}</h2>
+        <p class="lede">${e.text}</p>
+        ${e.ww ? nextBtn('Friday') : `<div class="btns"><button class="btn primary big" data-act="rewind">⟲ Rewind to 7:02 p.m.</button><button class="btn ghost" data-act="next">Friday →</button></div><p class="note">Rewind and help Kai and Milo find a plan where both of them win.</p>`}
+      </div></div></section>`;
+  }
   else if(s.screen === 'end'){
     const tot = WHO.reduce((a, w) => a + s.rba[w], 0), st = WHO.reduce((a, w) => a + s.start[w], 0);
     const deps = s.hist.filter(h => Object.values(h.fx).reduce((a, b) => a + b, 0) > 0).length;
     const wds = s.hist.filter(h => Object.values(h.fx).reduce((a, b) => a + b, 0) < 0).length;
     const sq = squadNow();
-    const line = tot - st >= 8 ? `Kai's accounts are filling up. People are starting to trust Kai again.` : tot - st > 0 ? `More deposits than withdrawals. The accounts grew, slowly. That's how trust works.` : tot === st ? `The deposits and withdrawals canceled out. Kai ends the week right where Kai started.` : `More withdrawals than deposits. Kai's accounts are running low, and people feel it.`;
+    const line = tot - st >= 8 ? `People are starting to trust Kai again.` : tot - st > 0 ? `More deposits than withdrawals. Trust grows slowly, one choice at a time.` : tot === st ? `The deposits and withdrawals canceled out. Kai ends right where Kai started.` : `More withdrawals than deposits. People can feel it.`;
     h = `<section class="screen top"><div class="split top">
       <div class="stack">
-        <div class="eyebrow"><b>Statement</b> · ${deps} deposits · ${wds} withdrawals</div>
-        <h2>Kai's accounts: ${st} → ${tot}</h2>
+        <div class="eyebrow"><b>Kai's week</b> · ${deps} deposits · ${wds} withdrawals</div>
+        <div class="bigsum">${st}<span class="arr">→</span><span class="to" id="cnt" data-from="${st}" data-to="${tot}">${st}</span></div>
         <p class="lede">${line}</p>
-        <p class="note">Thursday night started as ${MIND[s.mind].name} (${MIND[s.mind].nick}) and ${s.ww ? 'ended in a real win-win.' : 'ended without a win-win. Was a coin flip or a compromise really a win for both of them?'}</p>
-        <ol class="qs">
-          <li>Which deposit was the smallest, and which one mattered most?</li>
-          <li>On Thursday, what changed once Kai asked what Milo actually needed?</li>
-          <li>Why isn't a coin flip a win-win? Why isn't a compromise?</li>
-          <li>On Friday, Kai's B- was up from a C. Better than last week: that's the only comparison that counts.</li>
-        </ol>
-        <div class="btns"><button class="btn ghost" data-act="restart-now">Play again</button></div>
+        ${rbaAnim()}
+        <div class="chips"><span class="chip ${MIND[s.mind].cls === 'mw' ? 'good' : 'bad'}">Thursday started: ${MIND[s.mind].name}</span><span class="chip ${s.ww ? 'good' : 'warn'}">Thursday ended: ${s.ww ? 'Win-win' : 'No win-win'}</span></div>
       </div>
       <div class="stack">
-        ${rbaHTML()}
-        <div class="panel"><h4>Update the season poster</h4>${HF.posterLine({...p, s:sq}, [['Remote War', s.ww ? 'Win-win' : MIND[s.mind].name]])}</div>
-        ${HF.bankHTML('Bank moment · Trade Floor', 'Time to practice win-win with your own H$ and swap cards. A trade only counts when both people can say “I won because…”')}
-        <div class="panel"><h4>Coming up in E6 · Seek First to Understand</h4><p class="note">Same week, different camera. We rewatch Kai's story through ${p.forwarded ? 'Dev’s' : p.blamed ? 'Sam’s' : 'a friend’s'} eyes.</p></div>
+        <div class="panel"><h4>Talk about it</h4><ol class="qs">
+          <li>Which deposit was the smallest? Which one mattered most?</li>
+          <li>What changed once Kai asked Milo what he actually needed?</li>
+          <li>Why isn't a coin flip a win-win? Why isn't switching channels?</li>
+        </ol></div>
+        ${HF.bankHTML('Bank moment · Trade Floor', 'Practice win-win with your own H$ and swap cards. A trade only counts when both people can say “I won because…”')}
+        <div class="panel slim"><h4>Season poster</h4>${HF.posterLine({...p, s:sq}, [['Remote War', s.ww ? 'Win-win' : MIND[s.mind].name]])}<span>Next: <b>E6 · Seek First to Understand.</b> Same week, through ${p.forwarded ? 'Dev’s' : p.blamed ? 'Sam’s' : 'a friend’s'} eyes.</span></div>
+        <div class="btns"><button class="btn ghost" data-act="restart-now">Play again</button></div>
       </div></div></section>`;
   }
   main.innerHTML = h;
+  if(s.screen === 'end') countUp();
+  if(s.screen === 'epi') (EPI[wsPlan(s)].ww ? HF.sfx.unlock : HF.sfx.buzz)();
   paintTimer(timer);
 }
 function paintTimer(t){
@@ -700,6 +871,7 @@ document.addEventListener('click', ev => {
   if(a === 'next') next();
   else if(a === 'pick') pick(Number(el.dataset.i));
   else if(a === 'back') back();
+  else if(a === 'rewind') rewindWS();
   else if(a === 'restart'){ if(!confirmRestart){ confirmRestart = true; render(); return; } stack = []; state = fresh(); go(); }
   else if(a === 'restart-now'){ const keep = state.poster; stack = []; state = fresh(); state.poster = keep; go(); }
   else if(a === 'timer') timer.start(10);
