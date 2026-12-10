@@ -337,7 +337,7 @@ body.noedge .edge{display:none}
 .blabel.pub i{color:var(--coral)}
 .blabel.ra{text-align:right;align-items:flex-end}
 .blabel.ca{text-align:center;align-items:center}
-.explore{position:absolute;left:66px;top:955px;width:520px;height:112px;border-radius:16px;background:var(--coral);display:flex;align-items:center;justify-content:center;gap:20px;font:600 32px var(--body);color:#fff;box-shadow:0 18px 50px rgba(255,107,91,.4);transition:transform .45s var(--spring),box-shadow .4s}
+.explore{position:absolute;left:66px;top:866px;width:520px;height:100px;border-radius:16px;background:var(--coral);display:flex;align-items:center;justify-content:center;gap:20px;font:600 32px var(--body);color:#fff;box-shadow:0 18px 50px rgba(255,107,91,.4);transition:transform .45s var(--spring),box-shadow .4s}
 .explore svg{width:26px;height:26px;fill:#fff}
 .explore:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 26px 70px rgba(255,107,91,.55)}
 .explore:active{transform:scale(.95)}
@@ -963,7 +963,7 @@ body.noedge .edge{display:none}
 .whatif{cursor:pointer}
 .whatif:not(.fell)::after{content:"Click to see the answer ▸";position:absolute;right:26px;bottom:18px;font:800 15px var(--head);letter-spacing:.14em;color:var(--coral);animation:blink 2.2s ease-in-out infinite}
 
-.growall{position:absolute;left:610px;top:955px;height:112px;padding:0 34px;border-radius:16px;border:2px solid rgba(255,255,255,.4);background:rgba(3,17,29,.6);display:flex;align-items:center;gap:16px;font:800 26px var(--head);letter-spacing:.06em;text-transform:uppercase;color:#fff;transition:transform .3s var(--spring)}
+.growall{position:absolute;left:66px;top:300px;height:96px;padding:0 34px;border-radius:16px;border:2px solid rgba(255,255,255,.4);background:rgba(3,17,29,.6);display:flex;align-items:center;gap:16px;font:800 26px var(--head);letter-spacing:.06em;text-transform:uppercase;color:#fff;transition:transform .3s var(--spring)}
 .growall svg{width:40px;height:40px;fill:none;stroke:#7fd3da;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .growall:active{transform:scale(.95)}
 
@@ -2588,12 +2588,33 @@ if (cur !== 0) { started = false; }
 (() => {
   const t = byId.tree; if (!t) return;
   t.el.insertAdjacentHTML("beforeend", `<button class="growall"><svg viewBox="0 0 24 24"><path d="M12 22V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></svg>Grow the whole tree</button>`);
-  let iv = 0;
-  t.el.querySelector(".growall").addEventListener("click", (e) => {
-    e.stopPropagation(); clearInterval(iv);
-    const st = slides[cur]; if (st !== t) return;
-    if (st.step >= st.steps) { st.step = 0; applyStep(st); }
-    iv = setInterval(() => { if (slides[cur] !== t || st.step >= st.steps) { clearInterval(iv); return; } st.step++; applyStep(st); }, 420);
+  const btn = t.el.querySelector(".growall");
+  let tm = 0;
+  const growing = () => tm !== 0;
+  const stopGrow = () => { clearTimeout(tm); tm = 0; btn.classList.remove("on"); };
+  const tick = () => {
+    tm = 0;
+    if (slides[cur] !== t || t.step >= t.steps) { stopGrow(); return; }
+    t.step++; applyStep(t);
+    if (t.step < t.steps) tm = setTimeout(tick, 420); else stopGrow();
+  };
+  btn.addEventListener("pointerdown", (e) => e.stopPropagation());
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation(); e.preventDefault(); btn.blur();
+    if (slides[cur] !== t) return;
+    if (growing()) return;                                   /* already growing: a second tap does nothing */
+    if (t.step >= t.steps) {                                  /* full tree: clear it instantly, then regrow */
+      t.el.classList.add("instant"); t.step = 0; applyStep(t); void t.el.offsetWidth; t.el.classList.remove("instant");
+    }
+    btn.classList.add("on");
+    tm = setTimeout(tick, 120);
+  });
+  /* clicker / arrows / swipe while it grows: Next jumps to the full tree, Back stops and steps back */
+  H.tree = Object.assign(H.tree || {}, {
+    next(s) { if (!growing()) return false; stopGrow(); s.step = s.steps; applyStep(s); return true; },
+    prev() { stopGrow(); return false; },
+    enter() { stopGrow(); },
+    leave() { stopGrow(); }
   });
 })();
 
