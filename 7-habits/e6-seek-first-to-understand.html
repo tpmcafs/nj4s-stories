@@ -2110,6 +2110,7 @@ button.cardx:active{transform:scale(.96)}
 #chSame .chb{flex:1;min-width:0;font-size:19px;padding:8px 12px 8px 10px;min-height:84px}#chSame .chb i{font-size:30px}
 #chSty .chb{flex:1;min-width:0;font-size:20px;padding:8px 12px 8px 10px}#chSty .chb i{font-size:30px}
 .pt3.rev .pg button{display:none}
+#chKnot .chg,#chNoWords .chg{justify-content:center}#chKnot .chl,#chNoWords .chl{text-align:center}#chKnot .chb,#chNoWords .chb{font-size:23px}#chKnot .chr,#chNoWords .chr{align-self:center}
 /* ===== E6 second pass: the quiet slides come alive ===== */
 .kid svg{transform:scaleX(var(--fx,1))}
 .kid.m svg{transform:scaleX(calc(-1 * var(--fx,1)))}
@@ -2129,7 +2130,7 @@ button.cardx:active{transform:scale(.96)}
 .kn .em{font-size:26px;text-anchor:middle;opacity:0;transition:opacity .3s}
 .kn .em.on{opacity:1}
 #knotA{left:395px;top:715px;transform:scale(.84);transform-origin:0 0}
-#knotB{left:700px;top:520px}
+#knotB{left:700px;top:468px;transform:scale(.9);transform-origin:50% 50%}
 .msteps li.tapact{cursor:pointer;border-radius:16px;padding:6px 14px;margin-left:-14px;transition:background .35s,transform .45s var(--spring)}
 .msteps li.tapact:hover{background:rgba(255,255,255,.06)}
 .msteps li.tapact:active{transform:scale(.98)}
@@ -3693,7 +3694,7 @@ function mkStage(el, o) {
     const e = S[who]; let p = tgt;
     if (tgt === "k" || tgt === "m") p = S.head(tgt);
     if (!p) { e.style.setProperty("--lx", 0); e.style.setProperty("--ly", 0); e.style.setProperty("--hr", 0); return; }
-    const h = S.head(who), mir = who === "m" ? -1 : 1;
+    const h = S.head(who), mir = (who === "m" ? -1 : 1) * (parseFloat(e.style.getPropertyValue("--fx")) || 1);
     const ux = clampN((p.x - h.x) / 280, -1, 1) * mir, uy = clampN((p.y - h.y) / 280, -1, 1);
     e.style.setProperty("--lx", (ux * 6).toFixed(1)); e.style.setProperty("--ly", (uy * 4).toFixed(1)); e.style.setProperty("--hr", (ux * 4).toFixed(1));
   };
@@ -3718,7 +3719,7 @@ function mkStage(el, o) {
   S.cap = (t, cls) => { const c = S.capEl; c.textContent = t || ""; c.className = "ccap" + (cls ? " " + cls : ""); void c.offsetWidth; if (t) c.classList.add("in"); };
   S.reset = () => {
     S.stop(); S.clearBubs(); $$(".parrot", S.el).forEach((x) => x.remove());
-    S.pose("k", ""); S.pose("m", ""); S.cap(""); if (S.o.home) { S.at("k", S.o.home.k[0], S.o.home.k[1]); S.at("m", S.o.home.m[0], S.o.home.m[1]); }
+    S.k.style.removeProperty("--fx"); S.m.style.removeProperty("--fx"); S.pose("k", ""); S.pose("m", ""); S.cap(""); if (S.o.home) { S.at("k", S.o.home.k[0], S.o.home.k[1]); S.at("m", S.o.home.m[0], S.o.home.m[1]); }
     S.look("k", "m"); S.look("m", "k");
   };
   /* audience choices: 2 to 4 tappable options + a visible replay control */
@@ -3940,6 +3941,264 @@ addEventListener("pointermove", (e) => {
   const sl = byId.drawit, ring = $("#dring3");
   const sync = () => sl.el.classList.toggle("drawing", ring.classList.contains("run") && !RM);
   new MutationObserver(sync).observe(ring, { attributes: true, attributeFilter: ["class"] });
+})();
+
+/* ================= E6 · second pass: the quiet slides come alive (all built on mkStage / S.ask above) ================= */
+/* a stage dropped into any slide; its host never counts as an "activity" for the finish-first gate */
+function addStage(sl, id, o) { const h = document.createElement("div"); h.id = id; h.setAttribute("data-no-gate", ""); sl.el.appendChild(h); return mkStage(h, o); }
+function addChoices(sl, id, css) { const h = document.createElement("div"); h.className = "chs fly"; h.id = id; h.setAttribute("data-no-gate", ""); h.style.cssText = css; sl.el.appendChild(h); return h; }
+const stageXY = (S, c) => ({ x: c.x - S.o.x, y: c.y - S.o.y });
+const slideXY = (S, p) => ({ x: S.o.x + p.x, y: S.o.y + p.y });
+const LESSON_KNOT = "You can’t get untangled without listening to each other.";
+
+/* ---------------- the human knot, drawn live: six faces, twelve hands, one tangle that really untangles ---------------- */
+function mkKnot(host) {
+  const CX = 260, CY = 200, R = 128, CYC = [0, 3, 1, 4, 2, 5], CYC5 = [0, 3, 1, 4, 2];
+  const COL = ["#18A0AE", "#FF6B5B", "#F1DFC0", "#9B7BFF", "#5AA2F8", "#FFC85C"];
+  const LINK = [[0, 3, 1], [3, 1, 1], [1, 4, 1], [4, 2, 1], [2, 5, 1], [5, 0, 1], [2, 0, 2]]; // kind 2 = closes the circle when one person coaches from outside
+  const face = (i) => `<g class="nd"><g class="nb"><circle r="30" fill="${COL[i]}" stroke="#0A2E4F" stroke-width="3"/><circle cx="-10" cy="-6" r="5.5" fill="#fff"/><circle cx="10" cy="-6" r="5.5" fill="#fff"/><circle cx="-9" cy="-6" r="2.8" fill="#0A2E4F"/><circle cx="11" cy="-6" r="2.8" fill="#0A2E4F"/><path class="mt" d="" fill="none" stroke="#5a2a1e" stroke-width="3.5" stroke-linecap="round"/></g><text class="em" y="-40"></text></g>`;
+  host.classList.add("kn");
+  host.innerHTML = `<svg viewBox="0 0 520 400" aria-hidden="true"><g>${LINK.map(() => '<path class="lk" pathLength="1"/>').join("")}</g><g>${LINK.map(() => '<circle class="hand" r="9"/>').join("")}</g><g>${COL.map((c, i) => face(i)).join("")}</g></svg>`;
+  const ND = $$(".nd", host), LK = $$(".lk", host), HD = $$(".hand", host), MT = $$(".mt", host), EM = $$(".em", host);
+  const ST = { p: 0, g: 0, c: 0 }, V = { on: 0, t: -1 }, cm = [], ce = [], P = [];
+  const MOUTH = { s: "M-9 9Q0 19 9 9", w: "M-9 15Q0 6 9 15", f: "M-8 11H8", o: "M-8 7Q0 22 8 7Z" };
+  const slot = (j, n, r) => { const a = -Math.PI / 2 + j * 2 * Math.PI / n; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; };
+  const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  function draw() {
+    for (let i = 0; i < 6; i++) {
+      let q = mix(slot(i, 6, R), slot(i, 6, R * 0.5), ST.g);      // g: loose ring -> everybody reached in
+      q = mix(q, slot(CYC.indexOf(i), 6, R), ST.p);                  // p: the knot undoes itself into a clean circle
+      if (ST.c > 0) q = mix(q, i === 5 ? [468, 346] : slot(CYC5.indexOf(i), 5, R), ST.c); // c: one person steps out to coach
+      P[i] = q; ND[i].setAttribute("transform", `translate(${q[0].toFixed(1)},${q[1].toFixed(1)})`);
+      const talker = V.on && V.t === i;
+      const m = V.on ? (talker ? "o" : "f") : ST.g > 0.6 && ST.p < 0.6 ? "w" : ST.p > 0.93 || ST.g < 0.3 ? "s" : "f";
+      if (cm[i] !== m) { cm[i] = m; MT[i].setAttribute("d", MOUTH[m]); MT[i].setAttribute("fill", m === "o" ? "#4a1712" : "none"); }
+      const e = talker ? "🎤" : i === 5 && ST.c > 0.8 ? "📣" : "";
+      if (ce[i] !== e) { ce[i] = e; EM[i].textContent = e; EM[i].classList.toggle("on", !!e); }
+    }
+    LINK.forEach(([a, b, kind], j) => {
+      const A = P[a], B = P[b], mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1;
+      const off = 16 * (1 - ST.p) * (j % 2 ? 1 : -1), cx = mx - dy / L * off, cy = my + dx / L * off;
+      const w = kind === 2 ? ST.c : a === 5 || b === 5 ? 1 - ST.c : 1;
+      LK[j].setAttribute("d", `M${A[0].toFixed(1)} ${A[1].toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${B[0].toFixed(1)} ${B[1].toFixed(1)}`);
+      LK[j].style.strokeDashoffset = (1 - ST.g).toFixed(3); LK[j].style.opacity = w.toFixed(2);
+      HD[j].setAttribute("cx", (0.25 * A[0] + 0.5 * cx + 0.25 * B[0]).toFixed(1)); HD[j].setAttribute("cy", (0.25 * A[1] + 0.5 * cy + 0.25 * B[1]).toFixed(1));
+      HD[j].style.opacity = (w * clampN((ST.g - 0.6) / 0.4, 0, 1)).toFixed(2);
+    });
+    host.classList.toggle("tang", ST.g > 0.5 && ST.p < 0.97);
+  }
+  let raf = 0, vt = 0;
+  function go(to, dur = 1200, done) {
+    cancelAnimationFrame(raf); const from = { ...ST }, t0 = performance.now();
+    if (RM || !dur) { Object.assign(ST, to); draw(); if (done) done(); return; }
+    const f = (n) => { const k = clampN((n - t0) / dur, 0, 1), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; Object.keys(to).forEach((q) => { ST[q] = from[q] + (to[q] - from[q]) * e; }); draw(); if (k < 1) raf = requestAnimationFrame(f); else if (done) done(); };
+    raf = requestAnimationFrame(f);
+  }
+  function voice(on) { clearInterval(vt); V.on = on ? 1 : 0; V.t = on ? 0 : -1; if (on) vt = setInterval(() => { if (!host.closest(".slide.active")) return; V.t = (V.t + 1) % 6; draw(); }, 2200); draw(); }
+  const mad = (on) => host.classList.toggle("mad", !!on);
+  const reset = () => { voice(false); mad(false); go({ p: 0, g: 0, c: 0 }, 0); };
+  draw();
+  return { ST, go, set: (to) => go(to, 0), voice, mad, reset, center: () => centerOf(host) };
+}
+
+/* ---------------- 9 · untangle the knot: tap a step to see it happen, or start the timer and watch the knot loosen ---------------- */
+(() => {
+  const sl = byId.untangle;
+  sl.el.insertAdjacentHTML("beforeend", '<div id="knotA" class="kn"></div>');
+  const K = mkKnot($("#knotA"));
+  const S = addStage(sl, "stKnotA", { x: 65, y: 700, w: 1100, h: 370, sc: 0.5, home: { k: [20, 120], m: [930, 120] } });
+  const L = $$(".msteps li", sl.el), kr = $("#kring"), ov = $("#onevoice"), PR = $(".p", kr), CR = 2 * Math.PI * 52;
+  let step = 0, loop = 0, state = "idle";
+  const kst = () => stageXY(S, K.center());
+  const hint = () => S.cap("Tap a step to act it out");
+  L.forEach((li, j) => { li.classList.add("tapact"); li.setAttribute("role", "button"); li.addEventListener("click", (e) => { e.stopPropagation(); act(j + 1); }); });
+  function act(n) {
+    S.stop(); S.clearBubs(); S.cap(""); S.pose("k", ""); S.pose("m", ""); step = n; K.mad(false); K.voice(false); ov.classList.remove("on");
+    L.forEach((x, j) => x.classList.toggle("cur", j === n - 1)); SFX.pop();
+    const t = (ms, f) => S.later(ms, f);
+    if (n === 1) {
+      K.go({ g: 0, p: 0, c: 0 }, 0); S.pose("k", "point"); S.pose("m", "wow"); S.cap("Grab two hands.");
+      S.say("k", "Reach in and grab two different hands.", { bw: 420 });
+      t(1700, () => { K.go({ g: 1 }, 1500); SFX.whoosh(); S.look("k", kst()); S.look("m", kst()); });
+      t(2800, () => { S.pose("k", ""); S.pose("m", "shrug"); S.say("m", "Not your neighbor. Not both hands of one person.", { bw: 460 }); });
+      t(6200, () => { S.pose("m", "think"); S.hush("m"); });
+    } else if (n === 2) {
+      K.go({ g: 1, c: 0, p: 0 }, 0); S.pose("k", "talk"); S.pose("m", "think"); S.cap("Untangle without letting go."); S.say("k", "Untangle into a circle…", { bw: 380 });
+      t(700, () => K.go({ p: 1 }, 5200, () => { if (step !== 2) return; S.pose("k", "happy"); S.pose("m", "happy"); S.say("m", "…without letting go!", { bw: 340 }); S.cap("Untangle without letting go.", "good"); const c = K.center(); sparkle(c.x, c.y, 28); SFX.right(); }));
+    } else {
+      K.go({ g: 1, p: 1, c: 0 }, 0); S.pose("m", "shrug"); S.say("m", "Not comfy holding hands?", { bw: 380 });
+      t(1900, () => { S.pose("m", ""); S.pose("k", "point"); S.say("k", "Coach your team from the outside.", { bw: 400 }); K.go({ c: 1 }, 1700); SFX.whoosh(); });
+      t(4400, () => { S.pose("k", "happy"); S.cap("No big deal. Coaching counts.", "good"); SFX.right(); });
+    }
+  }
+  /* timer: the knot loosens with the ring while the team works */
+  const frac = () => clampN((parseFloat(PR.style.strokeDashoffset) || 0) / CR, 0, 1);
+  const tick = () => { if (!kr.classList.contains("run")) return; K.set({ p: Math.min(0.92, frac() * 0.92) }); loop = requestAnimationFrame(tick); };
+  const sync = () => {
+    const run = kr.classList.contains("run"), done = kr.classList.contains("done"), nx = run ? "run" : done ? "done" : frac() > 0 ? "pause" : "idle";
+    if (nx === state) return; const was = state; state = nx; cancelAnimationFrame(loop); sl.el.classList.toggle("run", run);
+    if (run) { S.stop(); S.clearBubs(); L.forEach((x) => x.classList.remove("cur")); S.pose("k", "think"); S.pose("m", "think"); S.cap("Talk your way out."); const go = () => { loop = requestAnimationFrame(tick); }; if (K.ST.g < 1 || K.ST.c > 0) K.go({ g: 1, c: 0, p: Math.min(K.ST.p, 0.05) }, 900, go); else go(); }
+    else if (done) { K.mad(false); S.pose("k", "wow"); S.pose("m", "wow"); S.say("k", "Time! Hands down.", { bw: 340 }); S.cap(""); }
+    else if (nx === "idle" && was !== "idle") { K.go({ g: 0, p: 0, c: 0 }, 700); S.reset(); hint(); }
+  };
+  new MutationObserver(sync).observe(kr, { attributes: true, attributeFilter: ["class"] });
+  ov.addEventListener("click", () => {
+    const on = ov.classList.contains("on"); K.voice(on); S.stop(); S.clearBubs();
+    if (on) { if (K.ST.g < 1) K.go({ g: 1, p: 0, c: 0 }, 900); S.pose("k", "talk"); S.pose("m", "listen"); S.say("k", "Only one person per team may talk.", { bw: 420 }); S.cap("Round 2 · one voice only"); }
+    else { S.pose("k", ""); S.pose("m", ""); hint(); }
+  });
+  const reset = () => { cancelAnimationFrame(loop); step = 0; L.forEach((x) => x.classList.remove("cur")); S.reset(); K.reset(); K.voice(ov.classList.contains("on")); hint(); };
+  H.untangle = Object.assign(H.untangle || {}, {
+    enter() { if (kr.classList.contains("run")) { S.reset(); K.go({ g: 1, c: 0 }, 0); loop = requestAnimationFrame(tick); } else reset(); },
+    leave() { cancelAnimationFrame(loop); S.reset(); }
+  });
+  reset();
+})();
+
+/* ---------------- 10 · knot debrief: Kai and Milo ask, the room answers, the knot shows what happens ---------------- */
+(() => {
+  const sl = byId.knotq;
+  sl.el.insertAdjacentHTML("beforeend", '<div id="knotB" class="kn"></div>');
+  const K = mkKnot($("#knotB"));
+  const S = addStage(sl, "stKnotB", { x: 0, y: 440, w: 1920, h: 560, sc: 0.62, captop: 1, home: { k: [380, 130], m: [1354, 130] } });
+  const host = addChoices(sl, "chKnot", "left:300px;top:826px;width:1320px");
+  const kst = () => stageXY(S, K.center());
+  const CH = S.ask(host, "Audience pick · what happened in your knot?", [
+    { ico: "👂", txt: "We listened to each other", fn: () => end(0) },
+    { ico: "🗣️", txt: "We all just talked", fn: () => end(1) },
+    { ico: "🎤", txt: "One voice only", fn: () => end(2) }], () => { base(); CH.show(); });
+  function base() { S.reset(); K.voice(false); K.mad(false); K.go({ g: 1, p: 0, c: 0 }, 0); S.pose("k", ""); S.pose("m", ""); S.look("k", kst()); S.look("m", kst()); }
+  function ask() {
+    base(); S.pose("k", "talk"); S.say("k", "Who listened?", { bw: 300 });
+    S.later(1900, () => { S.pose("k", ""); S.pose("m", "talk"); S.say("m", "Who just talked?", { bw: 340 }); });
+    S.later(3600, () => { S.pose("m", ""); CH.show(); });
+  }
+  const win = () => { S.pose("k", "happy"); S.pose("m", "happy"); const c = K.center(); sparkle(c.x, c.y, 28); chime(); };
+  function end(b) {
+    base();
+    if (b === 0) {
+      S.pose("k", "listen"); S.pose("m", "listen"); S.say("m", "We listened to each other.", { bw: 420 });
+      S.later(2000, () => S.say("k", "Talk to each other. Nobody gets out of this alone.", { bw: 580 }));
+      K.go({ p: 1 }, 4200, () => { win(); S.cap(LESSON_KNOT, "good"); });
+    } else if (b === 1) {
+      K.mad(true); K.go({ p: 0.2 }, 1800); S.pose("k", "yell"); S.pose("m", "yell"); S.say("k", "I’m talking!", { bw: 300, cls: "bad" });
+      S.later(900, () => S.say("m", "No, I’m talking!", { bw: 340, cls: "bad" }));
+      S.later(3300, () => { K.mad(false); S.pose("k", "huff"); S.pose("m", "huff"); S.cap("Everybody talked. Nobody got untangled.", "bad"); SFX.wrong(); });
+      S.later(5800, () => { S.pose("k", "think"); S.pose("m", "think"); S.cap(LESSON_KNOT, "good"); });
+    } else {
+      K.voice(true); S.pose("k", "talk"); S.pose("m", "listen"); S.say("k", "One voice only.", { bw: 300 });
+      S.later(1900, () => { S.pose("k", "listen"); S.say("m", "Everyone else listens.", { bw: 340 }); });
+      K.go({ p: 1 }, 4600, () => { K.voice(false); win(); S.cap("One voice only, everyone else listens.", "good"); });
+    }
+  }
+  H.knotq = {
+    step(st, silent) {
+      S.stop(); CH.hide();
+      if (!st.step) { base(); S.pose("k", "think"); S.pose("m", "think"); return; }
+      if (silent) { base(); CH.show(); return; }
+      SFX.pop(); ask();
+    },
+    leave() { S.reset(); CH.hide(); K.reset(); }
+  };
+})();
+
+/* ---------------- 12 + 23 · quotes that read themselves, with Kai and Milo acting the meaning ---------------- */
+function mkQuote(id, o) {
+  const sl = byId[id], q = $(".qtext", sl.el);
+  q.innerHTML = q.textContent.split(/\s+/).filter(Boolean).map((w) => `<span class="qw">${w}</span>`).join(" ");
+  q.classList.add("qtap"); q.setAttribute("data-no-gate", "");
+  const W = $$(".qw", q), S = addStage(sl, "st_" + id, o.stage);
+  const settle = () => { W.forEach((w) => w.classList.add("lit")); };
+  function play() {
+    S.reset(); W.forEach((w) => w.classList.remove("lit", "hot")); o.start(S);
+    if (RM) { settle(); o.hot.forEach((i) => W[i].classList.add("hot")); o.fin(S); return; }
+    W.forEach((w, i) => S.later(1200 + i * o.gap, () => { w.classList.add("lit"); if (o.hot.includes(i)) { w.classList.add("hot"); SFX.tick(); } o.word(i, S); }));
+    S.later(1200 + W.length * o.gap + 300, () => o.fin(S));
+  }
+  q.addEventListener("click", (e) => { e.stopPropagation(); SFX.pop(); play(); });
+  H[id] = Object.assign(H[id] || {}, { enter: play, leave() { S.reset(); settle(); } });
+  settle();
+  return S;
+}
+mkQuote("quote", {
+  gap: 330, hot: [6, 13], stage: { x: 0, y: 790, w: 1920, h: 290, sc: 0.5, home: { k: [620, 55], m: [1150, 55] } },
+  start: (S) => { S.pose("k", "me"); S.pose("m", "bored"); S.say("k", "🧠", { th: 1, quiet: 1, bw: 90 }); },
+  word: (i, S) => { if (i === 7) { S.hush("k"); S.pose("k", "lean"); S.pose("m", "listen"); } },
+  fin: (S) => { S.pose("k", "happy"); S.pose("m", "happy"); const h = slideXY(S, S.head("m")); floatText("❤️", h.x, h.y - 80); floatText("❤️", h.x - 90, h.y - 40); sparkle(h.x, h.y - 40, 18); SFX.right(); }
+});
+mkQuote("moccasins", {
+  gap: 300, hot: [8, 13], stage: { x: 0, y: 690, w: 1920, h: 390, sc: 0.62, home: { k: [650, 90], m: [1040, 90] } },
+  start: (S) => { S.pose("k", "talk"); S.pose("m", "listen"); },
+  word: (i, S) => {
+    if (i === 2) { S.pose("k", ""); S.pose("m", ""); S.at("k", 1040, 120); S.at("m", 650, 70); }   // they walk past each other: a mile in the other's shoes
+    if (i === 8) { S.k.style.setProperty("--fx", -1); S.m.style.setProperty("--fx", -1); S.at("k", 1040, 90); S.at("m", 650, 90); S.look("k", "m"); S.look("m", "k"); }
+  },
+  fin: (S) => { S.pose("k", "wow"); S.pose("m", "wow"); S.say("m", "🤢", { th: 1, quiet: 1, bw: 90 }); SFX.wrong(); }
+});
+
+/* ---------------- 16 · self-centered listening: Milo plays each style, Kai feels it ---------------- */
+(() => {
+  const sl = byId.selfcentered, S = addStage(sl, "stSelf", { x: 0, y: 830, w: 1920, h: 250, sc: 0.42, home: { k: [40, 56], m: [1754, 56] } });
+  const tile = (n) => $(`.htile[data-step="${n}"]`, sl.el);
+  function scene(n, silent) {
+    S.stop(); S.clearBubs(); S.cap(""); S.reset();
+    if (!n) return;
+    if (n === 1) { S.pose("k", silent ? "sad" : "talk"); S.pose("m", "bored"); if (!silent) { S.later(900, () => S.say("m", "(Busy judging…)", { th: 1, side: "l", bw: 340 })); S.later(3000, () => { S.pose("k", "sad"); S.say("k", "…never mind.", { th: 1, side: "r", bw: 300 }); }); } }
+    else if (n === 2) { S.pose("k", "shrug"); S.pose("m", "point"); if (!silent) S.say("m", "When I was your age…", { side: "l", bw: 340 }); }
+    else if (n === 3) { S.pose("k", "sad"); S.pose("m", "lean"); if (!silent) { S.say("m", "Why? And why? Tell me!", { side: "l", bw: 340 }); S.later(2200, () => S.say("k", "(I’m not ready to share that.)", { th: 1, side: "r", bw: 340 })); } }
+    else { S.pose("k", "think"); S.pose("m", "think"); S.look("k", { x: 960, y: 40 }); S.look("m", { x: 960, y: 40 }); if (!silent) { S.say("k", "Which of the 8 do I do most?", { th: 1, side: "r", bw: 360 }); S.later(1300, () => S.say("m", "🤫 Pick it. Keep it.", { th: 1, side: "l", bw: 320 })); } S.cap("Don’t say it. Keep it for your Baby Step."); }
+    if (!silent && n < 4) { S.later(500, () => { const c = elC(tile(n)); sparkle(c.x, c.y - 40, 18); }); }
+  }
+  H.selfcentered = { step(st, silent) { if (!silent && st.step) SFX.pop(); scene(st.step, silent); }, leave() { S.reset(); } };
+})();
+
+/* ---------------- 17 · genuine listening: Kai and Milo show eyes-heart-ears, shoes and mirroring ---------------- */
+(() => {
+  const sl = byId.genuine, S = addStage(sl, "stGen", { x: 0, y: 840, w: 1920, h: 235, sc: 0.42, home: { k: [40, 50], m: [1754, 50] } });
+  const tile = (n) => $(`.gtile2[data-step="${n}"]`, sl.el);
+  const swap = () => { S.at("k", 1754, 50); S.at("m", 40, 50); S.later(1250, () => { S.k.style.setProperty("--fx", -1); S.m.style.setProperty("--fx", -1); S.look("k", "m"); S.look("m", "k"); }); };
+  function scene(n, silent) {
+    S.stop(); S.clearBubs(); S.cap(""); S.reset();
+    if (!n) return;
+    if (n === 1) {
+      S.pose("k", "talk"); S.pose("m", "listen");
+      if (!silent) { S.say("m", "👀 ❤️ 👂", { th: 1, side: "l", bw: 220 }); const h = slideXY(S, S.head("m")); ["👀", "❤️", "👂"].forEach((e, i) => S.later(600 + i * 500, () => floatText(e, h.x - 40 + i * 40, h.y - 90))); }
+    } else if (n === 2) {
+      S.pose("k", "think"); S.pose("m", "think");
+      if (silent) { S.at("k", 1754, 50); S.at("m", 40, 50); S.k.style.setProperty("--fx", -1); S.m.style.setProperty("--fx", -1); }
+      else { S.pose("k", ""); S.pose("m", ""); swap(); S.later(1400, () => { S.pose("k", "think"); S.pose("m", "think"); S.cap("Understanding happens when you see others’ perspectives."); }); }
+    } else {
+      S.pose("k", "lean"); S.pose("m", "lean");
+      if (!silent) { S.say("m", "So what you’re saying is…", { side: "r", bw: 360 }); S.later(2600, () => { S.pose("k", "happy"); S.pose("m", "nod"); S.say("k", "Yes! Exactly.", { side: "l", cls: "good", bw: 300 }); S.cap("Mirror it back in your own words."); SFX.right(); }); }
+    }
+    if (!silent) S.later(500, () => { const c = elC(tile(n)); sparkle(c.x, c.y - 40, 18); });
+  }
+  H.genuine = { step(st, silent) { if (!silent && st.step) SFX.pop(); scene(st.step, silent); }, leave() { S.reset(); } };
+})();
+
+/* ---------------- 22 · so much is said without words: Kai says "I'm fine." and the room picks what Milo watches ---------------- */
+(() => {
+  const sl = byId.nowords;
+  const S = addStage(sl, "stNoWords", { x: 0, y: 440, w: 1920, h: 560, sc: 0.62, captop: 1, home: { k: [610, 130], m: [1124, 130] } });
+  const host = addChoices(sl, "chNoWords", "left:360px;top:826px;width:1200px");
+  const FINAL = "Listen with your eyes and heart, not just your ears.";
+  const CH = S.ask(host, "Audience pick · what does Milo watch?", [
+    { ico: "👀", txt: "Kai’s face", fn: () => end(0) },
+    { ico: "🧍", txt: "Kai’s body", fn: () => end(1) },
+    { ico: "🎵", txt: "Kai’s tone", fn: () => end(2) }], () => { base(); CH.show(); });
+  function base() { S.reset(); }
+  function ask() { base(); S.pose("k", "sad"); S.say("k", "I’m fine.", { bw: 280 }); S.later(1400, () => { S.pose("m", "think"); S.say("m", "🤔", { th: 1, quiet: 1, bw: 90 }); }); S.later(2600, () => CH.show()); }
+  function end(b) {
+    base(); S.pose("k", b === 1 ? "huff" : "sad"); S.say("k", "I’m fine.", { bw: 280 });
+    if (b === 0) { S.pose("m", "lean"); S.later(1500, () => { S.say("m", "Your words say fine. Your face says something else.", { bw: 460 }); S.cap("Eyes · the face tells the story"); }); }
+    else if (b === 1) { S.pose("m", "think"); S.look("m", { x: 700, y: 300 }); S.later(1500, () => { S.say("m", "Your words say fine. Your body says something else.", { bw: 460 }); S.cap("Body language · 53%"); }); }
+    else { S.pose("m", "listen"); S.later(1500, () => { S.say("m", "Your words say fine. Your voice says something else.", { bw: 460 }); S.cap("Tone & emotion · 40%"); }); }
+    S.later(4300, () => { S.pose("m", "nod"); S.pose("k", "happy"); S.say("k", "Thanks for noticing!", { cls: "good", bw: 320 }); S.cap(FINAL, "good"); SFX.right(); const h = slideXY(S, S.head("k")); sparkle(h.x, h.y - 30, 22); });
+  }
+  H.nowords = {
+    step(st, silent) { S.stop(); CH.hide(); if (!st.step) { base(); S.pose("k", "think"); S.pose("m", "think"); return; } if (silent) { base(); CH.show(); return; } SFX.pop(); ask(); },
+    leave() { S.reset(); CH.hide(); }
+  };
 })();
 
 /* ---------------- start ---------------- */
