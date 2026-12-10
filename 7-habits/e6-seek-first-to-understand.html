@@ -2036,6 +2036,153 @@ button.cardx:active{transform:scale(.96)}
 @keyframes kshift{30%{transform:translateX(-8px) rotate(-1.2deg)}70%{transform:translateX(6px) rotate(.8deg)}}
 .kid.gw .aF{animation:kwv2 1.4s ease-in-out 1}
 @keyframes kwv2{20%,60%{transform:rotate(-120deg)}40%,80%{transform:rotate(-96deg)}}
+/* ===== E6 · bigger acting: whole-body poses, walking, props and emotion effects ===== */
+.kid .lgB,.kid .lgF,.kid .ph,.kid .tr,.kid .sw,.kid .stm,.kid .zz,.kid .qm,.kid .zz g,.kid .stm circle{transform-box:view-box}
+.kid .lgB{transform-origin:128px 356px}.kid .lgF{transform-origin:172px 356px}
+.kid .flipT{transform-box:fill-box;transform-origin:center;transform:scaleX(var(--fx,1))}
+.kid.m .flipT{transform:scaleX(calc(-1 * var(--fx,1)))}
+.kid .ph,.kid .tr,.kid .sw,.kid .stm,.kid .zz,.kid .qm{opacity:0;transition:opacity .3s}
+.kid .ph{transform-origin:212px 346px}
+.kid.cry .ms,.kid.nervous .ms,.kid.facepalm .ms,.kid.hurt .ms{opacity:0}
+/* talk: the whole body gets into it, both hands */
+.kid.talk .all{animation:ktalk .95s ease-in-out infinite}
+@keyframes ktalk{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(3deg) translateY(-8px)}65%{transform:rotate(-1.5deg) translateY(-2px)}}
+.kid.talk .aB{animation:kexplainB 1.9s ease-in-out infinite}
+@keyframes kexplainB{0%,100%{transform:rotate(14deg)}50%{transform:rotate(46deg)}}
+.kid.talk .hd{animation:ktalkhd 1.3s ease-in-out infinite}
+@keyframes ktalkhd{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-3px)}}
+/* listen: leans right in and nods */
+.kid.listen .all{animation:kleanin 2.4s ease-in-out infinite}
+@keyframes kleanin{0%,100%{transform:rotate(6deg)}50%{transform:rotate(8deg) translateY(-3px)}}
+.kid.listen .aF{transform:rotate(34deg)}.kid.listen .aB{transform:rotate(-20deg)}
+.kid.lean .all{transform:rotate(9deg);animation:none}
+.kid.lean .aF{transform:rotate(-40deg)}
+/* sad: shoulders drop, body slumps */
+.kid.sad .all{animation:kslump 3s ease-in-out infinite}
+@keyframes kslump{0%,100%{transform:translateY(12px) scaleY(.95) rotate(-3deg)}50%{transform:translateY(14px) scaleY(.94) rotate(-5deg)}}
+.kid.sad .aF{transform:rotate(16deg)}.kid.sad .aB{transform:rotate(-16deg)}
+/* cry: sobs, wipes an eye, real tears */
+.kid.cry .mf{opacity:1}.kid.cry .lid{transform:scaleY(.5)}
+.kid.cry .hd{transform:rotate(-7deg) translateY(12px)}
+.kid.cry .br .l{transform:rotate(-20deg)}.kid.cry .br .r{transform:rotate(20deg)}
+.kid.cry .all{animation:ksob .55s ease-in-out infinite}
+@keyframes ksob{0%,100%{transform:translateY(12px) scaleY(.95)}50%{transform:translateY(7px) scaleY(.975)}}
+.kid.cry .aF{transform:rotate(128deg)}.kid.cry .aB{transform:rotate(-18deg)}
+.kid.cry .tr{opacity:1}
+.kid.cry .tr path{transform-box:fill-box;transform-origin:top;animation:ktear 1.1s ease-in infinite}
+.kid.cry .tr path+path{animation-delay:.5s}
+@keyframes ktear{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(44px) scale(1.1);opacity:0}}
+/* hurt: a sudden sting, then a slump */
+.kid.hurt .mf{opacity:1}.kid.hurt .br .l{transform:rotate(-16deg)}.kid.hurt .br .r{transform:rotate(16deg)}
+.kid.hurt .all{animation:khurt .9s cubic-bezier(.2,.8,.3,1) both}
+@keyframes khurt{0%{transform:none}25%{transform:translateX(-26px) rotate(-8deg)}100%{transform:translateX(-14px) translateY(10px) rotate(-4deg) scaleY(.96)}}
+.kid.hurt .aF{transform:rotate(50deg)}.kid.hurt .aB{transform:rotate(-40deg)}
+/* happy: jumps for real, both arms up */
+.kid.happy .all{animation:kjump .72s cubic-bezier(.3,.7,.4,1) infinite}
+@keyframes kjump{0%,100%{transform:translateY(0) scale(1.04,.94)}15%{transform:translateY(0) scale(1)}45%{transform:translateY(-52px) scale(.97,1.04)}78%{transform:translateY(0) scale(1.06,.92)}}
+.kid.happy .aF{animation:kyayF .36s ease-in-out infinite alternate}.kid.happy .aB{animation:kyayB .36s ease-in-out infinite alternate}
+@keyframes kyayF{from{transform:rotate(-135deg)}to{transform:rotate(-168deg)}}
+@keyframes kyayB{from{transform:rotate(135deg)}to{transform:rotate(168deg)}}
+/* warm: eyes soften, hand on heart */
+.kid.warm .lid{transform:scaleY(.42)}.kid.warm .aF{transform:rotate(52deg)}
+.kid.warm .all{animation:kwarm 2.6s ease-in-out infinite}
+@keyframes kwarm{0%,100%{transform:rotate(2deg)}50%{transform:rotate(4deg) translateY(-4px)}}
+.kid.warm .hd{transform:rotate(-8deg)}
+/* wow: startled jump back, big eyes */
+.kid.wow .all{animation:kstartle .65s cubic-bezier(.2,.8,.3,1) 1 both}
+@keyframes kstartle{0%{transform:none}35%{transform:translateY(-40px) rotate(-8deg)}100%{transform:rotate(-3deg)}}
+.kid.wow .eyes{animation:none;transform:scale(1.25)}
+/* bored: slouches and yawns */
+.kid.bored .all{animation:kslouch 4s ease-in-out infinite}
+@keyframes kslouch{0%,100%{transform:rotate(-5deg) translateY(6px)}50%{transform:rotate(-7deg) translateY(8px)}}
+.kid.bored .mo{animation:kyawn 4s ease-in-out infinite}
+@keyframes kyawn{0%,52%,100%{transform:scaleY(0)}62%,80%{transform:scaleY(1.25)}}
+.kid.bored .aB{animation:kyawnarm 4s ease-in-out infinite}
+@keyframes kyawnarm{0%,52%,100%{transform:rotate(0)}62%,80%{transform:rotate(150deg)}}
+/* dream: dozes off, Zzz */
+.kid.dream .zz{opacity:1}
+.kid.dream .all{animation:kdoze 2.6s ease-in-out infinite}
+@keyframes kdoze{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(-6deg) translateY(5px)}}
+.kid .zz g{opacity:0}
+.kid.dream .zz g{animation:kzz 2.4s ease-out infinite}.kid.dream .zz g:nth-child(2){animation-delay:.8s}.kid.dream .zz g:nth-child(3){animation-delay:1.6s}
+@keyframes kzz{0%{opacity:0;transform:translate(0,12px)}30%{opacity:1}100%{opacity:0;transform:translate(20px,-34px)}}
+/* think: question mark, tapping foot */
+.kid.think .qm{opacity:1;animation:kqm 1.6s ease-in-out infinite}
+@keyframes kqm{50%{transform:translateY(-8px) rotate(6deg)}}
+.kid.think .lgF{animation:ktap .45s ease-in-out infinite alternate}
+@keyframes ktap{from{transform:rotate(0)}to{transform:rotate(-10deg)}}
+/* huff: arms crossed, steam, turns away */
+.kid.huff .stm{opacity:1}
+.kid.huff .stm circle{animation:kpuff 1.1s ease-out infinite}.kid.huff .stm circle:nth-child(2){animation-delay:.35s}.kid.huff .stm circle:nth-child(3){animation-delay:.7s}
+@keyframes kpuff{0%{transform:translateY(0) scale(.5);opacity:0}30%{opacity:1}100%{transform:translateY(-40px) scale(1.3);opacity:0}}
+.kid.huff .all{animation:kstomp 1.3s ease-in-out infinite}
+@keyframes kstomp{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-6deg) translateY(-9px)}}
+/* phone: head down, screen glowing, the world can wait */
+.kid.phone .aF{transform:rotate(62deg)}
+.kid.phone .ph{opacity:1;transform:rotate(-62deg)}
+.kid.phone .hd{transform:rotate(16deg) translateY(10px)}
+.kid.phone .pu{transform:translate(-3px,10px)}
+.kid.phone .scr{animation:kscr 1.2s steps(2) infinite}
+@keyframes kscr{50%{fill:#ffd27f}}
+.kid.phone .all{animation:kscroll 1.6s ease-in-out infinite}
+@keyframes kscroll{0%,100%{transform:rotate(2deg)}50%{transform:rotate(3deg) translateY(2px)}}
+/* nervous: sweat drop, jitter, hands clasped */
+.kid.nervous .sw{opacity:1;animation:ksw 1.4s ease-in infinite}
+@keyframes ksw{0%{transform:translateY(-6px)}100%{transform:translateY(16px)}}
+.kid.nervous .all{animation:kjit .16s linear infinite}
+@keyframes kjit{0%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+.kid.nervous .aF{transform:rotate(72deg)}.kid.nervous .aB{transform:rotate(-72deg)}
+.kid.nervous .mf{opacity:1}
+.kid.nervous .br .l{transform:translateY(-7px) rotate(-12deg)}.kid.nervous .br .r{transform:translateY(-7px) rotate(12deg)}
+/* facepalm */
+.kid.facepalm .aF{transform:rotate(142deg)}.kid.facepalm .hd{transform:rotate(-9deg) translateY(8px)}.kid.facepalm .mf{opacity:1}
+.kid.facepalm .all{transform:rotate(-3deg);animation:none}
+/* me / point / shrug: bigger */
+.kid.me .all{animation:kpuffup 1.3s ease-in-out infinite}
+@keyframes kpuffup{0%,100%{transform:scale(1.03)}50%{transform:scale(1.07) translateY(-6px)}}
+.kid.point .all{transform:rotate(5deg);animation:none}
+.kid.point .aF{animation:kwag .42s ease-in-out infinite alternate}
+@keyframes kwag{from{transform:rotate(-80deg)}to{transform:rotate(-100deg)}}
+.kid.shrug .all{animation:kshrug 1.4s ease-in-out infinite}
+@keyframes kshrug{0%,60%,100%{transform:none}25%{transform:translateY(-12px) scaleY(1.03)}}
+/* walking: legs step, arms swing, body bobs (set by S.at / S.walk) */
+.kid[data-walk] .lgB{animation:kstepA .38s ease-in-out infinite alternate}
+.kid[data-walk] .lgF{animation:kstepB .38s ease-in-out infinite alternate}
+.kid[data-walk] .all{animation:kwalkbob .19s ease-in-out infinite alternate}
+.kid[data-walk] .aF{animation:kswingA .38s ease-in-out infinite alternate}
+.kid[data-walk] .aB{animation:kswingB .38s ease-in-out infinite alternate}
+@keyframes kstepA{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes kstepB{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes kwalkbob{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+@keyframes kswingA{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+@keyframes kswingB{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+/* one-shot jolt when something lands */
+.kid.jolt .all{animation:kjolt .45s cubic-bezier(.2,.8,.3,1) 1}
+@keyframes kjolt{30%{transform:translateY(-16px) scale(1.04,.96)}}
+@media (prefers-reduced-motion:reduce){.kid .all,.kid .aF,.kid .aB,.kid .lgB,.kid .lgF,.kid .hd,.kid .tr path,.kid .zz g,.kid .stm circle{animation:none!important}}
+/* shoes and smells (slide 23) */
+.kid .stk{opacity:0;transition:opacity .6s}
+.kid[data-stink] .stk{opacity:1}
+.kid[data-stink] .stk path{transform-box:fill-box;transform-origin:bottom;animation:kstink 1.2s ease-in-out infinite}
+.kid[data-stink] .stk path:nth-child(2){animation-delay:.4s}.kid[data-stink] .stk path:nth-child(3){animation-delay:.8s}
+@keyframes kstink{0%{transform:translateY(8px) scaleY(.6);opacity:0}40%{opacity:1}100%{transform:translateY(-26px) scaleY(1.1);opacity:0}}
+.kid[data-moc] .sh{fill:#9a6332;stroke:#5e3a1a;stroke-width:3}
+.kid.m[data-bare] .sh{fill:#E2B48C}.kid.k[data-bare] .sh{fill:#8D5A3B}
+.prop{position:absolute;pointer-events:none}
+.prop.moc2{width:150px;height:60px;animation:dvin .4s var(--spring) both}
+.prop.mpath{height:10px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(234,244,246,.35) 0 18px,transparent 18px 34px)}
+.prop.mpath i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(90deg,#9be564,#FFC85C);transition:width 3.2s linear}
+.prop.mpath b{position:absolute;right:-20px;bottom:16px;padding:8px 16px;border-radius:10px;background:#FFC85C;color:#0A2E4F;font:800 24px var(--head);letter-spacing:.08em;white-space:nowrap}
+.prop.mpath em{position:absolute;left:0;bottom:22px;font:800 22px var(--head);letter-spacing:.08em;color:var(--ice);font-style:normal}
+.prop.cloud{font-size:110px;animation:kcloud 2.4s ease-out both}
+@keyframes kcloud{0%{opacity:0;transform:scale(.4)}25%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1.4)}}
+/* everyday places (slide 25) */
+.cs .sbk{position:absolute;inset:0;border-radius:26px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.cs .sbk svg{position:absolute;inset:0;width:100%;height:100%}
+.cs .sbk .where{position:absolute;left:18px;top:14px;padding:6px 14px;border-radius:999px;background:rgba(3,17,29,.72);font:800 16px var(--head);letter-spacing:.14em;text-transform:uppercase;color:#EAF4F6;z-index:2}
+.cs .sbk.swap{animation:qIn .6s var(--ease) both}
+#stScript .ccap{padding:16px 0 12px;background:linear-gradient(0deg,rgba(3,17,29,.9),rgba(3,17,29,0));border-radius:0 0 26px 26px}
+.cs .dvb.a{border:4px solid #9B7BFF}.cs .dvb.a::after{border-top-color:#9B7BFF}
 /* bubbles */
 .cbubs{position:absolute;inset:0;pointer-events:none;z-index:3}
 .cs .dvb{position:absolute;max-width:var(--bw,430px);padding:14px 22px;border-radius:26px;background:#fff;color:#0A2E4F;font:700 26px/1.25 var(--body);box-shadow:0 14px 30px rgba(0,0,0,.35);transform-origin:var(--ox,30px) 120%;animation:dvin .38s var(--spring) both}
@@ -2195,6 +2342,27 @@ button.cardx:active{transform:scale(.96)}
 .s-next .d .tw.hot{color:#fff;text-shadow:0 0 28px rgba(127,211,218,.7)}
 .s-rate .rt.love{border-color:var(--coral);box-shadow:0 0 60px rgba(255,107,91,.45)}
 @media (prefers-reduced-motion:reduce){.kn .nb,.s-credits .abc .bs .L,.s-scene .pills span,.chs.fly.show .chb,.msteps li.tapact.cur b,.s-knot.run .ktimer .r30{animation:none!important}.qw,.s-title5 .tquote .tw{transition:none}.s-selfc .htile.on>img:first-child.live .s-script .scol span{animation:none}}
+/* ===== E6 · layouts that give the characters room to act (slides 16, 17, 20, 25) ===== */
+.s-selfc .htile,.s-gen .gtile2{left:108px!important;width:640px;height:170px!important;border-radius:18px;background:rgba(6,26,44,.78);border:2px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;transition:transform .6s var(--spring),opacity .5s,border-color .4s,background .4s}
+.s-selfc .htile[data-step="1"],.s-gen .gtile2[data-step="1"]{top:330px!important}
+.s-selfc .htile[data-step="2"],.s-gen .gtile2[data-step="2"]{top:520px!important}
+.s-selfc .htile[data-step="3"],.s-gen .gtile2[data-step="3"]{top:710px!important}
+.s-selfc .htile>img:first-child,.s-gen .gtile2>img:first-child{left:0;top:0;width:210px!important;height:100%!important;border-radius:0;box-shadow:none}
+.s-selfc .htile>img:nth-child(2){display:none}
+.s-selfc .htile b{left:240px;right:20px;top:22px;bottom:auto;font-size:32px}
+.s-selfc .htile span{left:240px;right:20px;top:66px;bottom:auto;font-size:21px;line-height:1.35}
+.s-gen .gtile2 .rkimg{display:none}
+.s-gen .gtile2 b{left:240px;right:20px;top:50%;transform:translateY(-50%);font-size:28px}
+.s-gen .gtile2 b::before{display:block;font:400 44px/1 var(--num);color:var(--coral);margin-bottom:6px}
+.s-gen .gtile2[data-step="1"] b::before{content:"1"}.s-gen .gtile2[data-step="2"] b::before{content:"2"}.s-gen .gtile2[data-step="3"] b::before{content:"3"}
+.s-selfc .htile.on,.s-gen .gtile2.on{opacity:.55}
+.s-selfc .htile.on.cur,.s-gen .gtile2.on.cur{opacity:1;border-color:var(--coral);background:linear-gradient(90deg,rgba(100,40,44,.92),rgba(28,20,40,.94));transform:translateX(14px)}
+.s-selfc .silent{left:108px;right:auto;width:640px;top:900px;text-align:left;font-size:28px;line-height:1.4}
+.s-selfc #stSelf,.s-gen #stGen{border-radius:30px}
+.s-script .scol{gap:10px}
+.s-script .scol span{padding:11px 22px;font-size:27px}
+.scard{position:absolute;left:108px;top:800px;width:820px;height:190px}
+.scard b{font-size:52px}
 </style></head><body>
 <div id="viewport"><div id="stage">
 
@@ -2339,9 +2507,9 @@ button.cardx:active{transform:scale(.96)}
 <!-- 12 · QUOTE -->
 <section class="slide bg-navy s-quote" data-id="quote" data-title="People don't care how much you know">
   <img class="ovl" src="media/029fcc8cb0f0.webp" alt="">
-  <div class="qmark pop" style="--d:.3s">“</div>
-  <p class="qtext rise" style="--d:.5s;font-size:80px;top:290px">People don’t care how much you know until they know how much you care.</p>
-  <p class="qsrc rise" style="--d:1s;top:720px">— The 7 Habits of Highly Effective Teens, p. 165</p>
+  <div class="qmark pop" style="--d:.3s;top:96px;font-size:200px">“</div>
+  <p class="qtext rise" style="--d:.5s;font-size:64px;top:200px;width:1600px">People don’t care how much you know until they know how much you care.</p>
+  <p class="qsrc rise" style="--d:1s;top:400px">— The 7 Habits of Highly Effective Teens, p. 165</p>
 </section>
 
 <!-- 13 · BAD LISTENER AWARDS -->
@@ -2431,6 +2599,7 @@ button.cardx:active{transform:scale(.96)}
   <h1 class="ttl abs split" style="left:104px;top:250px;font-size:130px;--d:.35s">Salad <span class="c">bowl</span></h1>
   <div class="srounds rise" style="--d:.7s"><button class="on" data-r="1"><small>ROUND 1</small><b>Describe it</b><span>“An instrument with strings that can be electric or acoustic”</span></button><button data-r="2"><small>ROUND 2 · PASSWORD</small><b>ONE word only</b><span>“Instrument”</span></button></div>
   <div class="stimer rise" style="--d:.9s"><button class="r30" id="sring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52"/></svg><b>2:00</b><em>TAP TO START</em></button><p id="sask">Stuck? Pass. No pressure.</p></div>
+  <button class="drawc scard rise" style="--d:.8s" id="scard"><small>SALAD BOWL WORD · CLUE-GIVER ONLY <i>TAP</i></small><b>Tap to draw a word</b></button>
 </section>
 
 <!-- 21 · DRAW IT, NO TALKING -->
@@ -3666,14 +3835,15 @@ deck($("#pcard2"), ["“My dog has been sick all week.”", "“I didn’t make 
 /* ================= E6 · lifelike Kai and Milo helper ================= */
 const kidSVG = (skin, hair, shirt, dark, curly) => `<svg viewBox="0 0 300 440"><g class="all">
     <ellipse cx="150" cy="428" rx="96" ry="11" fill="rgba(0,0,0,.28)"/>
-    <rect x="112" y="350" width="32" height="66" rx="15" fill="#12304d"/><rect x="156" y="350" width="32" height="66" rx="15" fill="#12304d"/>
-    <ellipse cx="124" cy="417" rx="25" ry="12" fill="#EAF4F6"/><ellipse cx="178" cy="417" rx="25" ry="12" fill="#EAF4F6"/>
+    <g class="lgB"><rect x="112" y="350" width="32" height="66" rx="15" fill="#12304d"/><ellipse class="sh" cx="124" cy="417" rx="25" ry="12" fill="#EAF4F6"/></g>
+    <g class="lgF"><rect x="156" y="350" width="32" height="66" rx="15" fill="#12304d"/><ellipse class="sh" cx="178" cy="417" rx="25" ry="12" fill="#EAF4F6"/></g>
+    <g class="stk" stroke="#9be564" stroke-width="6" fill="none" stroke-linecap="round"><path d="M104 404q-12-16 0-32q12-16 0-32"/><path d="M150 400q-12-16 0-32q12-16 0-32"/><path d="M198 404q-12-16 0-32q12-16 0-32"/></g>
     <rect x="138" y="212" width="24" height="24" fill="${skin}"/>
     <rect x="82" y="226" width="136" height="142" rx="48" fill="${shirt}"/>
     <path d="M112 320h76v24a14 14 0 0 1-14 14h-48a14 14 0 0 1-14-14z" fill="${dark}" opacity=".45"/>
     <path d="M140 236v34M160 236v34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
     <g class="aB"><path d="M95 252L88 338" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><circle cx="88" cy="346" r="16" fill="${skin}"/></g>
-    <g class="aF"><path d="M205 252L212 338" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><circle cx="212" cy="346" r="16" fill="${skin}"/></g>
+    <g class="aF"><path d="M205 252L212 338" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><g class="ph"><rect x="190" y="306" width="44" height="74" rx="9" fill="#1b2533"/><rect class="scr" x="196" y="314" width="32" height="52" rx="4" fill="#7fd3da"/></g><circle cx="212" cy="346" r="16" fill="${skin}"/></g>
     <g class="hd">
       <circle cx="76" cy="156" r="15" fill="${skin}"/><circle cx="224" cy="156" r="15" fill="${skin}"/>
       <circle cx="150" cy="150" r="76" fill="${skin}"/>
@@ -3689,7 +3859,30 @@ const kidSVG = (skin, hair, shirt, dark, curly) => `<svg viewBox="0 0 300 440"><
       <path class="mf" d="M134 193q16-12 32 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
       <path class="mg" d="M124 176h52q-3 30-26 30t-26-30z" fill="#4a1712"/><path class="mg" d="M136 196q14-9 28 0q-14 10-28 0z" fill="#e46a6a"/><g class="mo"><ellipse cx="150" cy="188" rx="18" ry="14" fill="#4a1712"/><ellipse cx="150" cy="196" rx="10" ry="5" fill="#e46a6a"/></g>
       <g class="wv" stroke="#7fd3da" stroke-width="5" fill="none" stroke-linecap="round"><path d="M244 140q8 16 0 32"/><path d="M258 130q14 26 0 52"/></g>
+      <g class="tr" fill="#8fdcff"><path d="M117 164q-8 13 0 18q8-5 0-18z"/><path d="M183 164q-8 13 0 18q8-5 0-18z"/></g>
+      <path class="sw" d="M236 92q-11 18 0 25q11-7 0-25z" fill="#bfe9ff"/>
+      <g class="stm" fill="rgba(234,244,246,.9)"><circle cx="92" cy="70" r="13"/><circle cx="210" cy="64" r="15"/><circle cx="150" cy="52" r="11"/></g>
+      <g class="zz" fill="#EAF4F6" font-family="Mont,sans-serif" font-weight="800"><g><text class="flipT" x="228" y="92" font-size="30">z</text></g><g><text class="flipT" x="248" y="62" font-size="38">z</text></g><g><text class="flipT" x="270" y="30" font-size="46">Z</text></g></g>
+      <g class="qm"><text class="flipT" x="226" y="70" font-size="70" font-weight="800" font-family="Mont,sans-serif" fill="#FFC85C">?</text></g>
     </g></g></svg>`;
+/* grown-ups: same rig as the kids (every pose works), own hair, faces and clothes */
+const adultSVG = (skin, hair, shirt, dark, back, front, extra) => kidSVG(skin, hair, shirt, dark, false)
+  .replace(/<path d="M73 152C66 84[^>]*\/>/, front)
+  .replace('<circle cx="76" cy="156" r="15"', back + '<circle cx="76" cy="156" r="15"')
+  .replace('<g class="br"', extra + '<g class="br"');
+const AV = {
+  mom: adultSVG("#C68B5E", "#2b1a12", "#9B7BFF", "#7a5be0",
+    '<path d="M66 150C56 60 244 60 234 150L244 250Q150 268 56 250Z" fill="#2b1a12"/>',
+    '<path d="M74 146C78 80 122 66 152 68c36 2 68 26 74 74-24-30-52-40-80-40-30 0-52 16-72 44z" fill="#2b1a12"/>',
+    '<circle cx="76" cy="180" r="6" fill="#FFC85C"/><circle cx="224" cy="180" r="6" fill="#FFC85C"/>'),
+  dad: adultSVG("#E8B996", "#5b3a22", "#3fae6a", "#2c8a50", "",
+    '<path d="M76 132C80 80 116 66 150 66s72 14 74 66c-14-24-44-32-74-32s-60 8-74 32z" fill="#5b3a22"/>',
+    '<path d="M94 186q10 44 56 46q46-2 56-46q-16 24-56 26q-40-2-56-26z" fill="#5b3a22" opacity=".92"/>'),
+  teacher: adultSVG("#9A6B4F", "#2a2a33", "#FFC85C", "#d9a23c",
+    '<circle cx="150" cy="56" r="28" fill="#2a2a33"/>',
+    '<path d="M74 140C76 84 118 70 150 70s74 14 76 70c-20-28-46-36-76-36s-56 8-76 36z" fill="#2a2a33"/>',
+    '<g fill="none" stroke="#1b2533" stroke-width="5"><circle cx="125" cy="148" r="21"/><circle cx="175" cy="148" r="21"/><path d="M146 146h8"/></g>')
+};
 const KV = { K: kidSVG("#8D5A3B", "#1b1410", "#18A0AE", "#0f7f8b", true), M: kidSVG("#E2B48C", "#4a2c1a", "#FF6B5B", "#d94f40", false) };
 if (!window.KIDSVG) window.KIDSVG = KV;
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -3701,18 +3894,36 @@ function mkStage(el, o) {
   const S = { el, o, sc: o.sc || 0.6, timers: [], pos: {}, st: { k: "", m: "" }, dead: false };
   el.classList.add("cs"); if (o.captop) el.classList.add("captop"); if (o.clip) el.classList.add("clip");
   el.style.left = o.x + "px"; el.style.top = o.y + "px"; el.style.width = o.w + "px"; el.style.height = o.h + "px";
-  el.innerHTML = `<div class="kid k">${KV.K}</div><div class="kid m">${KV.M}</div><div class="cbubs"></div><div class="ccap"></div>`;
+  el.innerHTML = `${o.bg ? '<div class="sbk"></div>' : ""}<div class="kid k">${KV.K}</div><div class="kid m">${KV.M}</div>${(o.extra || []).map((w) => `<div class="kid ${w}"></div>`).join("")}<div class="cbubs"></div><div class="ccap"></div>`;
+  (o.extra || []).forEach((w) => { S[w] = $(".kid." + w, el); S.st[w] = ""; });
   S.k = $(".kid.k", el); S.m = $(".kid.m", el); S.bubs = $(".cbubs", el); S.capEl = $(".ccap", el);
   S.k.style.setProperty("--sc", S.sc); S.m.style.setProperty("--sc", S.sc);
-  S.at = (who, x, y) => { S.pos[who] = { x, y }; S[who].style.left = x + "px"; S[who].style.top = y + "px"; };
+  S._wt = {};
+  S.at = (who, x, y) => {
+    const p = S.pos[who], e = S[who];
+    if (p && !RM && Math.abs(p.x - x) + Math.abs(p.y - y) > 6 && e.offsetParent) { e.dataset.walk = "1"; clearTimeout(S._wt[who]); S._wt[who] = setTimeout(() => delete e.dataset.walk, (parseFloat(e.style.getPropertyValue("--wd")) || 1.1) * 1000); }
+    S.pos[who] = { x, y }; e.style.left = x + "px"; e.style.top = y + "px";
+  };
+  /* walk somewhere facing the way you go (secs = how long the walk takes), then turn back unless keep */
+  S.walk = (who, x, y, secs = 1.4, keep) => {
+    const e = S[who], p = S.pos[who] || { x, y }, d = Math.sign(x - p.x) || 1, was = e.style.getPropertyValue("--fx");
+    e.style.setProperty("--wd", secs); e.style.transition = `left ${secs}s cubic-bezier(.4,0,.3,1),top ${Math.min(secs, .8)}s`;
+    e.style.setProperty("--fx", who === "k" ? d : -d);
+    S.at(who, x, y);
+    S.later(secs * 1000, () => { if (!keep) { if (was) e.style.setProperty("--fx", was); else e.style.removeProperty("--fx"); } e.style.transition = ""; e.style.removeProperty("--wd"); });
+  };
+  /* float emoji off someone's head */
+  S.emote = (who, chars, spread = 46) => { const h = S.head(who); [].concat(chars).forEach((c, i, a) => S.later(i * 260, () => floatText(c, h.x + (i - (a.length - 1) / 2) * spread, h.y - 110 * S.sc))); };
+  S.jolt = (who) => { const e = S[who]; e.classList.remove("jolt"); void e.offsetWidth; e.classList.add("jolt"); };
   S.later = (ms, fn) => { const t = setTimeout(() => { if (!S.dead) fn(); }, ms); S.timers.push(t); return t; };
   S.stop = () => { S.timers.forEach(clearTimeout); S.timers = []; };
   S.pose = (who, p) => { S.st[who] = p || ""; S[who].className = "kid " + who + (p ? " " + p : ""); };
+  S.both = (pk, pm) => { S.pose("k", pk); S.pose("m", pm); };
   S.head = (who) => { const r = toStage(S[who].getBoundingClientRect()); return { x: r.x + r.w / 2, y: r.y + 150 * S.sc }; };
   /* gaze: pupils + a little head turn toward a target ('k'|'m'|{x,y} in stage coords|null) */
   S.look = (who, tgt) => {
     const e = S[who]; let p = tgt;
-    if (tgt === "k" || tgt === "m") p = S.head(tgt);
+    if (typeof tgt === "string") p = S.head(tgt);
     if (!p) { e.style.setProperty("--lx", 0); e.style.setProperty("--ly", 0); e.style.setProperty("--hr", 0); return; }
     const h = S.head(who), mir = (who === "m" ? -1 : 1) * (parseFloat(e.style.getPropertyValue("--fx")) || 1);
     const ux = clampN((p.x - h.x) / 280, -1, 1) * mir, uy = clampN((p.y - h.y) / 280, -1, 1);
@@ -3739,7 +3950,10 @@ function mkStage(el, o) {
   S.cap = (t, cls) => { const c = S.capEl; c.textContent = t || ""; c.className = "ccap" + (cls ? " " + cls : ""); void c.offsetWidth; if (t) c.classList.add("in"); };
   S.reset = () => {
     S.stop(); S.clearBubs(); $$(".parrot", S.el).forEach((x) => x.remove());
-    S.k.style.removeProperty("--fx"); S.m.style.removeProperty("--fx"); S.pose("k", ""); S.pose("m", ""); S.cap(""); if (S.o.home) { S.at("k", S.o.home.k[0], S.o.home.k[1]); S.at("m", S.o.home.m[0], S.o.home.m[1]); }
+    $$(".prop", S.el).forEach((x) => x.remove());
+    ["k", "m", ...(S.o.extra || [])].forEach((w) => { const e = S[w]; clearTimeout(S._wt[w]); ["walk", "moc", "bare", "stink"].forEach((d) => delete e.dataset[d]); e.style.transition = ""; e.style.removeProperty("--wd"); e.style.removeProperty("--fx"); });
+    if (S.o.home) { S.pos.k = null; S.pos.m = null; }
+    S.pose("k", ""); S.pose("m", ""); S.cap(""); if (S.o.home) { S.at("k", S.o.home.k[0], S.o.home.k[1]); S.at("m", S.o.home.m[0], S.o.home.m[1]); }
     S.look("k", "m"); S.look("m", "k");
   };
   /* audience choices: 2 to 4 tappable options + a visible replay control */
@@ -3775,51 +3989,72 @@ addEventListener("pointermove", (e) => {
   if (RM || Date.now() - ptrT < 120) return; ptrT = Date.now();
   STAGES.forEach((S) => { if (!S.el.closest(".slide.active")) return; ["k", "m"].forEach((w) => { if (!S.st[w] && !S.follow) S.look(w, PTR); }); });
 });
-/* ---------------- 5 poor listening styles: Kai talks, Milo listens badly, the group picks what happens next ---------------- */
+/* ---------------- 5 poor listening styles: Kai tells a story, Milo acts out the poor style, the group picks what happens next ---------------- */
 (() => {
-  const sl = byId.styles, S = mkStage($("#stSty"), { x: 960, y: 250, w: 900, h: 610, sc: 0.9, clip: true, home: { k: [60, 120], m: [560, 120] } });
+  const sl = byId.styles, S = mkStage($("#stSty"), { x: 960, y: 250, w: 900, h: 610, sc: 1, clip: true, home: { k: [50, 140], m: [540, 140] } });
   const CH = S.ask($("#chSty"), "Audience pick · what happens next?", [
     { ico: "📣", txt: "Kai speaks up", fn: () => branch(0) },
     { ico: "🚶", txt: "Kai walks away", fn: () => branch(1) },
     { ico: "💡", txt: "Milo notices", fn: () => branch(2) }], () => { play(idx); CH.show(); });
-  let idx = 0, played = false;
+  let idx = 0;
   const L = (ms, f) => S.later(ms, f);
+  const sayK = (t, o = {}) => S.say("k", t, Object.assign({ bw: 420 }, o)), sayM = (t, o = {}) => S.say("m", t, Object.assign({ bw: 380 }, o));
+  const RETELL = ["Tell me about the puppy again? 🐶", "Wait, the FINALS? Tell me everything!", "Go back. The lake and your cousin, how was it?", "You said fine, but you look sad. What’s up?", "Sorry, that was all about me. How’s your grandma?"];
   const SC = [
-    () => { S.pose("k", "talk"); S.say("k", "I got a puppy this weekend! He's tiny and he sleeps in my shoe!");
-      S.pose("m", "dream"); L(700, () => S.say("m", "…is it lunch yet?…", { th: 1, quiet: 1 }));
-      L(4200, () => { S.pose("k", "sad"); S.pose("m", "wow"); S.say("m", "…huh? Sorry, what?"); S.cap("Spacing out · Kai feels invisible", "bad"); }); },
-    () => { S.pose("k", "talk"); S.say("k", "My soccer team made the finals!"); S.pose("m", "nod"); S.look("m", { x: 960, y: 1000 });
-      L(900, () => S.say("m", "Yeah.")); L(2100, () => S.say("m", "Uh-huh.")); L(3300, () => S.say("m", "Cool."));
-      L(4600, () => { S.pose("k", "sad"); S.pose("m", "nod"); S.say("k", "Did you even hear what I said?"); S.cap("Pretend listening · it only sounds like listening", "bad"); }); },
-    () => { S.pose("k", "talk"); S.say("k", "We went to the lake, my cousin visited, and then we had PIZZA."); S.pose("m", "bored");
-      L(3500, () => { S.pose("m", "wow"); S.say("m", "Wait, did you say PIZZA?!"); S.pose("k", "shrug"); });
-      L(5200, () => { S.say("k", "That's all you heard?"); S.cap("Selective listening · only the interesting part", "bad"); }); },
-    () => { S.pose("k", "sad"); S.say("k", "I'm fine."); S.look("k", { x: 700, y: 900 });
-      L(1400, () => { S.pose("m", "shrug"); S.say("m", "You said you're fine, so you're fine."); });
-      L(3600, () => { S.say("k", "(I'm really not fine…)", { th: 1 }); S.cap("Word listening · the face said something else", "bad"); }); },
-    () => { S.pose("k", "talk"); S.say("k", "My grandma had to go to the hospital."); S.pose("m", "listen");
-      L(3300, () => { S.pose("k", "sad"); S.pose("m", "me"); S.say("m", "That reminds me of ME…"); });
-      L(5000, () => { S.say("k", "…okay.", { th: 1 }); S.cap("Self-centered listening · everything is about me", "bad"); }); }
+    /* 1 · spacing out: Milo drifts off mid-story */
+    () => { S.both("talk", "listen"); sayK("I got a puppy this weekend! He’s tiny and he sleeps in my shoe! 🐶");
+      L(1400, () => { S.pose("m", "dream"); sayM("…is it lunch yet? 🍕", { th: 1, quiet: 1, bw: 280 }); });
+      L(3600, () => { S.hush("k"); S.pose("k", "point"); sayK("…Milo? MILO?", { bw: 260 }); });
+      L(4800, () => { S.pose("m", "wow"); S.hush("m"); sayM("…huh? Sorry, what?", { bw: 280 }); });
+      L(6000, () => { S.hush("k"); S.pose("k", "sad"); S.cap("Spacing out · Kai feels invisible", "bad"); }); },
+    /* 2 · pretend listening: eyes on the phone, “uh-huh” on autopilot */
+    () => { S.both("talk", "phone"); sayK("My soccer team made the FINALS! ⚽");
+      L(1300, () => sayM("Yeah.", { bw: 140 })); L(2300, () => sayM("Uh-huh.", { bw: 160 })); L(3300, () => sayM("Cool. 👍", { bw: 160 }));
+      L(4300, () => { S.hush("m"); S.pose("k", "huff"); sayK("Did you even hear what I said?", { bw: 360 }); });
+      L(6000, () => { S.pose("k", "sad"); S.cap("Pretend listening · it only sounds like listening", "bad"); }); },
+    /* 3 · selective listening: only the pizza gets through */
+    () => { S.both("talk", "bored"); sayK("We went to the lake, my cousin visited, I learned to fish, and then we had PIZZA.", { bw: 460 });
+      L(3600, () => { S.pose("m", "happy"); sayM("Wait, did you say PIZZA?! 🍕", { bw: 320 }); S.emote("m", ["🍕", "🍕"]); });
+      L(5200, () => { S.pose("m", ""); S.pose("k", "facepalm"); S.hush("m"); sayK("That’s ALL you heard?", { bw: 300 }); S.cap("Selective listening · only the interesting part", "bad"); }); },
+    /* 4 · word listening: hears the words, misses the face */
+    () => { S.both("sad", "listen"); S.look("k", { x: 300, y: 900 }); sayK("I’m fine.", { bw: 180 });
+      L(1500, () => { S.pose("m", "shrug"); sayM("You said you’re fine, so you’re fine! 👋", { bw: 360 }); });
+      L(3100, () => { S.hush("m"); S.pose("m", ""); S.walk("m", 1000, 140, 1.8, true); });
+      L(3900, () => { S.pose("k", "cry"); sayK("(I’m really not fine…)", { th: 1, quiet: 1, bw: 300 }); });
+      L(5600, () => S.cap("Word listening · the face said something else", "bad")); },
+    /* 5 · self-centered listening: Milo makes it all about Milo */
+    () => { S.both("sad", "listen"); sayK("My grandma had to go to the hospital.", { bw: 360 });
+      L(2400, () => { S.hush("k"); S.pose("m", "me"); S.walk("m", 380, 140, 0.9); });
+      L(3300, () => { S.pose("m", "talk"); S.at("k", 0, 160); S.pose("k", "hurt"); sayM("That reminds me of ME! When I broke my arm, I got SO many presents…", { bw: 420 }); });
+      L(6000, () => { S.pose("k", "sad"); sayK("…okay.", { th: 1, quiet: 1, bw: 160 }); S.cap("Self-centered listening · everything is about me", "bad"); }); }
   ];
   function branch(b) {
-    S.cap("");
-    if (b === 0) { S.pose("k", "point"); S.pose("m", "wow"); S.say("k", "Hey, can you really listen to me?");
-      L(2300, () => { S.pose("k", ""); S.pose("m", "listen"); S.look("m", "k"); S.say("m", "You're right. Sorry. Tell me again. I'm listening."); });
-      L(5200, () => { S.pose("k", "happy"); S.pose("m", "nod"); S.say("k", "Thanks!"); S.cap("Good choice · say what you need so they can listen", "good"); SFX.right(); }); }
-    else if (b === 1) { S.pose("k", "sad"); S.say("k", "Never mind."); L(1100, () => { S.hush("k"); S.pose("k", "sad"); S.at("k", -330, 120); }); 
-      L(2400, () => { S.pose("m", "sad"); S.look("m", { x: 0, y: 500 }); S.say("m", "…wait, where did he go?", { th: 1 }); });
-      L(4200, () => S.cap("When nobody listens, people stop sharing", "bad")); }
-    else { S.pose("k", ""); S.pose("m", "wow"); S.say("m", "Wait. I wasn't really listening. Sorry!");
-      L(2400, () => { S.pose("m", "listen"); S.look("m", "k"); S.say("m", "Tell me about the puppy again?"); S.pose("k", "happy"); });
-      L(5000, () => { S.say("k", "Thanks for noticing!"); S.cap("Great listeners catch themselves", "good"); SFX.right(); }); }
+    S.cap(""); S.clearBubs();
+    if (S.pos.m.x !== 540 || S.pos.k.x !== 50) { S.at("k", 50, 140); S.walk("m", 540, 140, 0.8); S.m.style.removeProperty("--fx"); }
+    if (b === 0) {
+      S.both("point", "wow"); S.say("k", "Hey. Can you really listen to me?", { bw: 360 });
+      L(2100, () => { S.pose("m", "facepalm"); S.say("m", "Oh no. You’re right.", { bw: 260 }); });
+      L(3600, () => { S.both("", "listen"); S.look("m", "k"); S.say("m", "Sorry. Tell me again. I’m listening. 👂", { bw: 360 }); });
+      L(5600, () => { S.both("happy", "warm"); S.say("k", "Thanks!", { bw: 140 }); S.emote("k", ["💬", "❤️"]); S.cap("Good choice · say what you need so they can listen", "good"); SFX.right(); });
+    } else if (b === 1) {
+      S.both("sad", ""); S.say("k", "Never mind.", { bw: 200 });
+      L(1200, () => { S.hush("k"); S.walk("k", -360, 140, 1.8, true); });
+      L(3000, () => { S.pose("m", "think"); S.look("m", { x: -400, y: 300 }); S.say("m", "…wait, where did he go?", { th: 1, bw: 300 }); });
+      L(4700, () => { S.pose("m", "sad"); S.cap("When nobody listens, people stop sharing", "bad"); SFX.wrong(); });
+    } else {
+      S.both("", "wow"); S.say("m", "Wait. I wasn’t really listening.", { bw: 340 });
+      L(1900, () => { S.pose("m", "facepalm"); S.say("m", "Sorry! 😬", { bw: 160 }); });
+      L(3200, () => { S.both("", "listen"); S.look("m", "k"); S.say("m", RETELL[Math.max(0, idx - 1)], { bw: 380 }); });
+      L(5200, () => { S.pose("k", "happy"); S.say("k", "Thanks for noticing!", { bw: 260 }); S.cap("Great listeners catch themselves", "good"); SFX.right(); });
+    }
   }
   function idle(i) {
-    S.reset(); CH.hide(); idx = i; played = false;
+    S.reset(); CH.hide(); idx = i;
     $$(".nom", sl.el).forEach((n, j) => n.classList.toggle("cur", j === i - 1));
     S.cap(i ? "" : "Kai tells a story. Milo is the poor listener.");
   }
   function play(i) {
-    idle(i); played = true; SC[i - 1](); S.later(i === 5 ? 6600 : 6200, () => { CH.show(); });
+    idle(i); SC[i - 1](); S.later(7200, () => { CH.show(); });
     // the choices appear once the scene has played; unclicked, the clicker moves on
   }
   idle(0);
@@ -3835,7 +4070,11 @@ addEventListener("pointermove", (e) => {
   const W = ["I", "didn’t", "say", "you", "had", "an", "attitude", "problem."];
   const M = ["Somebody ELSE said it. Not me.", "I never said that. Ever.", "I didn’t SAY it… but maybe I thought it.", "Not you. Someone else has the attitude problem.", "Had? You still have it.", "You have more than one.", "It’s a different problem, not your attitude.", "Your attitude is… interesting. Not a problem."];
   const TAKES = [0, 3, 6, 1], REACT = ["think", "wow", "think", "shrug"];
-  const sl = byId.samewords, S = mkStage($("#stSame"), { x: 0, y: 770, w: 1920, h: 280, sc: 0.55, captop: 1, home: { k: [110, 30], m: [1640, 30] } });
+  const sl = byId.samewords, S = mkStage($("#stSame"), { x: 0, y: 640, w: 1920, h: 440, sc: 0.86, captop: 1, home: { k: [40, 40], m: [1620, 40] } });
+  /* how Kai says it (one gesture per stressed word) and what Milo hears */
+  const KACT = ["me", "huff", "think", "point", "shrug", "talk", "point", "think"];
+  const MACT = ["think", "shrug", "hurt", "think", "huff", "facepalm", "nervous", "shrug"];
+  const HEARD = ["Wait… then WHO said it? 🤔", "You NEVER said that? Okay…", "So you THOUGHT it?! 😠", "Then who has the problem?", "HAD? So I still have it?! 😤", "I have MORE than one?! 😩", "Then what IS my problem? 😰", "Is that… a compliment? 🤷"];
   let curTake = -1;
   const SN = $("#sent"), MN = $("#smean"), K = $("#takek");
   SN.innerHTML = W.map((w, i) => `<button data-i="${i}">${w}</button>`).join("");
@@ -3845,22 +4084,29 @@ addEventListener("pointermove", (e) => {
     { ico: "❓", txt: "Ask: “Which word did you mean?”", fn: () => end(1) },
     { ico: "🪞", txt: "Mirror: “Sounds like you’re worried.”", fn: () => end(2) }], () => { if (curTake >= 0) take(curTake); });
   function end(b) {
-    S.clearBubs(); S.cap(""); S.pose("k", ""); S.pose("m", "");
-    if (b === 0) { S.pose("k", "yell"); S.pose("m", "yell"); S.say("m", "Yes you DID!", { side: "l", cls: "bad", bw: 300 }); S.later(900, () => S.say("k", "No I DIDN’T!", { side: "r", cls: "bad", bw: 300 }));
-      S.later(2600, () => { S.pose("k", "huff"); S.pose("m", "huff"); S.cap("Nobody understood anything", "bad"); SFX.wrong(); }); }
-    else if (b === 1) { S.pose("m", "lean"); S.pose("k", "listen"); S.say("m", "Which word did you mean?", { side: "l", bw: 300 });
-      S.later(2100, () => { S.pose("k", "talk"); S.pose("m", "listen"); S.say("k", "I meant: I’m not judging you. I’m just worried.", { side: "r", bw: 300 }); });
-      S.later(5300, () => { S.pose("k", ""); S.pose("m", "happy"); S.say("m", "Thanks for telling me.", { side: "l", cls: "good", bw: 300 }); S.cap("Seek first to understand", "good"); SFX.right(); }); }
-    else { S.pose("m", "lean"); S.pose("k", "nod"); S.say("m", "Sounds like you’re worried about me.", { side: "l", bw: 300 });
-      S.later(2300, () => { S.pose("k", "happy"); S.pose("m", "nod"); S.say("k", "Yes! Exactly.", { side: "r", cls: "good", bw: 300 }); S.cap("Mirroring: say it back in your own words", "good"); SFX.right(); }); }
+    S.stop(); S.clearBubs(); S.cap(""); S.reset();
+    if (b === 0) {                         /* snap back: it blows up, they turn their backs */
+      S.both("yell", "yell"); S.say("m", "Yes you DID!", { cls: "bad", bw: 300 }); S.later(900, () => S.say("k", "No I DIDN’T!", { cls: "bad", bw: 300 }));
+      S.later(2600, () => { S.clearBubs(); S.both("huff", "huff"); S.k.style.setProperty("--fx", -1); S.m.style.setProperty("--fx", -1); S.cap("Nobody understood anything", "bad"); SFX.wrong(); });
+    } else if (b === 1) {                  /* ask: Milo comes over and checks the meaning */
+      S.pose("m", "lean"); S.walk("m", 1420, 40, 1.2); S.say("m", "Which word did you mean?", { bw: 300 });
+      S.later(1800, () => { S.walk("k", 200, 40, 1); });
+      S.later(2900, () => { S.both("talk", "listen"); S.say("k", "I meant: I’m not judging you. I’m just worried.", { bw: 330 }); });
+      S.later(5600, () => { S.both("warm", "happy"); S.say("m", "Oh! Thanks for telling me.", { cls: "good", bw: 300 }); S.emote("m", ["💡", "❤️"]); S.cap("Seek first to understand", "good"); SFX.right(); });
+    } else {                               /* mirror: Milo names the feeling under the words */
+      S.pose("m", "warm"); S.walk("m", 1420, 40, 1.2); S.say("m", "Sounds like you’re worried about me.", { bw: 300 });
+      S.later(1600, () => S.walk("k", 200, 40, 1));
+      S.later(2700, () => { S.both("happy", "nod"); S.say("k", "Yes! Exactly.", { cls: "good", bw: 240 }); S.emote("k", ["❤️", "❤️"]); S.cap("Mirroring: say it back in your own words", "good"); SFX.right(); });
+    }
   }
   function take(i) {
     curTake = i;
     S.stop(); S.clearBubs(); S.cap(""); sl.el.classList.add("ch"); CH.show();
-    S.pose("k", "talk"); S.pose("m", ""); S.look("m", "k");
-    S.say("k", sentHTML(i), { side: "r", bw: 300 });
-    const r = REACT[TAKES.indexOf(i) < 0 ? 0 : TAKES.indexOf(i)];
-    S.later(2200, () => { S.pose("k", ""); S.pose("m", r); });
+    S.reset(); S.pose("k", KACT[i]); S.pose("m", "listen"); S.look("m", "k"); S.look("k", "m"); S.jolt("k");
+    S.say("k", sentHTML(i), { bw: 320 });
+    if (i === 2) S.later(1300, () => S.say("k", "(…but I thought it)", { th: 1, quiet: 1, keep: 1, side: "r", bw: 240 }));
+    S.later(2300, () => { S.pose("m", MACT[i]); S.jolt("m"); S.say("m", HEARD[i], { bw: 300 }); });
+    S.later(4300, () => S.pose("k", ""));
   }
   function red(i, label) {
     $$("button", SN).forEach((b) => b.classList.toggle("red", +b.dataset.i === i));
@@ -3954,6 +4200,24 @@ addEventListener("pointermove", (e) => {
   const sync = () => { const run = ring.classList.contains("run"); bowl.classList.toggle("wob", run && !RM); clearInterval(iv); if (run && !RM) iv = setInterval(spawn, 750); };
   new MutationObserver(sync).observe(ring, { attributes: true, attributeFilter: ["class"] });
   H.salad = Object.assign(H.salad || {}, { leave() { clearInterval(iv); bowl.classList.remove("wob"); $$(".wchip", sl.el).forEach((x) => x.remove()); }, enter() { sync(); } });
+})();
+
+/* ---------------- salad bowl: on-screen word slips; switching rounds puts every word back in the bowl ---------------- */
+(() => {
+  const sl = byId.salad, card = $("#scard"), face = $("b", card), cnt = $("small i", card);
+  const WORDS = ["Guitar", "Giraffe", "Pizza", "Volcano", "Soccer", "Piano", "Octopus", "Snowman", "Beach", "Robot", "Pirate", "Rainbow", "Skateboard", "Pancakes", "Dinosaur", "Fireworks", "Penguin", "Thunderstorm", "Birthday cake", "Roller coaster"];
+  let pool = [];
+  const refill = () => { pool = WORDS.map((_, i) => i).sort(() => Math.random() - 0.5); };
+  const fresh = () => { refill(); card.classList.remove("drawn"); face.textContent = "Tap to draw a word"; cnt.textContent = "TAP"; };
+  card.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!pool.length) refill();
+    const k = pool.pop();
+    card.classList.remove("flipin"); void card.offsetWidth; card.classList.add("flipin", "drawn");
+    face.textContent = WORDS[k]; cnt.textContent = `${WORDS.length - pool.length} / ${WORDS.length}`; SFX.whoosh();
+  });
+  $$(".srounds button", sl.el).forEach((b) => b.addEventListener("click", fresh));
+  fresh();
 })();
 
 /* ---------------- draw it: a doodle sketches itself while the silent ring runs ---------------- */
@@ -4140,112 +4404,290 @@ function mkQuote(id, o) {
   settle();
   return S;
 }
+/* Kai shows off what he knows while Milo is hurting; Milo walks off; Kai finally notices, goes over, and asks */
 mkQuote("quote", {
-  gap: 330, hot: [6, 13], stage: { x: 0, y: 790, w: 1920, h: 290, sc: 0.5, home: { k: [620, 55], m: [1150, 55] } },
-  start: (S) => { S.pose("k", "me"); S.pose("m", "bored"); S.say("k", "🧠", { th: 1, quiet: 1, bw: 90 }); },
-  word: (i, S) => { if (i === 7) { S.hush("k"); S.pose("k", "lean"); S.pose("m", "listen"); } },
-  fin: (S) => { S.pose("k", "happy"); S.pose("m", "happy"); const h = slideXY(S, S.head("m")); floatText("❤️", h.x, h.y - 80); floatText("❤️", h.x - 90, h.y - 40); sparkle(h.x, h.y - 40, 18); SFX.right(); }
-});
-mkQuote("moccasins", {
-  gap: 300, hot: [8, 13], stage: { x: 0, y: 690, w: 1920, h: 390, sc: 0.62, home: { k: [650, 90], m: [1040, 90] } },
-  start: (S) => { S.pose("k", "talk"); S.pose("m", "listen"); },
-  word: (i, S) => {
-    if (i === 2) { S.pose("k", ""); S.pose("m", ""); S.at("k", 1040, 120); S.at("m", 650, 70); }   // they walk past each other: a mile in the other's shoes
-    if (i === 8) { S.k.style.setProperty("--fx", -1); S.m.style.setProperty("--fx", -1); S.at("k", 1040, 90); S.at("m", 650, 90); S.look("k", "m"); S.look("m", "k"); }
+  gap: 420, hot: [6, 13], stage: { x: 0, y: 440, w: 1920, h: 640, sc: 1.08, home: { k: [470, 150], m: [1040, 150] } },
+  start: (S) => {
+    const L = (ms, f) => S.later(ms, f);
+    if (RM) { S.at("k", 900, 150); S.at("m", 1300, 150); S.both("warm", "warm"); S.cap("They didn’t need facts. They needed someone who cared.", "good"); return; }
+    S.both("talk", "sad");
+    S.say("k", "Did you know an octopus has THREE hearts? 🐙", { side: "l", bw: 400 });
+    L(1500, () => { S.pose("m", "cry"); S.say("m", "(I didn’t make the team…)", { th: 1, side: "r", bw: 330, quiet: 1 }); });
+    L(3000, () => { S.pose("k", "me"); S.say("k", "I know EVERYTHING about hearts. 🧠", { side: "l", bw: 400 }); });
+    L(4500, () => { S.hush("m"); S.pose("m", "sad"); S.walk("m", 1300, 150, 1.6, true); });
+    L(5300, () => { S.pose("k", "point"); S.say("k", "A blue whale’s heart is as big as a car!", { side: "l", bw: 400 }); });
+    L(7300, () => { S.hush("k"); S.pose("k", "wow"); S.look("k", "m"); S.say("k", "…wait. Where’d he go?", { th: 1, side: "l", bw: 340, quiet: 1 }); });
+    L(8900, () => { S.hush("k"); S.pose("k", ""); S.walk("k", 900, 150, 1.5); });
+    L(10500, () => { S.m.style.removeProperty("--fx"); S.look("m", "k"); S.pose("k", "listen"); S.say("k", "Hey… you okay?", { side: "l", bw: 260 }); });
+    L(12200, () => { S.pose("m", "cry"); S.say("m", "I didn’t make the team.", { side: "r", bw: 250 }); });
+    L(14200, () => { S.hush("m"); S.pose("m", "sad"); S.pose("k", "warm"); S.say("k", "That really hurts. I’m sorry. Want to talk?", { side: "l", bw: 330 }); });
+    L(16600, () => { S.hush("k"); S.pose("m", "warm"); S.say("m", "Thanks for asking. 💙", { side: "r", bw: 250, cls: "good" }); S.emote("m", ["❤️", "❤️", "❤️"]); SFX.right(); });
+    L(17400, () => S.cap("They didn’t need facts. They needed someone who cared.", "good"));
   },
-  fin: (S) => { S.pose("k", "wow"); S.pose("m", "wow"); S.say("m", "🤢", { th: 1, quiet: 1, bw: 90 }); SFX.wrong(); }
+  word: () => {},
+  fin: (S) => { if (RM) return; }
+});
+/* “Until you walk a mile in another man’s moccasins, you can’t imagine the smell.” Kai criticizes, borrows Milo’s moccasins, walks a real mile, and finds out */
+const MOCC = '<svg viewBox="0 0 150 60"><g fill="#9a6332" stroke="#5e3a1a" stroke-width="3"><path d="M6 44q0-22 30-24h18q16 0 16 18v8q0 8-10 8H14q-8 0-8-10z"/><path d="M78 44q0-22 30-24h18q16 0 16 18v8q0 8-10 8H86q-8 0-8-10z"/></g><g fill="#e6c08a"><circle cx="34" cy="30" r="3"/><circle cx="44" cy="30" r="3"/><circle cx="106" cy="30" r="3"/><circle cx="116" cy="30" r="3"/></g></svg>';
+mkQuote("moccasins", {
+  gap: 380, hot: [4, 8, 13], stage: { x: 0, y: 660, w: 1920, h: 420, sc: 0.82, captop: 1, home: { k: [230, 40], m: [560, 40] } },
+  start: (S) => {
+    const L = (ms, f) => S.later(ms, f), sayK = (t, o = {}) => S.say("k", t, Object.assign({ side: "r", bw: 330 }, o)), sayM = (t, o = {}) => S.say("m", t, Object.assign({ side: "r", bw: 300 }, o));
+    const prop = (cls, html, css) => { const d = document.createElement("div"); d.className = "prop " + cls; d.innerHTML = html; d.style.cssText = css; S.el.appendChild(d); return d; };
+    const end = () => { S.k.dataset.moc = 1; S.k.dataset.stink = 1; S.m.dataset.bare = 1; S.at("k", 1340, 40); S.both("facepalm", "happy"); S.cap("You can’t really understand someone until you’ve been where they’ve been.", "good"); };
+    if (RM) { end(); return; }
+    S.both("point", "sad"); S.look("k", "m");
+    sayK("Why are you so grumpy today, Milo?", { bw: 300 });
+    L(1500, () => { S.hush("k"); S.pose("m", "shrug"); sayM("Try walking in MY moccasins.", { bw: 280 }); });
+    // “walk”: Milo slips his moccasins off
+    L(3000, () => { S.hush("m"); S.m.dataset.bare = 1; S.pose("m", ""); prop("moc2", MOCC, "left:470px;top:350px"); SFX.pop(); });
+    L(3500, () => { S.pose("k", ""); S.walk("k", 380, 40, 0.8); });
+    L(4400, () => { $$(".moc2", S.el).forEach((x) => x.remove()); S.k.dataset.moc = 1; S.jolt("k"); SFX.whoosh(); sayK("Fine. Watch me.", { bw: 220, quiet: 1 }); });
+    // “a mile”: the long walk, with a mile counter
+    L(5400, () => {
+      S.hush("k");
+      const p = prop("mpath", "<i></i><b>0.0 / 1 MILE 🏁</b>", "left:600px;top:398px;width:1180px");
+      const em = $("b", p); void p.offsetWidth; $("i", p).style.width = "100%";
+      S.walk("k", 1340, 40, 3.2);
+      [0.25, 0.5, 0.75, 1].forEach((f, i) => L(800 * (i + 1), () => (em.textContent = (f === 1 ? "1" : f.toFixed(2)) + " / 1 MILE 🏁")));
+    });
+    // “moccasins”: the smell starts rising
+    L(6600, () => { S.k.dataset.stink = 1; });
+    L(7600, () => S.look("m", "k"));
+    // “smell”: it hits
+    L(8800, () => { S.k.style.setProperty("--fx", -1); S.pose("k", "wow"); prop("cloud", "💨", "left:1420px;top:250px"); S.emote("k", ["🤢", "👃"], 70); SFX.wrong(); });
+    L(9600, () => { S.pose("k", "facepalm"); sayK("Ohhh… NOW I get it.", { side: "l", bw: 260 }); });
+    L(11000, () => { S.pose("m", "happy"); sayM("Told you! 😅", { bw: 200 }); });
+    L(12000, () => S.cap("You can’t really understand someone until you’ve been where they’ve been.", "good"));
+  },
+  word: () => {},
+  fin: () => {}
 });
 
-/* ---------------- 16 · self-centered listening: Milo plays each style, Kai feels it ---------------- */
+/* ---------------- 16 · self-centered listening: Kai shares the same bad news three times; Milo answers by judging, advising, probing, and we see what it costs ---------------- */
 (() => {
-  const sl = byId.selfcentered, S = addStage(sl, "stSelf", { x: 0, y: 830, w: 1920, h: 250, sc: 0.42, home: { k: [40, 56], m: [1754, 56] } });
+  const sl = byId.selfcentered, S = addStage(sl, "stSelf", { x: 790, y: 300, w: 1090, h: 760, sc: 1.12, home: { k: [130, 220], m: [600, 220] } });
   const tile = (n) => $(`.htile[data-step="${n}"]`, sl.el);
+  const NEWS = "I got a D on my science test. 😞";
+  const L = (ms, f) => S.later(ms, f);
+  const sayK = (t, o = {}) => S.say("k", t, Object.assign({ bw: 360 }, o)), sayM = (t, o = {}) => S.say("m", t, Object.assign({ bw: 380 }, o));
+  const opens = () => { S.both("sad", "listen"); sayK(NEWS); };
   function scene(n, silent) {
     S.stop(); S.clearBubs(); S.cap(""); S.reset();
-    if (!n) return;
-    if (n === 1) { S.pose("k", silent ? "sad" : "talk"); S.pose("m", "bored"); if (!silent) { S.later(900, () => S.say("m", "(Busy judging…)", { th: 1, side: "l", bw: 340 })); S.later(3000, () => { S.pose("k", "sad"); S.say("k", "…never mind.", { th: 1, side: "r", bw: 300 }); }); } }
-    else if (n === 2) { S.pose("k", "shrug"); S.pose("m", "point"); if (!silent) S.say("m", "When I was your age…", { side: "l", bw: 340 }); }
-    else if (n === 3) { S.pose("k", "sad"); S.pose("m", "lean"); if (!silent) { S.say("m", "Why? And why? Tell me!", { side: "l", bw: 340 }); S.later(2200, () => S.say("k", "(I’m not ready to share that.)", { th: 1, side: "r", bw: 340 })); } }
-    else { S.pose("k", "think"); S.pose("m", "think"); S.look("k", { x: 960, y: 40 }); S.look("m", { x: 960, y: 40 }); if (!silent) { S.say("k", "Which of the 8 do I do most?", { th: 1, side: "r", bw: 360 }); S.later(1300, () => S.say("m", "🤫 Pick it. Keep it.", { th: 1, side: "l", bw: 320 })); } S.cap("Don’t say it. Keep it for your Baby Step."); }
-    if (!silent && n < 4) { S.later(500, () => { const c = elC(tile(n)); sparkle(c.x, c.y - 40, 18); }); }
+    $$(".htile", sl.el).forEach((t) => t.classList.toggle("cur", +t.dataset.step === n));
+    if (!n) { S.both("", ""); S.cap("Same news, three ways to not really listen."); return; }
+    if (n === 1) {                         /* judging: decides about Kai before understanding him */
+      if (silent) { S.both("sad", "huff"); S.cap("Judging · deciding before you understand", "bad"); return; }
+      opens();
+      L(1700, () => { S.pose("m", "huff"); sayM("(Ugh. He probably didn’t even study.)", { th: 1, quiet: 1 }); });
+      L(3500, () => { S.hush("m"); S.pose("m", "point"); sayM("Well… did you even study? 🙄"); });
+      L(5000, () => { S.hush("k"); S.pose("k", "hurt"); sayK("…never mind.", { th: 1, quiet: 1, bw: 200 }); });
+      L(6400, () => { S.pose("k", "sad"); sayK("(I studied all week.)", { th: 1, quiet: 1, bw: 260 }); S.cap("Judging · deciding before you understand", "bad"); SFX.wrong(); });
+    } else if (n === 2) {                  /* advising: jumps to fixing it */
+      if (silent) { S.both("facepalm", "point"); S.cap("Advising · fixing it before you understand it", "bad"); return; }
+      opens();
+      L(1700, () => { S.pose("m", "point"); sayM("You should make flashcards!"); });
+      L(2900, () => { S.walk("m", 470, 220, 0.6); sayM("And get a tutor! And quit video games! And…", { bw: 400 }); });
+      L(5000, () => { S.hush("m"); S.pose("m", "talk"); S.pose("k", "facepalm"); sayK("I didn’t ask for a plan. 😩", { bw: 300 }); });
+      L(6600, () => { S.pose("k", "sad"); S.cap("Advising · fixing it before you understand it", "bad"); SFX.wrong(); });
+    } else if (n === 3) {                  /* probing: digs before Kai is ready */
+      if (silent) { S.at("k", 20, 220); S.at("m", 380, 220); S.both("nervous", "lean"); S.cap("Probing · digging before they’re ready", "bad"); return; }
+      opens();
+      L(1600, () => { S.pose("m", "lean"); S.walk("m", 420, 220, 0.7); sayM("Why? What did you get wrong?"); });
+      L(3000, () => { S.pose("k", "nervous"); S.walk("k", 20, 220, 0.6, true); sayM("What did your mom say? Are you grounded? WHY?", { bw: 400 }); });
+      L(5200, () => { S.hush("m"); sayK("(I’m not ready to talk about that.)", { th: 1, quiet: 1, bw: 300 }); });
+      L(6700, () => { S.k.style.removeProperty("--fx"); S.cap("Probing · digging before they’re ready", "bad"); SFX.wrong(); });
+    } else {                               /* the silent question: which one is mine? */
+      S.both("think", "think"); S.look("k", { x: 545, y: 900 }); S.look("m", { x: 545, y: 900 });
+      S.cap("Don’t say it. Keep it for your Baby Step.");
+      if (!silent) { sayK("Which of the 8 do I do most?", { th: 1, bw: 330, quiet: 1 }); L(1500, () => sayM("🤫 Pick it. Keep it.", { th: 1, bw: 260 })); }
+      return;
+    }
+    if (!silent) L(9000, () => { S.cap("What Kai needed: someone to just listen.", "good"); S.both("think", "think"); });
+    if (!silent) S.later(400, () => { const c = elC(tile(n)); sparkle(c.x + 260, c.y, 18); });
   }
   H.selfcentered = { step(st, silent) { if (!silent && st.step) SFX.pop(); scene(st.step, silent); }, leave() { S.reset(); } };
 })();
-
-/* ---------------- 17 · genuine listening: Kai and Milo show eyes-heart-ears, shoes and mirroring ---------------- */
+/* ---------------- 17 · genuine listening: Milo shares big news; Kai does each step for real ---------------- */
 (() => {
-  const sl = byId.genuine, S = addStage(sl, "stGen", { x: 0, y: 840, w: 1920, h: 235, sc: 0.42, home: { k: [40, 50], m: [1754, 50] } });
+  const sl = byId.genuine, S = addStage(sl, "stGen", { x: 790, y: 300, w: 1090, h: 760, sc: 1.12, home: { k: [130, 220], m: [600, 220] } });
   const tile = (n) => $(`.gtile2[data-step="${n}"]`, sl.el);
-  const swap = () => { S.at("k", 1754, 50); S.at("m", 40, 50); S.later(1250, () => { S.k.style.setProperty("--fx", -1); S.m.style.setProperty("--fx", -1); S.look("k", "m"); S.look("m", "k"); }); };
+  const L = (ms, f) => S.later(ms, f);
+  const sayK = (t, o = {}) => S.say("k", t, Object.assign({ bw: 360 }, o)), sayM = (t, o = {}) => S.say("m", t, Object.assign({ bw: 360 }, o));
   function scene(n, silent) {
     S.stop(); S.clearBubs(); S.cap(""); S.reset();
-    if (!n) return;
-    if (n === 1) {
-      S.pose("k", "talk"); S.pose("m", "listen");
-      if (!silent) { S.say("m", "👀 ❤️ 👂", { th: 1, side: "l", bw: 220 }); const h = slideXY(S, S.head("m")); ["👀", "❤️", "👂"].forEach((e, i) => S.later(600 + i * 500, () => floatText(e, h.x - 40 + i * 40, h.y - 90))); }
-    } else if (n === 2) {
-      S.pose("k", "think"); S.pose("m", "think");
-      if (silent) { S.at("k", 1754, 50); S.at("m", 40, 50); S.k.style.setProperty("--fx", -1); S.m.style.setProperty("--fx", -1); }
-      else { S.pose("k", ""); S.pose("m", ""); swap(); S.later(1400, () => { S.pose("k", "think"); S.pose("m", "think"); S.cap("Understanding happens when you see others’ perspectives."); }); }
-    } else {
-      S.pose("k", "lean"); S.pose("m", "lean");
-      if (!silent) { S.say("m", "So what you’re saying is…", { side: "r", bw: 360 }); S.later(2600, () => { S.pose("k", "happy"); S.pose("m", "nod"); S.say("k", "Yes! Exactly.", { side: "l", cls: "good", bw: 300 }); S.cap("Mirror it back in your own words."); SFX.right(); }); }
+    $$(".gtile2", sl.el).forEach((t) => t.classList.toggle("cur", +t.dataset.step === n));
+    if (!n) { S.both("phone", "sad"); S.cap("Milo has something big to share."); return; }
+    if (n === 1) {                         /* eyes, heart and ears: phone down, turn, lean in */
+      if (silent) { S.both("listen", "talk"); S.cap("Eyes, heart and ears: phone down, all of you listening", "good"); return; }
+      S.both("phone", "sad"); sayM("My best friend is moving away. 😢");
+      L(1600, () => { S.pose("k", "wow"); S.look("k", "m"); });
+      L(2300, () => { S.pose("k", "listen"); S.emote("k", ["👀", "❤️", "👂"], 60); S.cap("Phone down. Eyes up. Heart open."); });
+      L(3900, () => { S.pose("m", "talk"); sayM("She’s been my best friend since first grade."); });
+      L(6200, () => { S.both("nod", "sad"); S.cap("Eyes, heart and ears: phone down, all of you listening", "good"); SFX.right(); });
+    } else if (n === 2) {                  /* stand in their shoes: Kai literally takes Milo's spot */
+      if (silent) { S.at("k", 600, 220); S.at("m", 130, 220); S.k.style.setProperty("--fx", -1); S.m.style.setProperty("--fx", -1); S.both("think", "sad"); S.cap("See it from their side", "good"); return; }
+      S.both("", "sad"); sayM("I don’t know who I’ll sit with at lunch.", { bw: 380 });
+      L(2000, () => { S.hush("m"); S.walk("m", 130, 220, 1.4, true); S.walk("k", 600, 220, 1.4, true); });
+      L(3600, () => { S.k.style.setProperty("--fx", -1); S.m.style.setProperty("--fx", -1); S.look("k", "m"); S.look("m", "k"); S.pose("k", "think"); sayK("(If I were him… I’d feel lonely. And scared to start over.)", { th: 1, quiet: 1, bw: 380 }); });
+      L(6400, () => { S.pose("k", "warm"); S.cap("See it from their side", "good"); SFX.right(); });
+    } else {                               /* mirror it back, feeling included */
+      if (silent) { S.both("warm", "happy"); S.cap("Mirror it: your own words, and name the feeling", "good"); return; }
+      S.both("listen", "sad"); sayM("I don’t know who I’ll sit with at lunch.", { bw: 380 });
+      L(2100, () => { S.hush("m"); S.pose("k", "warm"); sayK("So you’re worried you’ll feel alone without her.", { bw: 380 }); });
+      L(4600, () => { S.hush("k"); S.pose("m", "wow"); });
+      L(5200, () => { S.pose("m", "happy"); sayM("Yes! Exactly. 💙", { bw: 220, cls: "good" }); S.emote("m", ["❤️", "❤️"]); SFX.right(); });
+      L(6400, () => S.cap("Mirror it: your own words, and name the feeling", "good"));
     }
-    if (!silent) S.later(500, () => { const c = elC(tile(n)); sparkle(c.x, c.y - 40, 18); });
+    if (!silent) S.later(400, () => { const c = elC(tile(n)); sparkle(c.x + 260, c.y, 18); });
   }
   H.genuine = { step(st, silent) { if (!silent && st.step) SFX.pop(); scene(st.step, silent); }, leave() { S.reset(); } };
 })();
-
-/* ---------------- 22 · so much is said without words: Kai says "I'm fine." and the room picks what Milo watches ---------------- */
+/* ---------------- 22 · so much is said without words: Kai says "I'm fine." but his face, body and voice say otherwise; Milo watches the clue the room picks, then Kai opens up ---------------- */
 (() => {
   const sl = byId.nowords;
-  const S = addStage(sl, "stNoWords", { x: 0, y: 440, w: 1920, h: 560, sc: 0.62, captop: 1, home: { k: [610, 130], m: [1124, 130] } });
-  const host = addChoices(sl, "chNoWords", "left:360px;top:846px;width:1200px");
+  const S = addStage(sl, "stNoWords", { x: 0, y: 380, w: 1920, h: 480, sc: 0.82, home: { k: [560, 80], m: [1100, 80] } });
+  const say0 = S.say; S.say = (who, t, o = {}) => say0(who, t, Object.assign({ side: who === "k" ? "l" : "r" }, o));
+  const host = addChoices(sl, "chNoWords", "left:360px;top:886px;width:1200px");
   const FINAL = "Listen with your eyes and heart, not just your ears.";
+  const L = (ms, f) => S.later(ms, f);
   const CH = S.ask(host, "Audience pick · what does Milo watch?", [
     { ico: "👀", txt: "Kai’s face", fn: () => end(0) },
     { ico: "🧍", txt: "Kai’s body", fn: () => end(1) },
-    { ico: "🎵", txt: "Kai’s tone", fn: () => end(2) }], () => { base(); CH.show(); });
+    { ico: "🎵", txt: "Kai’s tone", fn: () => end(2) }], () => { base(); fine(); CH.show(); });
   function base() { S.reset(); }
-  function ask() { base(); S.pose("k", "sad"); S.say("k", "I’m fine.", { bw: 280 }); S.later(1400, () => { S.pose("m", "think"); S.say("m", "🤔", { th: 1, quiet: 1, bw: 90 }); }); S.later(2600, () => CH.show()); }
+  const fine = () => { S.both("sad", "listen"); S.look("k", { x: 600, y: 1000 }); S.say("k", "I’m fine.", { bw: 200 }); };
+  function ask() {
+    base(); S.at("k", -340, 80); S.at("m", 1100, 80); S.pose("m", "");
+    L(50, () => { S.pose("k", "sad"); S.walk("k", 560, 80, 2.4); });
+    L(2600, () => { S.pose("m", "happy"); S.say("m", "Hey Kai! How are you? 👋", { bw: 330 }); });
+    L(4100, () => { S.hush("m"); fine(); });
+    L(5300, () => { S.pose("m", "think"); S.say("m", "🤔", { th: 1, quiet: 1, bw: 90 }); });
+    L(6300, () => CH.show());
+  }
   function end(b) {
-    base(); S.pose("k", b === 1 ? "huff" : "sad"); S.say("k", "I’m fine.", { bw: 280 });
-    if (b === 0) { S.pose("m", "lean"); S.later(1500, () => { S.say("m", "Your face says something else.", { bw: 520 }); S.cap("Eyes · the face tells the story"); }); }
-    else if (b === 1) { S.pose("m", "think"); S.look("m", { x: 700, y: 300 }); S.later(1500, () => { S.say("m", "Your body says something else.", { bw: 520 }); S.cap("Body language · 53%"); }); }
-    else { S.pose("m", "listen"); S.later(1500, () => { S.say("m", "Your voice says something else.", { bw: 520 }); S.cap("Tone & emotion · 40%"); }); }
-    S.later(4300, () => { S.pose("m", "nod"); S.pose("k", "happy"); S.say("k", "Thanks for noticing!", { cls: "good", bw: 320 }); S.cap(FINAL, "good"); SFX.right(); const h = slideXY(S, S.head("k")); sparkle(h.x, h.y - 30, 22); });
+    base(); S.pose("m", "listen");
+    if (b === 0) {                         /* the face: eyes down, a tear he wipes away */
+      S.pose("k", "cry"); S.look("k", { x: 600, y: 1000 }); S.say("k", "I’m fine.", { bw: 200 });
+      L(1200, () => { S.pose("m", "lean"); S.walk("m", 900, 80, 1); });
+      L(2400, () => { S.say("m", "Your face says something else.", { bw: 380 }); S.cap("Eyes · the face tells the story"); });
+    } else if (b === 1) {                  /* the body: arms crossed, turns away, steps back */
+      S.pose("k", "huff"); S.k.style.setProperty("--fx", -1); S.say("k", "I’m fine.", { bw: 200 }); L(600, () => S.walk("k", 460, 80, 0.8, true));
+      L(1600, () => { S.pose("m", "think"); S.look("m", "k"); });
+      L(2500, () => { S.say("m", "Arms crossed, turned away… your body says something else.", { bw: 420 }); S.cap("Body language · 53%"); });
+    } else {                               /* the voice: a flat, slow sigh */
+      S.pose("k", "bored"); S.say("k", "I’m… fine… 😮‍💨", { bw: 240 });
+      L(1400, () => { S.pose("m", "listen"); S.emote("m", ["👂"]); });
+      L(2500, () => { S.say("m", "You sound really flat. Your voice says something else.", { bw: 420 }); S.cap("Tone & emotion · 40%"); });
+    }
+    L(5200, () => { S.k.style.removeProperty("--fx"); S.at("k", 560, 80); S.at("m", 1000, 80); S.both("sad", "warm"); S.look("k", "m"); S.say("k", "…I lost my phone. My parents are going to be so mad.", { bw: 420 }); });
+    L(8200, () => { S.say("m", "That sounds stressful. Want help looking?", { bw: 380 }); });
+    L(10200, () => { S.both("happy", "happy"); S.say("k", "Yes! Thanks for noticing.", { cls: "good", bw: 320 }); S.cap(FINAL, "good"); SFX.right(); S.emote("k", ["💙", "🔍"]); });
   }
   H.nowords = {
-    step(st, silent) { S.stop(); CH.hide(); if (!st.step) { base(); S.pose("k", "think"); S.pose("m", "think"); return; } if (silent) { base(); CH.show(); return; } SFX.pop(); ask(); },
+    step(st, silent) { S.stop(); CH.hide(); if (!st.step) { base(); S.both("think", "think"); return; } if (silent) { base(); fine(); CH.show(); return; } SFX.pop(); ask(); },
     leave() { S.reset(); CH.hide(); }
   };
 })();
-
-/* ---------------- 25 · mirroring script: tap a starter and Kai tries it on Milo ---------------- */
+/* ---------------- 25 · mirroring script: every practice line happens somewhere real (home, gym, cafeteria, classroom, the school stage)
+   with the person who would really be listening (Mom, Dad, a teacher or Kai). Tap a phrase and they use it, worded for that exact moment. ---------------- */
+const PLACES = {
+  home: ['🏠 At home', '<rect width="900" height="430" fill="#2a4d6e"/><rect y="330" width="900" height="100" fill="#1b3550"/><rect x="560" y="60" width="200" height="150" rx="10" fill="#9fd3ff"/><rect x="560" y="60" width="200" height="150" rx="10" fill="none" stroke="#EAF4F6" stroke-width="10"/><path d="M660 60v150M560 135h200" stroke="#EAF4F6" stroke-width="6"/><path d="M540 50q30 90 0 180M780 50q-30 90 0 180" stroke="#FF6B5B" stroke-width="26" fill="none" stroke-linecap="round"/><rect x="250" y="250" width="260" height="90" rx="26" fill="#3e6e93"/><rect x="230" y="220" width="300" height="60" rx="26" fill="#4d83ad"/><rect x="110" y="90" width="90" height="70" rx="6" fill="#FFC85C"/><rect x="120" y="100" width="70" height="50" rx="4" fill="#ffe7a8"/><path d="M850 330V150" stroke="#cfd8df" stroke-width="6"/><path d="M820 150h60l-14-44h-32z" fill="#FFC85C"/>'],
+  gym: ['🏀 School gym', '<rect width="900" height="430" fill="#3a3550"/><rect y="320" width="900" height="110" fill="#b8814a"/><path d="M0 345h900M0 380h900" stroke="#9a6a3a" stroke-width="3"/><g fill="#2b2840"><rect x="40" y="200" width="420" height="40"/><rect x="40" y="240" width="420" height="40" fill="#24223a"/><rect x="40" y="280" width="420" height="40" fill="#1e1c32"/></g><rect x="720" y="60" width="120" height="80" rx="6" fill="#EAF4F6"/><rect x="752" y="96" width="56" height="34" fill="none" stroke="#FF6B5B" stroke-width="5"/><path d="M752 140h56l-8 50h-40z" fill="none" stroke="#EAF4F6" stroke-width="3"/><circle cx="600" cy="300" r="22" fill="#FF8A3D"/><path d="M578 300h44M600 278v44" stroke="#5a2a10" stroke-width="3"/><text x="120" y="120" font-family="Mont,sans-serif" font-weight="800" font-size="40" fill="#FFC85C">TEAM LIST</text><rect x="120" y="132" width="230" height="8" rx="4" fill="#FFC85C" opacity=".5"/>'],
+  cafe: ['🍎 Cafeteria', '<rect width="900" height="430" fill="#2d5a5e"/><g fill="#346a6f"><rect x="0" y="0" width="900" height="40"/></g><rect y="330" width="900" height="100" fill="#cfd8df"/><path d="M0 330h900" stroke="#9fb0bb" stroke-width="4"/><rect x="380" y="250" width="480" height="26" rx="8" fill="#EAF4F6"/><path d="M420 276v60M820 276v60" stroke="#9fb0bb" stroke-width="10"/><rect x="430" y="232" width="80" height="20" rx="4" fill="#FF6B5B"/><rect x="620" y="232" width="80" height="20" rx="4" fill="#18A0AE"/><rect x="60" y="70" width="220" height="70" rx="12" fill="#FFC85C"/><text x="96" y="118" font-family="Mont,sans-serif" font-weight="800" font-size="36" fill="#0A2E4F">LUNCH</text>'],
+  stage: ['🎭 School stage', '<rect width="900" height="430" fill="#1b1430"/><path d="M450 0l-170 430h340z" fill="#fff6c8" opacity=".14"/><rect y="340" width="900" height="90" fill="#8a5a33"/><path d="M0 0h140q-20 220 20 430H0z" fill="#c0392b"/><path d="M900 0H760q20 220-20 430h160z" fill="#c0392b"/><path d="M0 0h900v46q-225 30-450 0t-450 0z" fill="#a93226"/><text x="330" y="120" font-family="Mont,sans-serif" font-weight="800" font-size="30" fill="#FFC85C" opacity=".8">FRIDAY 7PM</text>'],
+  class: ['📚 Classroom', '<rect width="900" height="430" fill="#2f4a3f"/><rect y="330" width="900" height="100" fill="#6b4a32"/><rect x="300" y="50" width="420" height="190" rx="10" fill="#1f5a3c" stroke="#8a5a33" stroke-width="12"/><text x="340" y="120" font-family="Mont,sans-serif" font-weight="800" font-size="34" fill="#EAF4F6" opacity=".9">Science test</text><text x="360" y="200" font-family="Mont,sans-serif" font-weight="800" font-size="64" fill="#FFC85C">A+ ✓</text><circle cx="140" cy="100" r="40" fill="#EAF4F6"/><path d="M140 100V72M140 100l18 10" stroke="#0A2E4F" stroke-width="5" stroke-linecap="round"/><rect x="760" y="270" width="120" height="16" fill="#8a5a33"/><circle cx="800" cy="256" r="16" fill="#e74c3c"/>']
+};
+const PROPS = {
+  dog: '<svg viewBox="0 0 200 110"><ellipse cx="100" cy="96" rx="96" ry="14" fill="#18A0AE" opacity=".6"/><ellipse cx="96" cy="70" rx="62" ry="26" fill="#b07a45"/><circle cx="156" cy="64" r="26" fill="#b07a45"/><path d="M168 46q18 8 10 34q-12-6-14-26z" fill="#7a4f2a"/><path d="M146 66q4 4 8 0" stroke="#3a2412" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="178" cy="70" r="5" fill="#3a2412"/><path d="M34 64q-24-6-28 10" stroke="#b07a45" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="120" y="30" width="30" height="12" rx="4" fill="#bfe9ff"/></svg>',
+  tv: '<svg viewBox="0 0 220 170"><rect x="10" y="10" width="200" height="120" rx="12" fill="#1b2533"/><rect x="22" y="22" width="176" height="96" rx="6" fill="#7fd3da"/><text x="40" y="66" font-family="Mont,sans-serif" font-weight="800" font-size="26" fill="#0A2E4F">LEVEL 50</text><text x="40" y="100" font-family="Mont,sans-serif" font-weight="800" font-size="26" fill="#FF6B5B">YOU WIN!</text><rect x="90" y="130" width="40" height="30" fill="#1b2533"/></svg>'
+};
+/* line → [place, who listens, prop, good news?, five mirrors (one per starter), two things they share when someone listens, the answer to “why?”] */
+const TALK = {
+  "My dog has been sick all week.": ["home", "mom", "dog", 0,
+    ["It sounds like you feel really worried about him.", "You feel that something is really wrong with him.", "So what you’re saying is he’s been sick a long time and it’s scary.", "I can see that you’re feeling scared for him.", "So, as I see it, you’re worried he won’t get better."],
+    ["He won’t even eat his treats.", "I keep checking on him at night."], "The vet doesn’t know what’s wrong yet."],
+  "I didn’t make the team.": ["gym", "k", "", 0,
+    ["It sounds like you feel really let down.", "You feel that all your hard work didn’t count.", "So what you’re saying is you tried your best and still didn’t make it.", "I can see that you’re feeling disappointed.", "So, as I see it, you really wanted this."],
+    ["I practiced all summer.", "All my friends made it."], "The coach said I need more experience."],
+  "My best friend is moving away.": ["home", "dad", "", 0,
+    ["It sounds like you feel sad and kind of scared.", "You feel that things won’t be the same without her.", "So what you’re saying is you’re losing your closest friend.", "I can see that you’re feeling lonely already.", "So, as I see it, you’re worried about who you’ll hang out with."],
+    ["We’ve been best friends since first grade.", "I don’t know who I’ll sit with at lunch."], "Her mom got a new job in Texas."],
+  "I finally beat that level last night!": ["home", "k", "tv", 1,
+    ["It sounds like you feel super proud!", "You feel that all that practice finally paid off!", "So what you’re saying is you didn’t give up!", "I can see that you’re feeling pumped!", "So, as I see it, you’re kind of a legend now."],
+    ["I tried it like fifty times!", "My hands were shaking at the end!"], "I finally figured out the boss’s pattern!"],
+  "Nobody sat with me at lunch today.": ["cafe", "teacher", "", 0,
+    ["It sounds like you feel left out.", "You feel that nobody noticed you today.", "So what you’re saying is lunch was really lonely.", "I can see that you’re feeling hurt.", "So, as I see it, today was a hard day."],
+    ["Everyone was at the other table.", "I just ate really fast and left."], "I don’t know… maybe they forgot about me."],
+  "I’m nervous about the play on Friday.": ["stage", "teacher", "", 0,
+    ["It sounds like you feel nervous.", "You feel that everyone will be watching you.", "So what you’re saying is you’re scared of messing up.", "I can see that you’re feeling the pressure.", "So, as I see it, this play really matters to you."],
+    ["I have the biggest part.", "What if I forget my lines?"], "My whole family is coming to watch."],
+  "My little brother broke my headphones.": ["home", "mom", "", 0,
+    ["It sounds like you feel really frustrated.", "You feel that it’s not fair.", "So what you’re saying is he broke something that was important to you.", "I can see that you’re feeling angry.", "So, as I see it, you worked hard for those."],
+    ["I saved up for them for months.", "He didn’t even say sorry."], "He took them without asking."],
+  "I got an A on the test I was worried about!": ["class", "teacher", "", 1,
+    ["It sounds like you feel relieved!", "You feel that your studying really worked!", "So what you’re saying is you were worried, but you did it!", "I can see that you’re feeling proud!", "So, as I see it, you earned that A."],
+    ["I studied every night this week!", "I can’t wait to show my mom!"], "I made flashcards and quizzed myself."]
+};
+const WHO = { k: "Kai is listening", mom: "Mom is listening", dad: "Dad is listening", teacher: "Ms. Reyes is listening" };
 (() => {
-  const sl = byId.script, S = addStage(sl, "stScript", { x: 108, y: 780, w: 820, h: 290, sc: 0.5, home: { k: [30, 70], m: [640, 70] } });
-  const starters = $$(".scol.l span", sl.el), during = $$(".scol.r span", sl.el), card = $("#pcard2");
+  const sl = byId.script, S = addStage(sl, "stScript", { x: 60, y: 652, w: 900, h: 420, sc: 0.72, clip: true, bg: 1, extra: ["a"], home: { k: [40, 94], m: [630, 94] } });
+  const starters = $$(".scol.l span", sl.el), during = $$(".scol.r span", sl.el), card = $("#pcard2"), BK = $(".sbk", S.el);
   const strip = (t) => t.replace(/[“”]/g, "").trim();
-  let said = "";
-  const tweak = (d, top, left) => { if (d) { if (top != null) d.style.top = top + "px"; if (left != null) d.style.left = left + "px"; } return d; };
-  function milo(line) { said = line; S.clearBubs(); S.pose("m", "talk"); S.pose("k", "listen"); S.look("k", "m"); tweak(S.say("m", line, { side: "l", bw: 400 }), 15); S.later(2200, () => S.pose("m", "sad")); }
-  function reply(el, mirrorish) {
-    $$(".pk", sl.el).forEach((x) => x.classList.remove("pk")); el.classList.add("pk");
-    if (!said) { S.clearBubs(); S.pose("m", "sad"); S.pose("k", "listen"); tweak(S.say("m", "I didn’t make the team.", { side: "l", bw: 400 }), 15); said = "x"; }
-    S.later(said === "x" ? 900 : 0, () => {
-      S.pose("k", "lean"); S.hush("k"); tweak(S.say("k", strip(el.textContent), { side: "r", bw: 380, cls: "good" }), 175, 190);
-      S.later(1800, () => {
-        S.pose("k", "nod");
-        if (mirrorish) { S.pose("m", "happy"); S.hush("m"); tweak(S.say("m", "Yes! Exactly.", { side: "l", bw: 300, cls: "good" }), 15); const h = slideXY(S, S.head("m")); sparkle(h.x, h.y, 16); SFX.right(); }
-        else { S.pose("m", "talk"); S.later(1600, () => S.pose("m", "happy")); }
-      });
-    });
+  let T = null, lis = "k", whys = 0, opened = 0;
+  const L = (ms, f) => S.later(ms, f);
+  const sayL = (t, o = {}) => S.say(lis, t, Object.assign({ side: "r", bw: lis === "a" ? 280 : 300 }, o)), sayM = (t, o = {}) => S.say("m", t, Object.assign({ bw: 330 }, o));
+  const moodM = () => (T && T[3] ? "happy" : "sad");
+  const poseL = (p) => S.pose(lis, p);
+  function setScene(line) {
+    T = TALK[line] || TALK["I didn’t make the team."];
+    const [place, who, prop] = T, P = PLACES[place];
+    BK.innerHTML = `<span class="where">${P[0]} · ${WHO[who]}</span><svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMid slice">${P[1]}</svg>`;
+    BK.classList.remove("swap"); void BK.offsetWidth; BK.classList.add("swap");
+    lis = who === "k" ? "k" : "a";
+    if (lis === "a") { S.a.innerHTML = AV[who]; S.a.style.setProperty("--sc", 0.92); S.at("a", 20, 4); }
+    S.k.style.display = lis === "k" ? "" : "none"; S.a.style.display = lis === "a" ? "" : "none";
+    $$(".prop", S.el).forEach((x) => x.remove());
+    if (prop) { const d = document.createElement("div"); d.className = "prop"; d.innerHTML = PROPS[prop]; d.style.cssText = prop === "dog" ? "left:300px;top:300px;width:200px" : "left:330px;top:150px;width:200px"; S.el.insertBefore(d, S.k); }
   }
-  starters.forEach((el) => { el.setAttribute("role", "button"); el.addEventListener("click", (e) => { e.stopPropagation(); SFX.pop(); reply(el, true); }); });
-  during.forEach((el) => { el.setAttribute("role", "button"); el.addEventListener("click", (e) => { e.stopPropagation(); SFX.pop(); reply(el, false); }); });
-  card.addEventListener("click", () => { $$(".pk", sl.el).forEach((x) => x.classList.remove("pk")); S.stop(); milo(strip($("b", card).textContent)); });
-  const reset = () => { said = ""; $$(".pk", sl.el).forEach((x) => x.classList.remove("pk")); S.reset(); };
-  H.script = Object.assign(H.script || {}, { enter: reset, leave: reset });
+  function milo(line) {
+    S.stop(); S.clearBubs(); S.cap(""); whys = 0; opened = 0;
+    setScene(line); S.pose(lis, "listen"); S.pose("m", "talk"); S.look(lis, "m"); S.look("m", lis);
+    sayM(`“${line}”`); L(2000, () => S.pose("m", moodM()));
+    S.cap("Tap a phrase. Watch how Milo reacts.");
+  }
+  function reply(el, kind, i) {
+    $$(".pk", sl.el).forEach((x) => x.classList.remove("pk")); el.classList.add("pk");
+    S.stop(); S.clearBubs(); S.cap("");
+    if (!T) { milo("I didn’t make the team."); L(1700, () => reply(el, kind, i)); return; }
+    S.look(lis, "m"); S.look("m", lis);
+    if (kind === "mirror") {
+      poseL("warm"); S.pose("m", moodM()); sayL(T[4][i]);
+      L(2400, () => { S.hush(lis); poseL("listen"); S.pose("m", "wow"); });
+      L(2900, () => { S.pose("m", T[3] ? "happy" : "warm"); sayM(`Yes, exactly. ${T[5][opened++ % 2]}`, { cls: "good" }); S.emote("m", ["❤️"]); SFX.right(); });
+      L(4500, () => S.cap("Mirroring · Milo feels understood, so he opens up", "good"));
+      return;
+    }
+    if (i === 2) {                           /* “That’s interesting / surprising.” */
+      if (T[3]) { poseL("happy"); S.pose("m", "happy"); sayL("Whoa, that’s surprising!"); L(1900, () => { sayM(`I know, right?! ${T[6]}`, { cls: "good" }); S.cap("Great for good news", "good"); SFX.right(); }); }
+      else { poseL("talk"); S.pose("m", "sad"); sayL("Huh. That’s interesting."); L(1900, () => { S.hush(lis); poseL(""); S.pose("m", "hurt"); sayM("…Interesting? It’s kind of a big deal to me.", { cls: "bad" }); S.cap("Careful · save this one for good news", "bad"); SFX.wrong(); }); }
+      return;
+    }
+    if (i === 3) {                           /* “Why?” once is fine; again and again turns into probing */
+      whys++; poseL("lean"); S.pose("m", moodM()); sayL(whys > 1 ? "But why? WHY?" : "Why?", { bw: 200 });
+      if (whys > 1) L(1600, () => { S.hush(lis); S.pose("m", "nervous"); sayM("Why do you keep asking why? 😰", { cls: "bad" }); S.cap("One “why” is fine. Too many feels like probing.", "bad"); SFX.wrong(); });
+      else L(1600, () => { S.hush(lis); poseL("listen"); S.pose("m", "talk"); sayM(T[6]); L(2200, () => S.pose("m", moodM())); });
+      return;
+    }
+    /* “What else?” / “Tell me more about that.” */
+    poseL("listen"); S.pose("m", moodM()); sayL(strip(el.textContent), { bw: 260 });
+    L(1600, () => { S.hush(lis); poseL("nod"); S.pose("m", "talk"); sayM(T[5][opened++ % 2]); L(2300, () => { S.pose("m", moodM()); S.cap("Keep it going · the more you listen, the more they share", "good"); }); });
+  }
+  starters.forEach((el, i) => { el.setAttribute("role", "button"); el.addEventListener("click", (e) => { e.stopPropagation(); SFX.pop(); reply(el, "mirror", i); }); });
+  during.forEach((el, i) => { el.setAttribute("role", "button"); el.addEventListener("click", (e) => { e.stopPropagation(); SFX.pop(); reply(el, "during", i); }); });
+  card.addEventListener("click", () => { $$(".pk", sl.el).forEach((x) => x.classList.remove("pk")); milo(strip($("b", card).textContent)); });
+  const reset = () => { $$(".pk", sl.el).forEach((x) => x.classList.remove("pk")); S.reset(); T = null; setScene("I didn’t make the team."); T = null; S.pose("m", "sad"); S.pose("k", ""); S.cap("Tap the practice card for a line, then any phrase."); };
+  H.script = Object.assign(H.script || {}, { enter: reset, leave: () => S.reset() });
   reset();
 })();
 
