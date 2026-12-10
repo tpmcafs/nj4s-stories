@@ -2678,6 +2678,268 @@ button.boxpic{padding:0;display:block;top:330px}
 .live.s-home video{animation:homeIn 2.2s var(--ease) backwards}
 @keyframes hdrift{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
 
+/* ===== Kai and Milo (from E6) · Kai and Milo (stage, poses, bubbles, audience choices) ===== */
+.cs{position:absolute;z-index:6;pointer-events:none}
+.cs.clip{overflow:hidden}
+.cs .kid{position:absolute;width:300px;height:440px;transform-origin:0 0;transform:scale(var(--sc,.6));transition:left 1.1s cubic-bezier(.45,0,.2,1),top .6s}
+.kid svg{position:absolute;left:0;top:0;width:300px;height:440px;overflow:visible}
+.kid.m svg{transform:scaleX(-1)}
+.kid .all,.kid .hd,.kid .aF,.kid .aB,.kid .mo,.kid .eyes,.kid .pu,.kid .wv,.kid .lid{transform-box:view-box}
+.kid .all{transform-origin:150px 425px;animation:kbreathe 3.2s ease-in-out infinite}
+@keyframes kbreathe{50%{transform:translateY(-3px) scaleY(1.012)}}
+.kid .hd{transform-origin:150px 230px;transition:transform .55s var(--spring);transform:rotate(calc(var(--hr,0) * 1deg))}
+.kid .aF{transform-origin:205px 252px;transition:transform .45s var(--spring)}
+.kid .aB{transform-origin:95px 252px;transition:transform .45s var(--spring)}
+.kid .br path{transform-box:fill-box;transform-origin:center;transition:transform .3s var(--spring)}
+.kid .eyes{transform-origin:150px 148px;animation:kblink 4.6s infinite}
+.kid.m .eyes{animation-delay:1.7s}
+@keyframes kblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.kid .pu{transition:transform .3s cubic-bezier(.3,.7,.3,1);transform:translate(calc(var(--lx,0) * 1px),calc(var(--ly,0) * 1px))}
+.kid .lid{transform-origin:0 133px;transform:scaleY(0);transition:transform .35s}
+.kid .mo{transform-origin:150px 180px;transform:scaleY(0);transition:transform .2s}
+.kid .ms,.kid .mf,.kid .fl,.kid .wv{transition:opacity .25s}
+.kid .mf,.kid .fl,.kid .wv{opacity:0}
+.kid .mg{opacity:0;transition:opacity .25s}
+.kid.talk .ms,.kid.yell .ms,.kid.huff .ms,.kid.happy .ms,.kid.wow .ms,.kid.bored .ms,.kid.sad .ms,.kid.shrug .ms{opacity:0}
+.kid.talk .mo{animation:kjaw .24s ease-in-out infinite alternate}
+.kid.talk .aF{animation:kexplain 1.5s ease-in-out infinite}
+@keyframes kjaw{from{transform:scaleY(.2)}to{transform:scaleY(.95)}}
+@keyframes kexplain{0%,100%{transform:rotate(-32deg)}50%{transform:rotate(-58deg)}}
+.kid.yell .mo{animation:kjaw .13s linear infinite alternate}
+.kid.yell .all{animation:kshake .11s linear infinite}
+@keyframes kshake{0%{transform:translate(-4px,0) rotate(-1.2deg)}50%{transform:translate(4px,-3px) rotate(1.2deg)}100%{transform:translate(-2px,1px)}}
+.kid.yell .aF{animation:kwave .28s ease-in-out infinite alternate}
+.kid.yell .aB{animation:kwaveb .33s ease-in-out infinite alternate}
+@keyframes kwave{from{transform:rotate(-55deg)}to{transform:rotate(-110deg)}}
+@keyframes kwaveb{from{transform:rotate(35deg)}to{transform:rotate(90deg)}}
+.kid.yell .hd{transform:translateX(10px) rotate(7deg)}
+.kid.yell .fl{opacity:.3}
+.kid.yell .br .l,.kid.huff .br .l{transform:translateY(5px) rotate(22deg)}
+.kid.yell .br .r,.kid.huff .br .r{transform:translateY(5px) rotate(-22deg)}
+.kid.huff .mf{opacity:1}
+.kid.huff .aF{transform:rotate(58deg)}.kid.huff .aB{transform:rotate(-58deg)}
+.kid.huff .hd{transform:rotate(-14deg) translateY(-4px)}
+.kid.huff .pu{transform:translate(-9px,-4px)}
+.kid.listen .hd{animation:knod 1.4s ease-in-out infinite}
+@keyframes knod{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-8deg) translateY(7px)}}
+.kid.listen .br path{transform:translateY(-6px)}
+.kid.listen .wv{opacity:1;animation:kwv 1.2s ease-in-out infinite}
+@keyframes kwv{50%{opacity:.35}}
+.kid.nod .hd{animation:knod2 1.1s ease-in-out infinite}
+@keyframes knod2{0%,100%{transform:rotate(0)}50%{transform:translateY(8px)}}
+.kid.happy .all{animation:khop .55s ease-in-out infinite}
+@keyframes khop{50%{transform:translateY(-16px)}}
+.kid.happy .mg{opacity:1}
+.kid.happy .aF{transform:rotate(-150deg)}.kid.happy .aB{transform:rotate(150deg)}
+.kid.happy .br path{transform:translateY(-6px)}
+/* new emotions */
+.kid.think .hd{transform:rotate(9deg) translateY(2px)}
+.kid.think .br .l{transform:translateY(-9px) rotate(-8deg)}
+.kid.think .pu{transform:translate(7px,-7px)}
+.kid.think .aF{transform:rotate(105deg)}
+.kid.wow .mo{transform:scaleY(.9)}
+.kid.wow .br path{transform:translateY(-11px)}
+.kid.wow .aF{transform:rotate(-38deg)}.kid.wow .aB{transform:rotate(38deg)}
+.kid.wow .hd{transform:translateY(-5px)}
+.kid.wow .all{animation:kwowj .5s ease-out 1}
+@keyframes kwowj{40%{transform:translateY(-18px)}}
+.kid.bored .lid{transform:scaleY(.55)}
+.kid.bored .mf{opacity:1}
+.kid.bored .hd{transform:rotate(-10deg) translateY(6px)}
+.kid.bored .pu{transform:translate(-9px,3px)}
+.kid.dream .lid{transform:scaleY(.3)}
+.kid.dream .pu{transform:translate(9px,-8px)}
+.kid.dream .hd{transform:rotate(10deg)}
+.kid.sad .mf{opacity:1}
+.kid.sad .lid{transform:scaleY(.25)}
+.kid.sad .hd{transform:rotate(-6deg) translateY(10px)}
+.kid.sad .br .l{transform:rotate(-18deg)}.kid.sad .br .r{transform:rotate(18deg)}
+.kid.sad .pu{transform:translate(0,6px)}
+.kid.shrug .mf{opacity:1}
+.kid.shrug .aF{transform:rotate(-40deg)}.kid.shrug .aB{transform:rotate(40deg)}
+.kid.shrug .hd{transform:rotate(-8deg)}
+.kid.shrug .br path{transform:translateY(-7px)}
+.kid.me .aF{transform:rotate(118deg)}
+.kid.me .hd{transform:translateY(-6px) rotate(4deg)}
+.kid.me .br path{transform:translateY(-5px)}
+.kid.point .aF{transform:rotate(-82deg)}
+.kid.lean .hd{transform:translateX(13px) rotate(5deg)}
+.kid.gs .all{animation:kshift 1.7s ease-in-out 1}
+@keyframes kshift{30%{transform:translateX(-8px) rotate(-1.2deg)}70%{transform:translateX(6px) rotate(.8deg)}}
+.kid.gw .aF{animation:kwv2 1.4s ease-in-out 1}
+@keyframes kwv2{20%,60%{transform:rotate(-120deg)}40%,80%{transform:rotate(-96deg)}}
+/* bubbles */
+.cbubs{position:absolute;inset:0;pointer-events:none;z-index:3}
+.cs .dvb{position:absolute;max-width:var(--bw,430px);padding:14px 22px;border-radius:26px;background:#fff;color:#0A2E4F;font:700 26px/1.25 var(--body);box-shadow:0 14px 30px rgba(0,0,0,.35);transform-origin:var(--ox,30px) 120%;animation:dvin .38s var(--spring) both}
+.cs .dvb::after{content:"";position:absolute;bottom:-14px;left:var(--tx,50px);border:16px solid transparent;border-top-color:#fff;border-bottom:0}
+.cs .dvb.k{border:4px solid #18A0AE}.cs .dvb.m{border:4px solid #FF6B5B}
+.cs .dvb.k::after{border-top-color:#18A0AE}.cs .dvb.m::after{border-top-color:#FF6B5B}
+.cs .dvb.nt::after{display:none}
+.cs .dvb.th{background:rgba(234,244,246,.92);font-style:italic;font-weight:600;border-style:dashed}
+.cs .dvb.th::after{display:none}
+.cs .dvb.good{background:#e4fbea}.cs .dvb.bad{background:#ffe3df}
+.cs .dvb.out{animation:dvout .35s ease forwards}
+.cs .dvb b{color:#FF6B5B}
+@keyframes dvin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes dvout{to{opacity:0;transform:scale(.85) translateY(-14px)}}
+.ccap{position:absolute;left:0;right:0;bottom:0;text-align:center;font:800 24px/1.3 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--sand);min-height:34px;z-index:4}
+.ccap.in{animation:qIn .5s var(--ease) both}
+.ccap.good{color:#7fe3a1}.ccap.bad{color:#ff9a8f}
+/* choices */
+.chs{position:absolute;z-index:8;display:none;flex-direction:column;gap:10px}
+.chs.show{display:flex;animation:qIn .5s var(--ease) both}
+.chl{font:800 17px var(--head);letter-spacing:.2em;color:#7fd3da;text-transform:uppercase}
+.chg{display:flex;gap:12px;flex-wrap:wrap}
+.chb{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 20px 8px 14px;border-radius:16px;border:2px solid rgba(255,255,255,.25);background:rgba(6,26,44,.85);color:#fff;font:700 22px/1.15 var(--head);text-align:left;transition:transform .35s var(--spring),border-color .3s,background .3s,opacity .3s}
+.chb i{font-style:normal;font-size:34px}
+.chb:active{transform:scale(.95)}
+.chb.on{border-color:var(--coral);background:rgba(90,36,38,.92)}
+.chs.picked .chb:not(.on){opacity:.55}
+.chr{align-self:flex-start;padding:8px 18px;border-radius:99px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:var(--sand);font:800 16px var(--head);letter-spacing:.14em}
+.chr[hidden]{display:none}
+.parrot{position:absolute;font-size:70px;z-index:7;animation:float 1.2s ease-in-out infinite}
+.cs.captop .ccap{top:44px;bottom:auto}
+.kid svg{transform:scaleX(var(--fx,1))}
+.kid.m svg{transform:scaleX(calc(-1 * var(--fx,1)))}
+.chs.fly.show .chb{animation:chfly .7s var(--spring) backwards}
+.chs.fly.show .chb:nth-child(2){animation-delay:.14s}.chs.fly.show .chb:nth-child(3){animation-delay:.28s}.chs.fly.show .chb:nth-child(4){animation-delay:.42s}
+@keyframes chfly{from{opacity:0;transform:translateY(70px) scale(.6) rotate(-7deg)}}
+
+/* ===== S1:E3 · Kai and Milo act it out ===== */
+.cs.floor::before{content:"";position:absolute;left:4%;right:4%;bottom:22px;height:60px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(24,160,174,.22),transparent 70%)}
+.kid.trip .all{animation:ktrip .55s cubic-bezier(.5,0,.9,.6) forwards}
+@keyframes ktrip{60%{transform:rotate(60deg)}80%{transform:rotate(84deg)}100%{transform:rotate(78deg)}}
+.kid.trip .ms{opacity:0}.kid.trip .mf{opacity:1}.kid.trip .aF{transform:rotate(-120deg)}.kid.trip .aB{transform:rotate(120deg)}
+.kid.climb .all{animation:kclimb .5s ease-in-out infinite}
+@keyframes kclimb{50%{transform:translateY(-12px)}}
+.kid.climb .aF{animation:karmc .5s ease-in-out infinite alternate}.kid.climb .aB{animation:karmc2 .5s ease-in-out infinite alternate}
+@keyframes karmc{from{transform:rotate(-160deg)}to{transform:rotate(-110deg)}}
+@keyframes karmc2{from{transform:rotate(110deg)}to{transform:rotate(160deg)}}
+.kid.proud .aF{transform:rotate(58deg)}.kid.proud .aB{transform:rotate(-58deg)}
+.kid.proud .ms{opacity:0}.kid.proud .mg{opacity:1}
+.kid.proud .hd{transform:rotate(-6deg) translateY(-6px)}
+.kid.proud .all{animation:kproud 1.2s ease-in-out infinite}
+@keyframes kproud{50%{transform:scale(1.05) translateY(-6px)}}
+.kid.spin .all{animation:kspin .9s var(--spring) 1}
+@keyframes kspin{50%{transform:translateY(-40px) rotate(180deg)}100%{transform:rotate(360deg)}}
+.kp{position:absolute;z-index:4;font-size:70px;line-height:1;pointer-events:none;transform-origin:center;transition:left .9s cubic-bezier(.45,0,.2,1),top .7s cubic-bezier(.45,0,.2,1)}
+.kp.pin{animation:kpin .6s var(--spring) both}
+@keyframes kpin{from{transform:scale(0) rotate(-220deg);opacity:0}}
+.kp.bob{animation:kpin .6s var(--spring) both,kbob 1.1s ease-in-out .6s infinite}
+@keyframes kbob{50%{transform:translateY(-14px) rotate(8deg)}}
+.kp.bang{transform-origin:80% 80%;animation:kpin .4s var(--spring) both,kbang .3s ease-in-out .4s infinite}
+@keyframes kbang{50%{transform:rotate(-50deg)}}
+.kp.mix{animation:kpin .4s var(--spring) both,kmix .25s linear .4s infinite}
+@keyframes kmix{25%{transform:rotate(-12deg) translateX(-6px)}75%{transform:rotate(12deg) translateX(6px)}}
+.kp.puff{animation:kpuff 1.2s ease-out both}
+@keyframes kpuff{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(2.6) translateY(-50px);opacity:0}}
+.kp.drop{animation:kdrop .8s both}
+@keyframes kdrop{0%{transform:translateY(-320px) rotate(-40deg);opacity:0;animation-timing-function:cubic-bezier(.5,0,.9,.5)}60%{transform:translateY(0) rotate(8deg);opacity:1}78%{transform:translateY(-34px) rotate(-4deg)}100%{transform:none}}
+.kp.drive{animation:kdrive 2.8s cubic-bezier(.45,0,.55,1) both}
+@keyframes kdrive{0%{transform:translateX(-300px) scaleX(-1)}100%{transform:translateX(1500px) scaleX(-1)}}
+.kp.slap{animation:kslap .4s var(--spring) both}
+@keyframes kslap{from{transform:scale(2.6) rotate(var(--r,0deg));opacity:0}to{transform:rotate(var(--r,0deg));opacity:1}}
+.kp.peel{animation:kpeel .9s ease-in both}
+@keyframes kpeel{from{transform:rotate(var(--r,0deg))}to{transform:translate(var(--px,220px),-260px) rotate(220deg);opacity:0}}
+.kp.step{animation:kpin .5s var(--spring) both;font-size:46px}
+.kp.float{animation:kfloat 1.8s ease-out both}
+@keyframes kfloat{0%{transform:scale(.2);opacity:0}20%{transform:scale(1.2);opacity:1}100%{transform:translateY(-200px) scale(.9);opacity:0}}
+.kp.lbl{font:800 26px/1 var(--head);letter-spacing:.04em;background:#FFE08A;color:#03111D;padding:10px 16px;border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.4);white-space:nowrap}
+.kp.sign{font:800 30px/1.1 var(--head);background:#c0392b;color:#fff;padding:14px 22px;border-radius:12px;border:4px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.45);text-align:center;white-space:nowrap}
+.kp.sign.ok{background:#18A0AE}
+.kp.wall{width:46px;border-radius:6px;background:repeating-linear-gradient(0deg,#8a5a44 0 26px,#6d4535 26px 30px);box-shadow:0 10px 20px rgba(0,0,0,.35)}
+.kp.wall b{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);font:800 20px/1.1 var(--head);letter-spacing:.06em;white-space:nowrap;padding:6px 12px;border-radius:8px;background:rgba(3,17,29,.85)}
+.kp.wall.bad b{color:#ff9a8f}.kp.wall.good b{color:#7fe3a1}
+.kp.pen{font-size:84px;filter:drop-shadow(0 0 18px rgba(255,224,138,.8));animation:kpin .5s var(--spring) both,kpenw 1.2s ease-in-out .5s infinite}
+@keyframes kpenw{50%{transform:rotate(-16deg) translateY(-6px)}}
+.kp.house svg{width:170px;height:170px;overflow:visible}
+.kp.pz{font-size:54px}
+.kp.pz.mix{animation-duration:.4s,.6s}
+/* slide 10: room for Kai and Milo under the tiles */
+.s-start .stile{height:420px;padding-top:18px}.s-start .stile img{height:200px}
+.s-start .tapnote2{top:308px;font-size:22px}
+/* slide 14 */
+.s-means .mtile img{height:280px}.s-means .mtile div{top:298px}.s-means .mtile{height:440px}
+.mtile.st.on{animation:mflip .9s var(--spring) both}
+@keyframes mflip{from{transform:perspective(1400px) rotateY(-100deg) scale(.7);opacity:0}}
+/* slide 34 */
+.s-wout .wo{height:450px}.s-wout .foot{display:none}
+.wo.st.on{animation:mflip .9s var(--spring) both}
+/* slide 19: shimmer, a pen that jumps between hands */
+.s-decide .pens button{height:56px;background-image:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.2) 48%,rgba(255,224,138,.25) 52%,transparent 65%);background-size:300% 100%;background-repeat:no-repeat;animation:pshim 4.2s ease-in-out infinite;animation-delay:calc(var(--i,0) * .16s)}
+@keyframes pshim{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
+.s-decide .pens .you{height:72px;animation:pshim 4.2s ease-in-out infinite,pglow 2.2s ease-in-out infinite}
+@keyframes pglow{50%{box-shadow:0 0 0 8px rgba(255,107,91,.22),0 0 46px rgba(255,107,91,.55)}}
+.s-decide .welch{left:985px;width:870px;top:992px;text-align:center;font-size:22px}
+.dshine{position:absolute;inset:0;border-radius:16px;overflow:hidden;pointer-events:none;z-index:3}
+.dshine::after{content:"";position:absolute;top:-20%;bottom:-20%;width:180px;left:-220px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:dshine 5s ease-in-out infinite}
+@keyframes dshine{0%,55%{left:-220px}100%{left:110%}}
+.s-decide.mineon .dshine::after{animation-duration:2.2s;background:linear-gradient(100deg,transparent,rgba(255,224,138,.7),transparent)}
+.dpenfly{position:absolute;left:840px;top:170px;font-size:70px;z-index:3;animation:dpen 2.4s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(255,224,138,.6))}
+@keyframes dpen{0%,100%{transform:rotate(0) translate(0,0)}25%{transform:rotate(-14deg) translate(14px,-8px)}50%{transform:rotate(6deg) translate(28px,4px)}75%{transform:rotate(-10deg) translate(10px,-4px)}}
+/* slide 33: weakness into strength, a tree grows through the storm */
+.s-weak .big{font-size:80px!important;top:120px!important}
+.s-weak .wq{left:1000px;right:60px;top:330px;gap:16px}
+.s-weak .wq>div{position:relative;padding:18px 26px 18px 22px;font:700 27px/1.32 var(--body);border-radius:20px;border:2px solid transparent;cursor:pointer;transition:transform .5s var(--spring),box-shadow .5s,filter .5s}
+.s-weak .wq>div:nth-child(1){background:linear-gradient(120deg,rgba(255,107,91,.32),rgba(255,107,91,.08));border-color:rgba(255,107,91,.55)}
+.s-weak .wq>div:nth-child(2){background:linear-gradient(120deg,rgba(24,160,174,.36),rgba(24,160,174,.08));border-color:rgba(24,160,174,.6)}
+.s-weak .wq>div:nth-child(3){background:linear-gradient(120deg,rgba(255,200,92,.34),rgba(255,200,92,.08));border-color:rgba(255,200,92,.6)}
+.s-weak .wq>div:nth-child(2) b{color:#7fd3da}.s-weak .wq>div:nth-child(3) b{color:#FFC85C}
+.s-weak .wq>div.cur{transform:scale(1.04) translateX(-12px);box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 40px rgba(255,255,255,.12)}
+.s-weak .wq>div.dim{filter:saturate(.5) brightness(.75)}
+.s-weak .wq>div.done::after{content:"✓";position:absolute;right:14px;top:10px;font:800 26px var(--head);color:#7fe3a1;animation:kpin .5s var(--spring) both}
+.s-weak .poem{left:1000px;right:60px;top:880px;font-size:24px;padding:18px 24px;border-radius:18px;background:rgba(3,17,29,.4);border:1px dashed rgba(241,223,192,.35);transition:box-shadow .8s,border-color .8s}
+.s-weak.crowned .poem{border-color:#FFC85C;box-shadow:0 0 50px rgba(255,200,92,.35)}
+.wtree{position:absolute;left:250px;top:320px;width:440px;height:620px;z-index:2;pointer-events:none}
+.wtree svg{width:100%;height:100%;overflow:visible}
+.wtree *{transform-box:view-box}
+.wtree .tr{transform-origin:220px 600px;transform:scale(var(--s,.35));transition:transform 1.4s var(--spring)}
+.wtree .sway{transform-origin:220px 600px;animation:wsway 2.4s ease-in-out infinite}
+@keyframes wsway{50%{transform:rotate(3deg)}}
+.wtree.lv3 .sway{animation-duration:5s}
+.wtree .cg{opacity:0;transform-origin:220px 260px;transform:scale(.3);transition:opacity .6s,transform 1s var(--spring)}
+.wtree.lv1 .c1,.wtree.lv2 .c1,.wtree.lv2 .c2,.wtree.lv3 .cg{opacity:1;transform:none}
+.wtree .rain line{stroke:#7fb7d9;stroke-width:3;stroke-linecap:round;opacity:.6;animation:wrain .7s linear infinite}
+@keyframes wrain{from{transform:translateY(-40px);opacity:0}30%{opacity:.7}to{transform:translateY(120px);opacity:0}}
+.wtree .cloud{transition:opacity 1.2s,transform 1.4s}
+.wtree.lv3 .cloud,.wtree.lv3 .rain{opacity:0;transform:translateX(-160px)}
+.wtree .sun{opacity:0;transform-origin:370px 70px;transform:scale(.2);transition:opacity 1s,transform 1.2s var(--spring)}
+.wtree.lv3 .sun{opacity:1;transform:none}
+.wtree .sun .rays{transform-origin:370px 70px;animation:wspin 12s linear infinite}
+@keyframes wspin{to{transform:rotate(360deg)}}
+.wtree .bolt{opacity:0}
+.wtree.flash .bolt{animation:wbolt .7s ease-out}
+@keyframes wbolt{0%,40%{opacity:1}20%,60%{opacity:.2}100%{opacity:0}}
+.wtree .crown{opacity:0;transform-origin:220px 120px;transform:translateY(-80px) scale(.4)}
+.wtree.lv3 .crown{opacity:1;transform:none;transition:opacity .6s .8s,transform 1s var(--spring) .8s}
+.wflash{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 25% 30%,rgba(200,230,255,.35),transparent 60%);opacity:0}
+.wflash.on{animation:wbolt .7s ease-out}
+.wlv{position:absolute;left:80px;top:330px;z-index:3;font:800 18px var(--head);letter-spacing:.2em;color:var(--mist)}
+.wlv b{display:block;font:400 54px/1 var(--num);letter-spacing:.04em;color:#7fe3a1}
+/* slide 13: debrief */
+.s-deb .dans{top:620px}
+/* slide 22: mission statement points get icons */
+.s-pms .pmsl li{padding-left:62px}
+.s-pms .pmsl li::before{content:attr(data-ic);width:auto;height:auto;background:none;top:0;font-size:36px;line-height:1.2}
+.s-pms .pmsl li:nth-child(3n+1){color:#ffd3cc}.s-pms .pmsl li:nth-child(3n+2){color:#c4eef1}.s-pms .pmsl li:nth-child(3n){color:#ffe6b0}
+/* slide 30: premiere gets color and a stage */
+.s-prem .way{cursor:pointer;position:relative;transition:transform .5s var(--spring),box-shadow .5s}
+.s-prem .way:nth-child(1){background:linear-gradient(120deg,rgba(255,107,91,.34),rgba(255,107,91,.08));border-color:rgba(255,107,91,.6)}
+.s-prem .way:nth-child(2){background:linear-gradient(120deg,rgba(24,160,174,.38),rgba(24,160,174,.08));border-color:rgba(24,160,174,.6)}
+.s-prem .way:nth-child(3){background:linear-gradient(120deg,rgba(255,200,92,.34),rgba(255,200,92,.08));border-color:rgba(255,200,92,.6)}
+.s-prem .way::after{content:attr(data-ic);position:absolute;right:22px;top:18px;font-size:56px;animation:kbob 2.4s ease-in-out infinite}
+.s-prem .way.cur{transform:translateY(-8px) scale(1.03);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.s-prem .way em{display:block;margin-top:10px;font:800 15px var(--head);letter-spacing:.18em;color:#fff;opacity:.75;font-style:normal}
+.s-prem .mcards{top:840px;height:130px;padding:18px 28px}
+.s-prem .mcards b{font-size:22px}.s-prem .mcards span{margin-top:6px;font-size:19px;line-height:1.35}
+.s-prem .cheer{animation:pglow 2.2s ease-in-out infinite}
+/* slide 32: comeback cards make room for Kai and Milo */
+.s-cbg .cdeck{top:280px;gap:14px}.s-cbg .cbc{height:180px}.s-cbg .foot{display:none}
+.s-cbg .cbc:nth-child(3n+1) .cf2{box-shadow:inset 6px 0 0 #FF6B5B}.s-cbg .cbc:nth-child(3n+2) .cf2{box-shadow:inset 6px 0 0 #18A0AE}.s-cbg .cbc:nth-child(3n) .cf2{box-shadow:inset 6px 0 0 #FFC85C}
+.s-cbg .cbc:not(.flip):hover .cin2{transform:rotateY(-8deg)}
+@media (prefers-reduced-motion:reduce){.kp,.dshine::after,.dpenfly,.s-decide .pens button,.wtree *{animation:none!important}}
+.s-weak .wq>div.seen{animation:none!important;opacity:1!important}
+.s-weak .wq>div.seen:not(.cur){transform:none}
 </style></head><body>
 <div id="viewport"><div id="stage">
 
@@ -2978,12 +3240,12 @@ button.boxpic{padding:0;display:block;top:330px}
   <div class="kicker abs rise" style="left:880px;top:144px;--d:.35s">How to begin with the end in mind</div>
   <h2 class="ttl abs split" style="left:880px;top:200px;font-size:76px;width:960px;--d:.4s">Your personal <span class="c">mission statement</span></h2>
   <ul class="pmsl">
-    <li class="pfa" style="--gi:0">States what your life is about: the blueprint (or constitution) of your future</li>
-    <li class="pfa" style="--gi:1">Can be very personal</li>
-    <li class="pfa" style="--gi:2">Can be written, or expressed through art, dance, music, a talent</li>
-    <li class="pfa" style="--gi:3">Will change over time, just like you</li>
-    <li class="pfa" style="--gi:4">Will open your eyes to what matters most</li>
-    <li class="pfa" style="--gi:5">Will help you make decisions accordingly</li>
+    <li class="pfa" style="--gi:0" data-ic="🗺️">States what your life is about: the blueprint (or constitution) of your future</li>
+    <li class="pfa" style="--gi:1" data-ic="💛">Can be very personal</li>
+    <li class="pfa" style="--gi:2" data-ic="🎨">Can be written, or expressed through art, dance, music, a talent</li>
+    <li class="pfa" style="--gi:3" data-ic="🌱">Will change over time, just like you</li>
+    <li class="pfa" style="--gi:4" data-ic="👀">Will open your eyes to what matters most</li>
+    <li class="pfa" style="--gi:5" data-ic="🧭">Will help you make decisions accordingly</li>
   </ul>
   <a class="gcbtn rise" style="--d:.8s" href="goal-card.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><span><b>Quick mission card</b><small>Short form: mission + SMART goal + plan backwards</small></span></a>
 </section>
@@ -3092,7 +3354,7 @@ button.boxpic{padding:0;display:block;top:330px}
 </section>
 
 <!-- 36 · WEAKNESS INTO STRENGTH -->
-<section class="slide bg-navy s-weak" data-id="weakness" data-title="Turn weakness into strength">
+<section class="slide bg-navy s-weak" data-id="weakness" data-steps="3" data-title="Turn weakness into strength">
   <h1 class="big abs center-x split" style="top:150px;font-size:96px;--d:.35s">How can you turn your<br><span class="c">weakness into strength?</span></h1>
   <div class="wq">
     <div class="wfl" style="--wi:0"><b>1</b>How can overcoming weaknesses help you get stronger?</div>
@@ -4815,6 +5077,363 @@ document.addEventListener("keydown", (e) => { const k = (e.key || "").toLowerCas
   });
   /* once the activity is finished the skip button gets out of the way */
   setInterval(() => { const st = slides[cur], c = st && L[st.id]; if (!c) return; const sk = $(".skipact", st.el); if (sk) sk.classList.toggle("gone", !c.block(st)); }, 400);
+})();
+
+/* ================= E6 · lifelike Kai and Milo helper ================= */
+const kidSVG = (skin, hair, shirt, dark, curly) => `<svg viewBox="0 0 300 440"><g class="all">
+    <ellipse cx="150" cy="428" rx="96" ry="11" fill="rgba(0,0,0,.28)"/>
+    <rect x="112" y="350" width="32" height="66" rx="15" fill="#12304d"/><rect x="156" y="350" width="32" height="66" rx="15" fill="#12304d"/>
+    <ellipse cx="124" cy="417" rx="25" ry="12" fill="#EAF4F6"/><ellipse cx="178" cy="417" rx="25" ry="12" fill="#EAF4F6"/>
+    <rect x="138" y="212" width="24" height="24" fill="${skin}"/>
+    <rect x="82" y="226" width="136" height="142" rx="48" fill="${shirt}"/>
+    <path d="M112 320h76v24a14 14 0 0 1-14 14h-48a14 14 0 0 1-14-14z" fill="${dark}" opacity=".45"/>
+    <path d="M140 236v34M160 236v34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <g class="aB"><path d="M95 252L88 338" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><circle cx="88" cy="346" r="16" fill="${skin}"/></g>
+    <g class="aF"><path d="M205 252L212 338" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><circle cx="212" cy="346" r="16" fill="${skin}"/></g>
+    <g class="hd">
+      <circle cx="76" cy="156" r="15" fill="${skin}"/><circle cx="224" cy="156" r="15" fill="${skin}"/>
+      <circle cx="150" cy="150" r="76" fill="${skin}"/>
+      <circle class="fl" cx="150" cy="160" r="70" fill="#ff3b2f"/>
+      ${curly ? `<g fill="${hair}"><circle cx="92" cy="112" r="30"/><circle cx="120" cy="86" r="32"/><circle cx="156" cy="78" r="33"/><circle cx="190" cy="90" r="31"/><circle cx="214" cy="118" r="24"/><circle cx="80" cy="138" r="18"/><circle cx="222" cy="140" r="14"/></g>`
+              : `<path d="M73 152C66 84 116 60 160 64c46 4 72 34 66 88-12-30-34-46-70-46-20 0-30 10-44 18-14 8-26 14-39 28z" fill="${hair}"/>`}
+      <g class="eyes"><ellipse cx="125" cy="148" rx="14" ry="15" fill="#fff"/><ellipse cx="175" cy="148" rx="14" ry="15" fill="#fff"/>
+        <g class="pu"><circle cx="130" cy="150" r="8" fill="#0A2E4F"/><circle cx="180" cy="150" r="8" fill="#0A2E4F"/><circle cx="133" cy="147" r="2.6" fill="#fff"/><circle cx="183" cy="147" r="2.6" fill="#fff"/></g>
+        <rect class="lid" x="109" y="132" width="32" height="32" fill="${skin}"/><rect class="lid" x="159" y="132" width="32" height="32" fill="${skin}"/></g>
+      <g class="br" stroke="${hair}" stroke-width="7" stroke-linecap="round"><path class="l" d="M110 120l28-5"/><path class="r" d="M162 115l28 5"/></g>
+      <circle cx="106" cy="177" r="11" fill="#FF6B5B" opacity=".22"/><circle cx="194" cy="177" r="11" fill="#FF6B5B" opacity=".22"/>
+      <path class="ms" d="M132 181q18 16 36 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path class="mf" d="M134 193q16-12 32 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path class="mg" d="M124 176h52q-3 30-26 30t-26-30z" fill="#4a1712"/><path class="mg" d="M136 196q14-9 28 0q-14 10-28 0z" fill="#e46a6a"/><g class="mo"><ellipse cx="150" cy="188" rx="18" ry="14" fill="#4a1712"/><ellipse cx="150" cy="196" rx="10" ry="5" fill="#e46a6a"/></g>
+      <g class="wv" stroke="#7fd3da" stroke-width="5" fill="none" stroke-linecap="round"><path d="M244 140q8 16 0 32"/><path d="M258 130q14 26 0 52"/></g>
+    </g></g></svg>`;
+const KV = { K: kidSVG("#8D5A3B", "#1b1410", "#18A0AE", "#0f7f8b", true), M: kidSVG("#E2B48C", "#4a2c1a", "#FF6B5B", "#d94f40", false) };
+if (!window.KIDSVG) window.KIDSVG = KV;
+const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
+const STAGES = [];
+let PTR = { x: 960, y: 540, t: 0 };
+
+/* A stage holds Kai (k) and Milo (m): poses, gaze, speech bubbles, caption, audience choices. */
+function mkStage(el, o) {
+  const S = { el, o, sc: o.sc || 0.6, timers: [], pos: {}, st: { k: "", m: "" }, dead: false };
+  el.classList.add("cs"); if (o.captop) el.classList.add("captop"); if (o.clip) el.classList.add("clip");
+  el.style.left = o.x + "px"; el.style.top = o.y + "px"; el.style.width = o.w + "px"; el.style.height = o.h + "px";
+  el.innerHTML = `<div class="kid k">${KV.K}</div><div class="kid m">${KV.M}</div><div class="cbubs"></div><div class="ccap"></div>`;
+  S.k = $(".kid.k", el); S.m = $(".kid.m", el); S.bubs = $(".cbubs", el); S.capEl = $(".ccap", el);
+  S.k.style.setProperty("--sc", S.sc); S.m.style.setProperty("--sc", S.sc);
+  S.at = (who, x, y) => { S.pos[who] = { x, y }; S[who].style.left = x + "px"; S[who].style.top = y + "px"; };
+  S.later = (ms, fn) => { const t = setTimeout(() => { if (!S.dead) fn(); }, ms); S.timers.push(t); return t; };
+  S.stop = () => { S.timers.forEach(clearTimeout); S.timers = []; };
+  S.pose = (who, p) => { S.st[who] = p || ""; S[who].className = "kid " + who + (p ? " " + p : ""); };
+  S.head = (who) => { const r = toStage(S[who].getBoundingClientRect()); return { x: r.x + r.w / 2, y: r.y + 150 * S.sc }; };
+  /* gaze: pupils + a little head turn toward a target ('k'|'m'|{x,y} in stage coords|null) */
+  S.look = (who, tgt) => {
+    const e = S[who]; let p = tgt;
+    if (tgt === "k" || tgt === "m") p = S.head(tgt);
+    if (!p) { e.style.setProperty("--lx", 0); e.style.setProperty("--ly", 0); e.style.setProperty("--hr", 0); return; }
+    const h = S.head(who), mir = (who === "m" ? -1 : 1) * (parseFloat(e.style.getPropertyValue("--fx")) || 1);
+    const ux = clampN((p.x - h.x) / 280, -1, 1) * mir, uy = clampN((p.y - h.y) / 280, -1, 1);
+    e.style.setProperty("--lx", (ux * 6).toFixed(1)); e.style.setProperty("--ly", (uy * 4).toFixed(1)); e.style.setProperty("--hr", (ux * 4).toFixed(1));
+  };
+  S.hush = (who) => $$(".dvb." + who, S.bubs).forEach((b) => { b.classList.add("out"); setTimeout(() => b.remove(), 380); });
+  S.clearBubs = () => $$(".dvb", S.bubs).forEach((b) => b.remove());
+  /* bubble above the head, or beside it with o.side = "l" | "r" */
+  S.say = (who, text, b = {}) => {
+    if (!b.keep) S.hush(who);
+    const d = document.createElement("div"); d.className = "dvb " + who + (b.th ? " th" : "") + (b.cls ? " " + b.cls : "") + (b.side ? " nt" : "");
+    d.innerHTML = text; if (b.bw) d.style.setProperty("--bw", b.bw + "px");
+    S.bubs.appendChild(d); const p = S.pos[who], sc = S.sc, w = d.offsetWidth, W = S.o.w;
+    if (b.side === "r") { d.style.left = (p.x + 240 * sc) + "px"; d.style.top = (p.y + 30 * sc) + "px"; d.style.setProperty("--ox", "0px"); }
+    else if (b.side === "l") { d.style.left = Math.max(8, p.x + 60 * sc - w) + "px"; d.style.top = (p.y + 30 * sc) + "px"; d.style.setProperty("--ox", w + "px"); }
+    else {
+      const hx = p.x + 150 * sc, left = clampN(hx - w / 2, 8, W - w - 8);
+      d.style.bottom = (S.o.h - (p.y + 66 * sc) + 8) + "px"; d.style.left = left + "px";
+      const tail = clampN(hx - left - 16, 24, Math.max(24, w - 56)); d.style.setProperty("--tx", tail + "px"); d.style.setProperty("--ox", (tail + 16) + "px");
+    }
+    if (!b.quiet) SFX.pop();
+    return d;
+  };
+  S.cap = (t, cls) => { const c = S.capEl; c.textContent = t || ""; c.className = "ccap" + (cls ? " " + cls : ""); void c.offsetWidth; if (t) c.classList.add("in"); };
+  S.reset = () => {
+    S.stop(); S.clearBubs(); $$(".parrot,.kp", S.el).forEach((x) => x.remove());
+    S.k.style.removeProperty("--fx"); S.m.style.removeProperty("--fx"); S.pose("k", ""); S.pose("m", ""); S.cap(""); if (S.o.home) { S.at("k", S.o.home.k[0], S.o.home.k[1]); S.at("m", S.o.home.m[0], S.o.home.m[1]); }
+    S.look("k", "m"); S.look("m", "k");
+  };
+  /* audience choices: 2 to 4 tappable options + a visible replay control */
+  S.ask = (host, label, items, onReset) => {
+    host.innerHTML = `<div class="chl">${label}</div><div class="chg">${items.map((it, i) => `<button class="chb" data-i="${i}"><i>${it.ico}</i><span>${it.txt}</span></button>`).join("")}</div><button class="chr" hidden>↺ TRY ANOTHER CHOICE</button>`;
+    const R = $(".chr", host);
+    $$(".chb", host).forEach((b) => b.addEventListener("click", (e) => {
+      e.stopPropagation(); $$(".chb", host).forEach((x) => x.classList.toggle("on", x === b)); host.classList.add("picked"); R.hidden = false;
+      const bc = elC(b); S.look("m", bc); S.look("k", bc);
+      S.stop(); S.clearBubs(); items[+b.dataset.i].fn();
+    }));
+    R.addEventListener("click", (e) => { e.stopPropagation(); S.stop(); $$(".chb", host).forEach((x) => x.classList.remove("on")); host.classList.remove("picked"); R.hidden = true; SFX.whoosh(); onReset(); });
+    S.host = host; return { show() { host.classList.add("show"); }, hide() { host.classList.remove("show", "picked"); R.hidden = true; $$(".chb", host).forEach((x) => x.classList.remove("on")); } };
+  };
+  /* props: emoji or html dropped into the stage at x,y with an entrance class */
+  S.prop = (html, x, y, cls = "pin", css = "") => { const d = document.createElement("div"); d.className = "kp " + cls; d.innerHTML = html; d.style.left = x + "px"; d.style.top = y + "px"; if (css) d.style.cssText += css; S.el.appendChild(d); return d; };
+  S.hand = (who) => { const p = S.pos[who], sc = S.sc; return who === "k" ? { x: p.x + 212 * sc, y: p.y + 346 * sc } : { x: p.x + 88 * sc, y: p.y + 346 * sc }; };
+  STAGES.push(S);
+  return S;
+}
+/* idle life: blinking is CSS; here are gaze saccades, weight shifts and gestures, plus cursor following */
+setInterval(() => {
+  if (RM) return;
+  STAGES.forEach((S) => {
+    if (!S.el.closest(".slide.active")) return;
+    ["k", "m"].forEach((w) => {
+      if (S.st[w]) return;
+      if (Math.random() < 0.5) { const r = Math.random(), h = S.head(w); S.look(w, r < 0.55 ? (w === "k" ? "m" : "k") : r < 0.8 && Date.now() - PTR.t < 6000 ? PTR : { x: h.x + rnd(-300, 300), y: h.y + rnd(-100, 200) }); }
+      if (Math.random() < 0.12) { const c = Math.random() < 0.5 ? "gs" : "gw"; S[w].classList.add(c); setTimeout(() => S[w].classList.remove(c), 1800); }
+    });
+  });
+}, 1100);
+let ptrT = 0;
+addEventListener("pointermove", (e) => {
+  const p = toStage({ left: e.clientX, top: e.clientY }); PTR = { x: p.x, y: p.y, t: Date.now() };
+  if (RM || Date.now() - ptrT < 120) return; ptrT = Date.now();
+  STAGES.forEach((S) => { if (!S.el.closest(".slide.active")) return; ["k", "m"].forEach((w) => { if (!S.st[w] && !S.follow) S.look(w, PTR); }); });
+});
+
+function addStage(sl, id, o) { const h = document.createElement("div"); h.id = id; h.setAttribute("data-no-gate", ""); sl.el.appendChild(h); const S = mkStage(h, o); if (o.floor) h.classList.add("floor"); return S; }
+
+/* ================= S1:E3 · Kai and Milo act out the lesson ================= */
+
+/* ---------- slide 10: would you start without the end? Kai tries each one with no plan ---------- */
+(() => {
+  const sl = byId.startend, S = addStage(sl, "stStart", { x: 0, y: 790, w: 1920, h: 290, sc: 0.55, floor: 1, home: { k: [380, 6], m: [1380, 6] } });
+  const L = (ms, f) => S.later(ms, f), done = new Set();
+  const HOUSE = `<svg viewBox="0 0 170 170"><rect x="25" y="70" width="120" height="95" rx="6" fill="#F1DFC0"/><path d="M10 78L85 14l75 64z" fill="#FF6B5B"/><rect x="72" y="0" width="28" height="44" rx="3" fill="#8D5A3B" transform="rotate(-38 86 22)"/><circle cx="92" cy="20" r="3" fill="#FFE08A"/><rect x="40" y="95" width="30" height="28" rx="3" fill="#7fd3da"/><rect x="100" y="95" width="30" height="28" rx="3" fill="#7fd3da"/></svg>`;
+  const SC = {
+    1: () => { S.pose("k", "talk"); S.say("k", "No recipe? I’ll just wing it!", { side: "r", bw: 400 }); const b = S.prop("🥣", 520, 110, "mix");
+      L(1600, () => { b.remove(); S.prop("💨", 560, 60, "puff"); SFX.whoosh(); S.pose("k", "wow"); S.say("k", "Ta-da! …cake?", { side: "r", bw: 400 }); S.prop("🧱", 860, 150, "drop"); });
+      L(3000, () => { S.at("m", 960, 6); S.pose("m", "happy"); S.say("m", "Ooh, cake!", { side: "l", bw: 300 }); });
+      L(4400, () => { S.pose("m", "huff"); S.say("m", "OW! My tooth!", { side: "l", cls: "bad", bw: 300 }); shake(S.m, 9, 420); SFX.wrong(); S.pose("k", "shrug"); });
+      L(5800, () => { S.hush("m"); S.say("k", "Maybe I needed a recipe…", { side: "r", bw: 400 }); S.cap("No recipe = brick cake", "bad"); }); },
+    2: () => { S.pose("k", "happy"); S.pose("m", "happy"); S.say("k", "Road trip! Who needs a map?", { side: "r", bw: 420 }); S.prop("🚗", 0, 120, "drive", "font-size:110px");
+      L(1200, () => { S.hush("k"); S.at("k", 900, 6); S.at("m", 1250, 6); });
+      L(2700, () => { S.prop("🍁 CANADA", 1580, 30, "sign pin"); SFX.ding(); S.pose("m", "wow"); S.pose("k", "wow"); });
+      L(3800, () => { S.pose("m", "huff"); S.say("m", "We were going to the BEACH!", { side: "l", cls: "bad", bw: 340 }); SFX.wrong(); });
+      L(5600, () => { S.hush("m"); S.pose("k", "shrug"); S.say("k", "…oops. No destination.", { side: "r", bw: 340 }); S.cap("No destination = lost", "bad"); }); },
+    3: () => { S.pose("k", "talk"); S.say("k", "Floor plan? I’ll just start building!", { side: "r", bw: 420 }); const h = S.prop("🔨", 545, 120, "bang");
+      [400, 800, 1200, 1600].forEach((t) => L(t, () => SFX.tick()));
+      L(2000, () => { h.remove(); S.prop(HOUSE, 860, 70, "pin house"); SFX.pop(); S.pose("k", "proud"); S.say("k", "Done! My dream house!", { side: "r", bw: 400 }); });
+      L(3500, () => { S.hush("k"); S.at("m", 1120, 6); S.pose("m", "wow"); S.look("m", { x: 940, y: 860 }); S.say("m", "Why is the door on the ROOF?!", { side: "r", bw: 340 }); });
+      L(5300, () => { S.pose("k", "sad"); S.say("k", "…I didn’t start with the end.", { side: "r", bw: 340, th: 1 }); S.hush("m"); S.cap("No plan = door on the roof", "bad"); SFX.wrong(); }); }
+  };
+  function play(k) {
+    S.reset(); SC[k](); done.add(k);
+    if (done.size === 3) L(7600, () => { S.reset(); S.pose("k", "happy"); S.pose("m", "happy"); S.say("k", "Next time: picture the END first!", { side: "r", bw: 420 }); S.say("m", "THEN start!", { side: "l", cls: "good", bw: 260 }); S.cap("Begin with the end in mind", "good"); const c = elC(S.el); confettiAt(c.x, c.y - 120, 90); SFX.right(); });
+  }
+  function idle() { S.reset(); S.cap("Tap a tile. Kai tries it with NO plan."); }
+  $$(".stile", sl.el).forEach((t) => t.addEventListener("click", () => { if (t.classList.contains("failed")) play(+t.dataset.k); else idle(); }));
+  const base = H.startend || {};
+  H.startend = Object.assign({}, base, {
+    step(st, silent) { base.step && base.step(st, silent); if (silent || !st.step) idle(); else play(st.step); },
+    enter(st) { base.enter && base.enter(st); done.clear(); idle(); }, leave(st) { base.leave && base.leave(st); S.reset(); }
+  });
+  idle();
+})();
+
+/* ---------- slide 13: the debrief, Kai with the pieces and no picture ---------- */
+(() => {
+  const sl = byId.debrief, S = addStage(sl, "stDeb", { x: 0, y: 850, w: 1920, h: 230, sc: 0.45, floor: 1, home: { k: [220, 4], m: [1560, 4] } });
+  const L = (ms, f) => S.later(ms, f); let pcs = [];
+  const pieces = () => { pcs = [[380, 120], [470, 160], [340, 170], [540, 120], [440, 110]].map((p, i) => S.prop("🧩", p[0], p[1], "pz mix", `animation-delay:0s,${i * 0.08}s;--r:${i * 40}deg`)); };
+  const SC = [
+    () => { pieces(); S.pose("k", "think"); S.say("k", "Is it a dog? A boat? A sandwich?!", { side: "r", bw: 420 });
+      L(2600, () => { S.pose("m", "shrug"); S.say("m", "No idea. No box!", { side: "l", bw: 260 }); }); },
+    () => { pieces(); S.at("m", 760, 4); S.pose("m", "happy"); S.say("m", "Hey Kai! Found the box!", { side: "l", bw: 320 });
+      L(1500, () => { S.hush("m"); S.prop("📦 THE PICTURE", 780, 20, "sign ok pin"); SFX.ding(); S.pose("k", "wow"); S.say("k", "OHHH! Now I see it!", { side: "r", bw: 300 }); });
+      L(2800, () => { pcs.forEach((d, i) => { d.classList.remove("mix"); d.style.left = (300 + i * 62) + "px"; d.style.top = "150px"; }); SFX.right(); S.pose("k", "happy"); S.cap("A picture gives you direction and saves time", "good"); }); },
+    () => { S.prop("📦 THE PICTURE", 780, 20, "sign ok"); S.pose("k", "proud"); S.say("k", "So my mission statement…", { side: "r", bw: 320 });
+      L(1500, () => { S.pose("m", "point"); S.say("m", "…is the picture on YOUR box!", { side: "l", cls: "good", bw: 340 }); S.pose("k", "spin"); });
+      L(2600, () => { S.pose("k", "happy"); const c = elC(S.k); confettiAt(c.x, c.y - 40, 70); S.cap("Your mission statement = the picture on your box", "good"); }); }
+  ];
+  H.debrief = Object.assign(H.debrief || {}, {
+    step(st, silent) { S.reset(); if (silent) { S.cap(["Kai has the pieces, but no picture…", "A picture gives you direction", "Your mission statement = the picture on your box"][st.step] || ""); return; } SC[st.step](); },
+    enter() { S.reset(); SC[0](); }, leave() { S.reset(); }
+  });
+})();
+
+/* ---------- slide 14: the end, your values, your goals ---------- */
+(() => {
+  const sl = byId.means, S = addStage(sl, "stMeans", { x: 0, y: 790, w: 1920, h: 290, sc: 0.55, floor: 1, home: { k: [260, 6], m: [620, 6] } });
+  const L = (ms, f) => S.later(ms, f);
+  const flag = (cls = "bob") => S.prop("🚩", 1700, 40, cls, "font-size:110px");
+  const SC = [
+    () => { S.pose("k", "think"); S.say("k", "Hmm… where am I even going?", { side: "r", th: 1, bw: 380 }); },
+    () => { flag(); SFX.pop(); S.pose("k", "point"); S.look("k", { x: 1750, y: 850 }); S.say("k", "See that flag? That’s where I’m going!", { side: "r", bw: 440 });
+      L(2400, () => { S.hush("k"); S.pose("m", "wow"); S.look("m", { x: 1750, y: 850 }); S.say("m", "What’s over there?", { side: "r", bw: 300 }); });
+      L(4200, () => { S.hush("m"); S.pose("k", "happy"); S.say("k", "Future me: a vet with my own clinic!", { side: "r", bw: 440 }); S.cap("The end · a clear picture of where you’re going", "good"); }); },
+    () => { flag(); S.pose("k", "me"); S.say("k", "I’m honest. I’m kind. I don’t quit.", { side: "r", bw: 440 });
+      [0, 300, 600, 900].forEach((t, i) => L(t + 300, () => { const h = S.head("k"); S.prop(["❤️", "🤝", "💪", "⭐"][i], h.x - 60 + i * 34, 30, "float"); SFX.sparkle(); }));
+      L(2800, () => { S.hush("k"); S.pose("m", "nod"); S.say("m", "Those are your VALUES. Your compass.", { side: "r", bw: 340 }); S.cap("Your values · what you stand for on the way", "good"); }); },
+    () => { const f = flag(); S.pose("k", "talk"); S.say("k", "Step 1: read one animal book a month.", { side: "r", bw: 440 });
+      [700, 1300, 1900, 2500, 3100].forEach((t, i) => L(t, () => { S.prop("👣", 860 + i * 160, 190 - i * 24, "step"); SFX.tick(); }));
+      L(3400, () => { S.hush("k"); S.at("k", 1420, 6); S.pose("k", "happy"); S.pose("m", "happy"); S.say("m", "Step by step, all the way to the flag!", { side: "r", bw: 360 }); });
+      L(4600, () => { const c = elC(f); confettiAt(c.x, c.y, 80); SFX.right(); S.cap("Your goals · the steps that get you there", "good"); }); }
+  ];
+  H.means = Object.assign(H.means || {}, {
+    step(st, silent) { S.reset(); if (silent) { S.cap(["", "The end", "Your values", "Your goals"][st.step] || ""); if (st.step) flag("pin"); return; } SFX.pop(); SC[st.step](); },
+    enter() { S.reset(); SC[0](); }, leave() { S.reset(); }
+  });
+})();
+
+/* ---------- slide 19: who's holding the pen? Milo plays each writer, Kai takes the pen back ---------- */
+(() => {
+  const sl = byId.decide, S = addStage(sl, "stPen", { x: 65, y: 800, w: 860, h: 270, sc: 0.5, floor: 1, home: { k: [60, 14], m: [640, 14] } });
+  $("#dsc").insertAdjacentHTML("beforeend", `<i class="dshine"></i>`);
+  sl.el.insertAdjacentHTML("beforeend", `<div class="dpenfly">🖊️</div>`);
+  $$("#pens button").forEach((b, i) => b.style.setProperty("--i", i));
+  let pen = null;
+  const putPen = (who) => { const h = S.hand(who); if (!pen || !pen.isConnected) pen = S.prop("🖊️", h.x - 42, h.y - 90, "pen"); pen.style.left = (h.x - 42) + "px"; pen.style.top = (h.y - 90) + "px"; };
+  function idle() { S.reset(); pen = null; putPen("k"); S.pose("k", "happy"); S.cap("Kai has the pen… for now."); }
+  function writer(b) {
+    const name = b.textContent.trim(), line = $("#dq").textContent;
+    S.stop(); S.clearBubs(); S.cap("");
+    S.pose("m", "yell"); S.pose("k", "wow"); putPen("m"); SFX.whoosh();
+    S.say("m", `<b>${name.toUpperCase()}:</b> ${line}`, { side: "l", bw: 470 });
+    S.later(2600, () => { S.pose("m", "proud"); S.pose("k", "sad"); S.hush("m"); S.say("k", "Wait… whose story is this?", { side: "r", th: 1, bw: 320 }); S.cap(`${name} is holding your pen`, "bad"); });
+  }
+  function mine() {
+    S.stop(); S.clearBubs(); S.pose("m", "wow"); putPen("k"); S.pose("k", "spin"); SFX.whoosh();
+    S.later(900, () => { S.pose("k", "proud"); S.say("k", "I’ll listen. Then I decide!", { side: "r", cls: "good", bw: 330 }); const h = S.hand("k"); sparkle(S.o.x + h.x, S.o.y + h.y - 60, 30, ["#FFE08A", "#fff", "#FFC85C"]); });
+    S.later(2800, () => { S.hush("k"); S.pose("m", "nod"); S.say("m", "Your pen. Your story.", { side: "l", bw: 300 }); S.cap("You hold the pen", "good"); });
+  }
+  $$("#pens button").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.p === "you") { if (sl.el.classList.contains("mineon")) mine(); else idle(); return; }
+    if (!sl.el.classList.contains("mineon")) writer(b);
+  }));
+  let iv = 0;
+  const base = H.decide || {};
+  H.decide = Object.assign({}, base, {
+    enter(st) { base.enter && base.enter(st); idle(); clearInterval(iv); iv = setInterval(() => { if (!onSlide("decide") || RM) return; sparkle(rnd(1010, 1830), rnd(340, 950), 4, ["#FFE08A", "#FFFFFF", "#FFC85C"], 4); }, 520); },
+    leave(st) { base.leave && base.leave(st); clearInterval(iv); S.reset(); }
+  });
+  idle();
+})();
+
+/* ---------- slide 33: weakness into strength. A tree grows through the storm while Kai works on his weak spot ---------- */
+(() => {
+  const sl = byId.weakness;
+  sl.el.insertAdjacentHTML("beforeend", `<div class="wflash"></div><div class="wlv"><span>TREE STRENGTH</span><b id="wlvN">SAPLING</b></div><div class="wtree lv0" id="wtree"><svg viewBox="0 0 440 620">
+    <g class="sun"><g class="rays" stroke="#FFC85C" stroke-width="6" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path d="M370 20v-14" transform="rotate(${a} 370 70)"/>`).join("")}</g><circle cx="370" cy="70" r="34" fill="#FFC85C"/></g>
+    <g class="cloud"><ellipse cx="150" cy="60" rx="90" ry="38" fill="#4d6378"/><ellipse cx="230" cy="44" rx="80" ry="40" fill="#5b7389"/><ellipse cx="300" cy="66" rx="70" ry="32" fill="#4d6378"/>
+      <path class="bolt" d="M230 80l-30 70h28l-22 70 60-90h-30l24-50z" fill="#FFE08A"/></g>
+    <g class="rain">${Array.from({ length: 16 }, (_, i) => `<line x1="${70 + i * 18}" y1="${100 + (i % 4) * 14}" x2="${62 + i * 18}" y2="${130 + (i % 4) * 14}" style="animation-delay:${(i * 0.13) % 0.7}s"/>`).join("")}</g>
+    <ellipse cx="220" cy="604" rx="170" ry="16" fill="rgba(0,0,0,.3)"/>
+    <g class="sway"><g class="tr">
+      <path d="M205 600c4-90 0-170-12-250h54c-12 80-16 160-12 250z" fill="#8a5a44"/><path d="M214 430c-30-26-56-40-84-44M224 380c30-22 54-30 80-30" stroke="#8a5a44" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <g fill="#3fae6a"><ellipse cx="200" cy="330" rx="26" ry="14" transform="rotate(-30 200 330)"/><ellipse cx="244" cy="326" rx="26" ry="14" transform="rotate(30 244 326)"/></g>
+      <g class="cg c1" fill="#3fae6a"><circle cx="220" cy="290" r="70"/><circle cx="160" cy="320" r="46"/><circle cx="282" cy="318" r="46"/></g>
+      <g class="cg c2" fill="#4cc27a"><circle cx="220" cy="220" r="90"/><circle cx="130" cy="270" r="60"/><circle cx="312" cy="268" r="60"/><circle cx="220" cy="300" r="70"/></g>
+      <g class="cg c3"><circle cx="220" cy="160" r="96" fill="#5ad68a"/><g fill="#FF6B5B"><circle cx="170" cy="200" r="10"/><circle cx="260" cy="150" r="10"/><circle cx="300" cy="240" r="10"/><circle cx="140" cy="290" r="10"/><circle cx="232" cy="260" r="10"/></g></g>
+    </g></g>
+    <text class="crown" x="220" y="70" text-anchor="middle" font-size="90">👑</text>
+  </svg></div>`);
+  const T = $("#wtree"), N = $("#wlvN"), F = $(".wflash", sl.el), cards = $$(".wq>div", sl.el);
+  const S = addStage(sl, "stWeak", { x: 40, y: 400, w: 940, h: 670, sc: 0.62, floor: 1, home: { k: [10, 390], m: [730, 390] } });
+  const L = (ms, f) => S.later(ms, f), NAMES = ["SAPLING", "GROWING", "STRONG", "FOREST KING"], SCALE = [0.42, 0.62, 0.82, 1];
+  function grow(lv, quiet) {
+    T.className = "wtree lv" + lv; T.style.setProperty("--s", SCALE[lv]); N.textContent = NAMES[lv]; sl.el.classList.toggle("crowned", lv === 3);
+    if (quiet) return;
+    void T.offsetWidth; T.classList.add("flash"); F.classList.remove("on"); void F.offsetWidth; F.classList.add("on"); SFX.thunder();
+    setTimeout(() => T.classList.remove("flash"), 800);
+  }
+  function mark(n) { cards.forEach((c, i) => { c.classList.add("seen"); c.classList.toggle("cur", i === n - 1); c.classList.toggle("done", i < n - 1); c.classList.toggle("dim", n > 0 && i > n - 1); }); }
+  const SC = [
+    () => { S.pose("k", "sad"); S.say("k", "There’s a storm… and I’m just a tiny tree.", { side: "r", th: 1, bw: 360 }); },
+    () => { S.pose("k", "climb"); S.say("k", "Ugh, push-ups are SO hard!", { side: "r", bw: 320 }); S.prop("💦", 120, 330, "float");
+      L(1800, () => { S.pose("m", "happy"); S.say("m", "One more! Every rep counts!", { side: "l", bw: 320 }); });
+      L(3400, () => { S.hush("m"); grow(1); S.pose("k", "proud"); S.say("k", "Wait… I’m getting stronger!", { side: "r", cls: "good", bw: 320 }); S.prop("💪", 200, 300, "float"); S.cap("The struggle is what makes you strong", "good"); }); },
+    () => { S.pose("m", "talk"); S.say("m", "Who did your team pick from the comeback cards?", { side: "l", bw: 360 });
+      L(2400, () => { S.hush("m"); S.pose("k", "wow"); S.say("k", "Rejected 12 times… and still finished the book!", { side: "r", bw: 360 }); S.prop("📚", 330, 380, "drop"); });
+      L(4400, () => { grow(2); S.prop("🏅", 420, 330, "pin"); SFX.ding(); S.pose("m", "happy"); S.pose("k", "happy"); S.hush("k"); S.say("m", "Their setback became their story!", { side: "l", cls: "good", bw: 340 }); S.cap("Their weakness turned into their comeback", "good"); }); },
+    () => { S.pose("k", "sad"); S.say("k", "I get nervous talking in class.", { side: "r", th: 1, bw: 320 });
+      L(2000, () => { S.pose("m", "lean"); S.say("m", "So what’s ONE small step?", { side: "l", bw: 300 }); });
+      L(3800, () => { S.hush("m"); S.pose("k", "proud"); S.say("k", "Ask one question this week!", { side: "r", cls: "good", bw: 320 }); });
+      L(5200, () => { grow(3); S.pose("k", "happy"); S.pose("m", "happy"); S.cap("You choose: weakness → strength", "good"); const c = elC(T); confettiAt(c.x, c.y - 160, 110); SFX.right(); }); }
+  ];
+  function go2(n, silent) { S.reset(); mark(n); if (silent) { grow(n, true); return; } grow(Math.max(0, n - 1), true); SC[n](); }
+  cards.forEach((c, i) => c.addEventListener("click", (e) => { e.stopPropagation(); SFX.pop(); go2(i + 1); }));
+  H.weakness = Object.assign(H.weakness || {}, {
+    step(st, silent) { if (!st.step) { go2(0, true); SC[0](); return; } go2(st.step, silent); },
+    enter() { cards.forEach((c) => c.classList.remove("seen", "cur", "done", "dim")); S.reset(); grow(0, true); SC[0](); }, leave() { S.reset(); }
+  });
+  grow(0, true);
+})();
+
+/* ---------- slide 30: premiere. Kai shows each way to share, Milo is the audience ---------- */
+(() => {
+  const sl = byId.premiere, S = addStage(sl, "stPrem", { x: 1250, y: 600, w: 605, h: 240, sc: 0.48, floor: 1, home: { k: [20, 14], m: [430, 14] } });
+  const ways = $$(".way", sl.el), L = (ms, f) => S.later(ms, f);
+  ["📣", "3️⃣", "🤝"].forEach((ic, i) => { ways[i].dataset.ic = ic; ways[i].insertAdjacentHTML("beforeend", "<em>TAP: KAI SHOWS YOU</em>"); });
+  const clap = () => { for (let i = 0; i < 3; i++) L(i * 250, () => S.prop("👏", 380 + i * 40, 20, "float", "font-size:44px")); };
+  const SC = [
+    () => { S.prop("📜", 125, 120, "bob", "font-size:54px"); S.pose("k", "talk"); S.say("k", "My mission: be kind, be brave, keep learning!", { side: "r", bw: 300 });
+      L(2800, () => { S.hush("k"); S.pose("m", "happy"); clap(); SFX.pop(); S.cap("Read it · the whole thing, out loud", "good"); }); },
+    () => { S.pose("k", "proud"); ["KIND", "BRAVE", "CURIOUS"].forEach((w, i) => L(300 + i * 700, () => { S.prop(w, 150 + i * 100, 10 + (i % 2) * 70, "lbl slap", `--r:${(i - 1) * 8}deg`); SFX.pop(); }));
+      L(2600, () => { S.pose("m", "happy"); clap(); S.cap("Just 3 words · short and strong", "good"); }); },
+    () => { const sc = S.prop("📜", 125, 120, "pin", "font-size:54px"); S.pose("k", "shrug"); S.say("k", "Can you read mine?", { side: "r", th: 1, bw: 220 });
+      L(1500, () => { S.hush("k"); sc.style.left = "400px"; SFX.whoosh(); });
+      L(2500, () => { S.pose("m", "talk"); S.say("m", "“Kai helps animals and never quits.”", { side: "l", bw: 300 }); });
+      L(5000, () => { S.hush("m"); S.pose("k", "happy"); S.pose("m", "happy"); S.cap("A friend reads it · hear it from someone else", "good"); }); }
+  ];
+  function play(i) { S.reset(); ways.forEach((w, j) => w.classList.toggle("cur", j === i)); SC[i](); }
+  ways.forEach((w, i) => w.addEventListener("click", (e) => { e.stopPropagation(); play(i); }));
+  $("[data-x='cheer']", sl.el).addEventListener("click", () => { S.pose("k", "happy"); S.pose("m", "happy"); clap(); S.later(2200, () => { S.pose("k", ""); S.pose("m", ""); }); });
+  const base = H.premiere || {};
+  H.premiere = Object.assign({}, base, { enter(st) { base.enter && base.enter(st); S.reset(); ways.forEach((w) => w.classList.remove("cur")); S.cap("Tap a way to share. Kai shows you."); }, leave() { S.reset(); } });
+})();
+
+/* ---------- slide 32: comeback cards. Kai and Milo react to every reveal ---------- */
+(() => {
+  const sl = byId.cbgame, S = addStage(sl, "stCbg", { x: 0, y: 852, w: 1920, h: 228, sc: 0.45, floor: 1, home: { k: [260, 6], m: [1520, 6] } });
+  const LESS = ["The setback wasn’t the end of the story!", "They didn’t quit. That’s the whole secret.", "Their weakness became their strength!", "Every comeback starts with a setback.", "They kept their END in mind!"];
+  let n = 0;
+  function idle() { S.reset(); S.pose("k", "think"); S.say("k", "Hmm… who could it be?", { side: "r", th: 1, bw: 300, quiet: 1 }); }
+  $$(".cbc", sl.el).forEach((c) => c.addEventListener("click", () => {
+    if (!c.classList.contains("flip")) { idle(); return; }
+    const name = $(".ans strong", c).textContent;
+    S.reset(); S.pose("k", "wow"); S.pose("m", "spin");
+    S.say("k", `No way! It’s ${name}!`, { side: "r", bw: 380 });
+    S.later(1700, () => { S.pose("m", "happy"); S.pose("k", "happy"); S.say("m", LESS[n++ % LESS.length], { side: "l", cls: "good", bw: 380 }); S.prop(["🏅", "🏆", "⭐", "🔥", "💪"][n % 5], 900 + rnd(-200, 200), 40, "float"); });
+    if ($$(".cbc.flip", sl.el).length === 9) S.later(3600, () => { S.clearBubs(); S.pose("k", "proud"); S.pose("m", "proud"); S.cap("9 setbacks. 9 comebacks.", "good"); const c2 = elC(S.el); confettiAt(c2.x, c2.y - 200, 140); SFX.right(); });
+  }));
+  const base = H.cbgame || {};
+  H.cbgame = Object.assign({}, base, { enter(st) { base.enter && base.enter(st); idle(); }, leave() { S.reset(); } });
+})();
+
+/* ---------- slide 34: 3 watch-outs on the road ---------- */
+(() => {
+  const sl = byId.watchouts, S = addStage(sl, "stWout", { x: 0, y: 790, w: 1920, h: 290, sc: 0.55, floor: 1, home: { k: [300, 6], m: [1420, 6] } });
+  const L = (ms, f) => S.later(ms, f);
+  const SC = [
+    () => { S.pose("k", "happy"); S.say("k", "On my way to my END!", { side: "r", bw: 300 }); },
+    () => { const LB = [["LAZY", 300, 40, -12], ["TROUBLE", 420, 110, 9], ["NOT A MATH PERSON", 250, 170, -5]], st = [];
+      S.pose("k", "sad");
+      LB.forEach((l, i) => L(300 + i * 550, () => { st.push(S.prop(l[0], l[1], l[2], "lbl slap", `--r:${l[3]}deg`)); SFX.pop(); shake(S.k, 6, 260); }));
+      L(1900, () => S.say("k", "…is that really me?", { side: "r", th: 1, bw: 300 }));
+      L(3300, () => { S.hush("k"); S.pose("k", "huff"); S.say("k", "Nope. That’s NOT who I am!", { side: "r", bw: 360 }); st.forEach((d, i) => { d.style.setProperty("--px", (i - 1) * 260 + "px"); d.classList.remove("slap"); d.classList.add("peel"); }); SFX.whoosh(); });
+      L(4700, () => { S.pose("k", "proud"); S.pose("m", "happy"); S.say("m", "You tell ’em, Kai!", { side: "l", bw: 280 }); S.cap("You are not your labels", "good"); }); },
+    () => { S.pose("k", "talk"); S.at("k", 560, 6); S.prop("🪨", 820, 200, "pin", "font-size:56px");
+      L(1100, () => { S.pose("k", "trip"); SFX.boom(); S.say("k", "I messed up. It’s all over…", { side: "r", th: 1, bw: 320 }); });
+      L(2800, () => { S.at("m", 1000, 6); S.pose("m", "lean"); S.hush("k"); S.say("m", "It’s NEVER over. Come on, get up!", { side: "l", bw: 340 }); });
+      L(4700, () => { S.hush("m"); S.pose("k", "spin"); L(900, () => { S.pose("k", "proud"); S.pose("m", "happy"); S.say("k", "Comeback time!", { side: "r", cls: "good", bw: 260 }); S.cap("Every comeback starts with a setback", "good"); SFX.right(); }); }); },
+    () => { S.prop("<b>WRONG WALL</b>", 820, 30, "wall bad pin", "height:240px"); const W2 = S.prop("<b>MY END 🚩</b>", 1180, 30, "wall good pin", "height:240px"), lad = S.prop("🪜", 700, 60, "pin", "font-size:170px");
+      S.at("k", 560, 6); S.pose("k", "climb"); S.say("k", "Climbing SO fast!", { side: "r", bw: 260 });
+      L(700, () => S.at("k", 640, -40));
+      L(2000, () => { S.hush("k"); S.pose("m", "yell"); S.say("m", "Kai! Wrong wall!", { side: "l", cls: "bad", bw: 260 }); });
+      L(3400, () => { S.hush("m"); S.pose("m", ""); S.at("k", 560, 6); S.pose("k", "wow"); S.say("k", "All that climbing… for nothing?", { side: "r", th: 1, bw: 320 }); });
+      L(5200, () => { S.hush("k"); lad.style.left = "1060px"; S.at("k", 960, 6); S.pose("k", "climb"); SFX.whoosh(); });
+      L(6400, () => { S.at("k", 1010, -40); });
+      L(7400, () => { S.pose("k", "happy"); S.pose("m", "happy"); S.say("m", "THAT’S the right wall!", { side: "l", cls: "good", bw: 280 }); S.cap("Make sure your ladder is on the right wall", "good"); const c = elC(W2); confettiAt(c.x, c.y - 100, 80); SFX.right(); }); }
+  ];
+  H.watchouts = Object.assign(H.watchouts || {}, {
+    step(st, silent) { S.reset(); if (silent) { S.cap(["Kai is on the road to his END.", "You are not your labels", "It’s never over", "Pick the right wall"][st.step]); return; } SFX.pop(); SC[st.step](); },
+    enter() { S.reset(); SC[0](); }, leave() { S.reset(); }
+  });
 })();
 
 /* ---------------- start ---------------- */
