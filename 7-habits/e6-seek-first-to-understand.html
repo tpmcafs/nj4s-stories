@@ -2110,6 +2110,91 @@ button.cardx:active{transform:scale(.96)}
 #chSame .chb{flex:1;min-width:0;font-size:19px;padding:8px 12px 8px 10px;min-height:84px}#chSame .chb i{font-size:30px}
 #chSty .chb{flex:1;min-width:0;font-size:20px;padding:8px 12px 8px 10px}#chSty .chb i{font-size:30px}
 .pt3.rev .pg button{display:none}
+/* ===== E6 second pass: the quiet slides come alive ===== */
+.kid svg{transform:scaleX(var(--fx,1))}
+.kid.m svg{transform:scaleX(calc(-1 * var(--fx,1)))}
+.chs.fly.show .chb{animation:chfly .7s var(--spring) backwards}
+.chs.fly.show .chb:nth-child(2){animation-delay:.14s}.chs.fly.show .chb:nth-child(3){animation-delay:.28s}.chs.fly.show .chb:nth-child(4){animation-delay:.42s}
+@keyframes chfly{from{opacity:0;transform:translateY(70px) scale(.6) rotate(-7deg)}}
+/* the human knot, drawn live */
+.kn{position:absolute;z-index:5;pointer-events:none;width:520px;height:400px}
+.kn svg{width:100%;height:100%;overflow:visible}
+.kn .lk{fill:none;stroke:#F1DFC0;stroke-width:9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.kn .hand{fill:#E2B48C;stroke:#0A2E4F;stroke-width:3}
+.kn .nb{transform-box:fill-box;transform-origin:center}
+.kn.tang .nb{animation:knw .5s ease-in-out infinite alternate}
+.kn.tang .nd:nth-child(2n) .nb{animation-duration:.66s;animation-direction:alternate-reverse}
+.kn.mad .nb{animation-duration:.16s!important}
+@keyframes knw{from{transform:rotate(-6deg) translate(-2px,1px)}to{transform:rotate(6deg) translate(2px,-1px)}}
+.kn .em{font-size:26px;text-anchor:middle;opacity:0;transition:opacity .3s}
+.kn .em.on{opacity:1}
+#knotA{left:395px;top:715px;transform:scale(.84);transform-origin:0 0}
+#knotB{left:700px;top:520px}
+.msteps li.tapact{cursor:pointer;border-radius:16px;padding:6px 14px;margin-left:-14px;transition:background .35s,transform .45s var(--spring)}
+.msteps li.tapact:hover{background:rgba(255,255,255,.06)}
+.msteps li.tapact:active{transform:scale(.98)}
+.msteps li.tapact.cur{background:rgba(255,107,91,.14);box-shadow:inset 4px 0 0 var(--coral)}
+.msteps li.tapact.cur b{animation:bump .6s var(--spring)}
+.msteps li .tp{margin-left:auto;align-self:center;flex:none;font:800 13px var(--head);letter-spacing:.18em;color:#7fd3da;opacity:.85}
+.s-knot.run .ktimer .r30{animation:kpulse 2s ease-in-out infinite}
+@keyframes kpulse{50%{box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 14px rgba(127,211,218,.12)}}
+/* debrief + think pair share: tighter header so Kai, Milo and the choices have room */
+.slide[data-id="knotq"] .kicker,.slide[data-id="nowords"] .kicker{top:112px!important}
+.slide[data-id="knotq"] .big{top:162px!important}
+.slide[data-id="knotq"] .dqa{top:345px}
+.slide[data-id="nowords"] .big{top:160px!important;font-size:72px!important}
+.slide[data-id="nowords"] .dqa{top:372px}
+.slide[data-id="knotq"] .dqa,.slide[data-id="nowords"] .dqa{font-size:44px}
+/* quotes read themselves */
+.qw{display:inline-block;opacity:.3;transform:translateY(10px);transition:opacity .5s,transform .7s var(--spring),color .5s,text-shadow .6s}
+.qw.lit{opacity:1;transform:none}
+.qw.hot{color:var(--sand);text-shadow:0 0 44px rgba(255,200,140,.55)}
+.qtext.qtap{cursor:pointer;pointer-events:auto}
+.qhint{position:absolute;left:0;right:0;top:1040px;text-align:center;font:800 13px var(--head);letter-spacing:.2em;color:rgba(255,255,255,.4);pointer-events:none}
+/* self-centered + genuine: tiles make room for Kai and Milo */
+.s-selfc .htile{height:480px}
+.s-selfc .htile.st{transform:translateY(70px) rotate(-3deg) scale(.94)}
+.s-selfc .htile.st.on{transform:none}
+.s-selfc .htile.on>img:first-child{animation:kb 10s ease-out both}
+.s-gen .gtile2{top:300px;height:530px}
+.s-gen .gtile2>img:first-child{height:430px}
+.s-gen .gtile2 .rkimg{top:150px}
+.s-gen .gtile2 b{top:448px}
+.s-gen .gtile2.st{transform:translateY(70px) rotate(2deg) scale(.94)}
+.s-gen .gtile2.st.on{transform:none}
+.s-gen .gtile2.on>img:first-child{animation:kb 10s ease-out both}
+/* mirroring script: starters stagger in and can be tried */
+.s-script .scol span{cursor:pointer;transition:background .35s,transform .45s var(--spring),box-shadow .35s}
+.live .s-script .scol span,.s-script.live .scol span{animation:rise .8s var(--ease) backwards}
+.s-script .scol span:nth-of-type(1){animation-delay:.75s}.s-script .scol span:nth-of-type(2){animation-delay:.88s}.s-script .scol span:nth-of-type(3){animation-delay:1.01s}.s-script .scol span:nth-of-type(4){animation-delay:1.14s}.s-script .scol span:nth-of-type(5){animation-delay:1.27s}
+.s-script .scol span:hover{background:rgba(255,255,255,.12)}
+.s-script .scol span:active{transform:scale(.97)}
+.s-script .scol span.pk{background:rgba(24,160,174,.3);box-shadow:inset 5px 0 0 #18A0AE;transform:translateX(10px)}
+.s-script .scol.r span.pk{background:rgba(255,107,91,.22);box-shadow:inset 5px 0 0 var(--coral)}
+.s-script .pcard2{z-index:7}
+/* exercise: checklist glows as Milo does it */
+.exroles li{transition:background .4s,transform .45s var(--spring)}
+.exroles li.act{background:rgba(24,160,174,.3);transform:translateX(8px)}
+.rtag{position:absolute;z-index:7;padding:4px 14px;border-radius:99px;font:800 15px var(--head);letter-spacing:.18em;background:rgba(3,17,29,.85);border:2px solid rgba(255,255,255,.3);transition:left 1.1s cubic-bezier(.45,0,.2,1),background .4s}
+.rtag.talk{border-color:var(--coral);color:var(--coral)}.rtag.lis{border-color:#7fd3da;color:#7fd3da}
+/* title, scene cards, credits, next, rate */
+.s-title5 .tquote .tw{display:inline-block;opacity:.3;transition:opacity .6s,transform .7s var(--spring),text-shadow .6s,color .5s}
+.s-title5 .tquote .tw.lit{opacity:1}
+.s-title5 .tquote .tw.hot{color:var(--sand);text-shadow:0 0 30px rgba(255,200,140,.6);transform:translateY(-4px)}
+.s-scene .pills span{animation:pillin .7s var(--spring) backwards}
+.s-scene .pills span:nth-child(1){animation-delay:1.1s}.s-scene .pills span:nth-child(2){animation-delay:1.25s}.s-scene .pills span:nth-child(3){animation-delay:1.4s}
+@keyframes pillin{from{opacity:0;transform:translateY(24px) scale(.7)}}
+.s-scene .pills span:hover{background:rgba(255,255,255,.14)}
+.s-credits .abc .bs .L{animation:lbob 3.4s ease-in-out infinite}
+.s-credits .abc .bs:nth-child(2) .L{animation-delay:.5s}.s-credits .abc .bs:nth-child(3) .L{animation-delay:1s}
+@keyframes lbob{50%{transform:translateY(-12px) rotate(-2deg)}}
+.s-credits .abc .bs.sel .L{animation:none}
+.s-credits .lli b{display:inline-block;transition:transform .5s var(--spring),text-shadow .5s}
+.s-credits .lli b.hot{transform:scale(1.35);text-shadow:0 0 30px rgba(255,107,91,.8)}
+.s-next .d .tw{transition:color .5s,text-shadow .5s}
+.s-next .d .tw.hot{color:#fff;text-shadow:0 0 28px rgba(127,211,218,.7)}
+.s-rate .rt.love{border-color:var(--coral);box-shadow:0 0 60px rgba(255,107,91,.45)}
+@media (prefers-reduced-motion:reduce){.kn .nb,.s-credits .abc .bs .L,.s-scene .pills span,.chs.fly.show .chb,.msteps li.tapact.cur b,.s-knot.run .ktimer .r30{animation:none!important}.qw,.s-title5 .tquote .tw{transition:none}.s-selfc .htile.on>img:first-child,.s-gen .gtile2.on>img:first-child{animation:none}.live .s-script .scol span{animation:none}}
 </style></head><body>
 <div id="viewport"><div id="stage">
 

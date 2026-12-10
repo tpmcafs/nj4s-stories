@@ -4096,7 +4096,7 @@ mkPlay({
   cast: [{ id: "k", who: "K", x: 470, bc: "#18A0AE" }, { id: "m", who: "M", x: 1270, flip: 1, bc: "#FF6B5B" }],
   hint: "Class decision: how does Milo respond to Kai's idea?",
   setup: (S) => {
-    const t = S.prop(`<div style="font:400 120px/1 Bebas,Impact,sans-serif;color:#fff;text-align:center"><span id="kdt">6.2</span><small style="font-size:40px">s</small></div><div style="font:800 18px Arial;letter-spacing:.2em;color:#F1DFC0;text-align:center">TEAM TIME · TARGET: 1 SECOND</div>`, "left:720px;top:40px;width:300px"); S.tm = $("#kdt", t);
+    const t = S.prop(`<div style="font:800 18px Arial;letter-spacing:.2em;color:#F1DFC0;text-align:center;margin-bottom:12px">GOAL: ONE SECOND · IDEAS BUILDING</div><div style="height:22px;border-radius:12px;background:rgba(255,255,255,.14);overflow:hidden"><i id="kdt" style="display:block;height:100%;width:12%;border-radius:12px;background:linear-gradient(90deg,#FFC85C,#FF6B5B);transition:width 1.2s cubic-bezier(.3,.8,.4,1)"></i></div>`, "left:620px;top:50px;width:500px"); S.tm = $("#kdt", t);
     S.prop(`<div style="font-size:80px">💡</div>`, "left:380px;top:20px", "pop float");
   },
   intro: async (S) => {
@@ -4109,44 +4109,44 @@ mkPlay({
     { t: "“That won't work.”", d: "Shoot the idea down", run: async (S) => {
       await S.say("m", "That won't work.", { emo: "mad", react: { k: "sad" }, g: "no" });
       S.k.k.emo("sad"); $$(".kdp.float", S.props).forEach((b) => (b.style.opacity = 0.15)); await S.say("k", "…Never mind.", { emo: "sad", ms: 1300 });
-      S.end("bad", "<b>Criticism shuts ideas down.</b> Nobody builds on it, so the time never improves."); } },
+      S.end("bad", "<b>Criticism shuts ideas down.</b> Nobody builds on it, so the team stays stuck."); } },
     { t: "“Yes, and…”", d: "Piggyback on it", run: async (S) => {
-      await S.say("m", "Yes, and what if we stand closer together?", { emo: "happy", react: { k: "happy" }, ms: 2200 });
-      S.prop(`<div style="font-size:80px">💡</div>`, "left:1230px;top:20px", "pop float"); S.sp(1270, 80, 12);
-      await S.say("k", "And what if we all stack our hands and the book drops through?!", { emo: "happy", g: "idea", ms: 2800 });
+      await S.say("m", "Yes, and what if we stack our hands so the book drops through?", { emo: "happy", react: { k: "happy" }, ms: 2800 });
+      S.prop(`<div style="font-size:80px">💡</div>`, "left:1230px;top:20px", "pop float"); S.sp(1270, 80, 12); S.tm.style.width = "55%";
+      await S.say("k", "And we move the people, not the book!", { emo: "happy", g: "idea", ms: 2400 });
       S.prop(`<div style="font-size:80px">💡</div>`, "left:560px;top:20px", "pop float"); S.sp(600, 80, 12);
-      S.count(S.tm, 6.2, 0.9, 1400); await S.w(1500); S.k.k.g("cheer", 2500); S.k.m.g("cheer", 2500); S.k.k.emo("happy"); S.k.m.emo("happy");
-      S.end("good", "<b>Brainstorm + piggyback = synergy.</b> Whose idea was it? Everybody's."); } },
+      S.tm.style.width = "100%"; await S.w(1500); S.k.k.g("cheer", 2500); S.k.m.g("cheer", 2500); S.k.k.emo("happy"); S.k.m.emo("happy");
+      S.end("good", "<b>Brainstorm + piggyback = synergy.</b> Whose idea was it? The ideas built on each other."); } },
     { t: "Say nothing", d: "Stare off and do your own thing", run: async (S) => {
       S.k.m.look(null); S.k.m.emo("shrug"); await S.w(1200); S.k.k.look(null);
-      await S.say("k", "Okay… I'll just do it myself.", { emo: "sad", ms: 1800 }); S.count(S.tm, 6.2, 5.8, 1200); await S.w(1500);
-      S.end("meh", "<b>Working alone.</b> Nobody built on the idea, so it barely improved. Not synergy."); } }
+      await S.say("k", "Okay… I'll just do it myself.", { emo: "sad", ms: 1800 }); S.tm.style.width = "18%"; await S.w(1500);
+      S.end("meh", "<b>Working alone.</b> Nobody built on the idea. Not synergy."); } }
   ]
 });
 
 /* 17 · SHUN, TOLERATE, CELEBRATE */
 mkPlay({
-  slide: "diversity", kicker: "Act it out · The new kid", q: "Milo just moved here from Ghana. How does <span>Kai</span> respond?", btn: BTN(1380, 118), btnLabel: "Act it out",
+  slide: "diversity", kicker: "Act it out · Three approaches", q: "Kai meets someone who is <span>different</span>. Shun, tolerate or celebrate?", btn: BTN(1380, 118), btnLabel: "Act it out",
   cast: [{ id: "k", who: "K", x: 470, bc: "#18A0AE" }, { id: "m", who: "M", x: 1270, flip: 1, bc: "#FF6B5B" }],
   hint: "Class decision: shun, tolerate, or celebrate?",
   intro: async (S) => {
-    S.k.k.look(S.k.m); S.k.m.look(S.k.k); S.cap("First day at a new school.");
-    S.k.m.g("wave", 2000); await S.say("m", "Hi, I'm Milo. I just moved here from Ghana.", { emo: "happy", ms: 2400 });
-    S.k.m.emo(""); S.cap("How does Kai respond?");
+    S.k.k.look(S.k.m); S.k.m.look(S.k.k); S.cap("Kai meets someone who is different.");
+    S.k.m.g("wave", 2000); await S.w(1700);
+    S.cap("How does Kai respond?");
   },
   choices: [
     { t: "Shun", d: "“I don't sit with people like you.”", run: async (S) => {
       S.k.k.g("away", 0); await S.say("k", "I don't sit with people like you.", { emo: "mad", react: { m: "sad" }, ms: 2200 }); S.k.m.g("sulk", 0);
-      S.end("bad", "<b>Shun.</b> Afraid of differences: “my way is the only way.” Milo loses, and so does Kai."); } },
-    { t: "Tolerate", d: "“Whatever, stay out of my way.”", run: async (S) => {
-      S.k.k.g("cross", 0); await S.say("k", "Whatever, as long as you stay out of my way.", { emo: "shrug", react: { m: "shrug" }, ms: 2400 }); S.k.m.setX(1500, 1400); S.k.k.setX(380, 1400);
+      S.end("bad", "<b>Shun.</b> Afraid of differences: “My way is the only way.”"); } },
+    { t: "Tolerate", d: "“You do your thing, I'll do mine.”", run: async (S) => {
+      S.k.k.g("cross", 0); await S.say("k", "You do your thing, I'll do mine.", { emo: "shrug", react: { m: "shrug" }, ms: 2400 }); S.k.m.setX(1500, 1400); S.k.k.setX(380, 1400);
       await S.w(1400);
-      S.end("meh", "<b>Tolerate.</b> No harm done, but nobody learns anything. Differences stay hurdles."); } },
+      S.end("meh", "<b>Tolerate.</b> Differences are hurdles."); } },
     { t: "Celebrate", d: "“Teach me how to say hi!”", run: async (S) => {
-      S.k.k.g("lean", 6000); await S.say("k", "From Ghana? Teach me how to say hi!", { emo: "happy", react: { m: "happy" }, ms: 2300 });
-      await S.say("m", "In Twi we say “Maakye” for good morning!", { emo: "happy", ms: 2400 }); await S.say("k", "Maa-kye! Say it again!", { emo: "happy", g: "cheer", ms: 1800 });
+      S.k.k.g("lean", 6000); await S.say("k", "You're from Ghana? Teach me how to say hi!", { emo: "happy", react: { m: "happy" }, ms: 2600 });
+      await S.say("k", "We think totally differently. Let's use that on this project.", { emo: "happy", g: "cheer", react: { m: "happy" }, ms: 3000 });
       S.k.m.g("cheer", 2200); S.sp(870, 260, 26);
-      S.end("good", "<b>Celebrate.</b> Differences become an advantage: Kai just learned something new. Valuing it doesn't mean agreeing."); } }
+      S.end("good", "<b>Celebrate.</b> Differences are an advantage. Celebrating differences doesn't mean you have to agree with them, only that you value them."); } }
   ]
 });
 
@@ -4178,11 +4178,11 @@ mkPlay({
         S.end("meh", "<b>Cliques</b> keep us with the same people. Your other half is often someone you haven't met."); } },
       { t: "Go find them", d: "Walk over, share name · hobby · fun fact", run: async (S) => {
         S.k.k.emo("happy"); S.k.r.setX(560, 1200); S.k.m.setX(1480, 1200); S.k.k.setX(1000, 1500); S.k.k.el.classList.add("walk"); await S.w(1600);
-        await S.say("k", "Hi! I'm Kai. I love drawing. Fun fact: I can juggle!", { emo: "happy", react: { m: "happy" }, ms: 2800 });
-        await S.say("m", "I'm Milo! I love drawing too. Fun fact: I play drums!", { emo: "happy", ms: 2800 });
+        await S.say("k", "Hi! I'm Kai. Here's my hobby and a fun fact!", { emo: "happy", react: { m: "happy" }, ms: 2600 });
+        await S.say("m", "I'm Milo! Here's mine. What do we have in common?", { emo: "happy", ms: 2800 });
         const ps = $$(".kdp", S.props); if (ps[0]) { ps[0].style.scale = ".8"; ps[0].style.left = "1085px"; ps[0].style.top = "210px"; } if (ps[1]) { ps[1].style.scale = ".8"; ps[1].style.left = "1205px"; ps[1].style.top = "210px"; } ps[2] && (ps[2].style.opacity = 0);
         await S.w(900); S.sp(1230, 300, 30); SFX.ding(); S.k.k.g("cheer", 2200); S.k.m.g("cheer", 2200);
-        await S.say("k", "We both want to design a class mural!", { emo: "happy", g: "idea", ms: 2200 });
+        await S.say("k", "And a goal we both want to achieve!", { emo: "happy", g: "idea", ms: 2200 });
         S.end("good", "<b>Name · hobby · fun fact → something in common → a goal you share.</b> Different pieces, one picture."); } }
     ]
   });
@@ -4190,31 +4190,27 @@ mkPlay({
 
 /* 21 · ROADBLOCKS */
 mkPlay({
-  slide: "roadblocks", nogate: 1, kicker: "Act it out · Stick up for diversity", q: "Rae makes fun of Milo's lunch. What does <span>Kai</span> do?", btn: BTN(1380, 118), btnLabel: "Act it out",
+  slide: "roadblocks", nogate: 1, kicker: "Act it out · Stick up for diversity", q: "A friend says “I don’t sit with people like them.” What does <span>Kai</span> do?", btn: BTN(1380, 118), btnLabel: "Act it out",
   cast: [{ id: "k", who: "K", x: 520, bc: "#18A0AE" }, { id: "m", who: "M", x: 1010, flip: 1, bc: "#FF6B5B" }, { id: "r", who: "R", x: 1440, flip: 1, bc: "#7a5af8" }],
   hint: "Class decision: what does Kai do?",
-  setup: (S) => { S.prop(`<div style="font-size:70px">🍲</div>`, "left:930px;top:260px"); },
   intro: async (S) => {
-    S.k.k.look(S.k.m); S.k.m.look(S.k.r); S.k.r.look(S.k.m);
-    S.cap("Lunchtime. Milo opens his lunchbox.");
-    await S.say("r", "Ew, what is THAT? Weird lunch!", { emo: "mad", react: { m: "sad" }, ms: 2200 }); S.k.m.emo("sad"); S.cap("What does Kai do?");
+    S.k.k.look(S.k.r); S.k.m.look(S.k.r); S.k.r.look(S.k.k);
+    S.cap("Pre-judging people by labels.");
+    await S.say("r", "I don't sit with people like them.", { emo: "mad", react: { m: "sad" }, ms: 2400 }); S.k.m.emo("sad"); S.cap("What does Kai do?");
   },
   choices: [
     { t: "Say nothing", d: "Look away and stay quiet", run: async (S) => {
-      S.k.k.look(null); S.k.k.emo("shrug"); S.k.r.emo("happy"); await S.w(1400); S.k.m.g("sulk", 0);
-      await S.say("m", "(Milo closes the lunchbox.)", { emo: "sad", ms: 1800, sh: 0 });
-      S.end("bad", "<b>Silence</b> leaves Milo alone and lets prejudice grow. It is learned, so it can be unlearned."); } },
-    { t: "Laugh along", d: "Join in so you fit in", run: async (S) => {
-      await S.say("k", "Ha ha!", { emo: "happy", sh: 1, ms: 1200, react: { m: "sad" } }); S.k.r.emo("happy"); S.k.r.g("cheer", 1500); S.k.m.g("sulk", 0);
-      await S.say("m", "…", { emo: "sad", ms: 1400 });
-      S.end("bad", "<b>Joining in</b> hurts a real person, and it spreads the label to more people."); } },
+      S.k.k.look(null); S.k.k.emo("shrug"); S.k.r.emo("proud"); await S.w(1500); S.k.m.g("sulk", 0); await S.w(900);
+      S.end("bad", "<b>Prejudice</b> isn’t something we’re born with. It’s learned, and silence lets it stand."); } },
+    { t: "Close the circle", d: "Stay with your group, shut others out", run: async (S) => {
+      S.k.k.setX(1160, 1200); await S.w(1300); S.k.k.emo("happy"); S.k.r.emo("happy"); S.k.k.look(S.k.r); S.k.m.g("sulk", 0); S.k.m.emo("sad"); await S.w(1300);
+      S.end("bad", "<b>Cliques.</b> Nothing wrong with friends, until the group shuts others out."); } },
     { t: "Speak up", d: "Ask, learn, open the circle", run: async (S) => {
-      S.k.k.g("lean", 7000); S.k.k.setX(660, 1000); await S.say("k", "Hey, that smells great. What is it, Milo?", { emo: "happy", react: { m: "happy", r: "shock" }, ms: 2500 });
-      await S.say("m", "Jollof rice! My mom makes it.", { emo: "happy", ms: 1900 });
-      await S.say("r", "…Sorry, Milo. Can I try some too?", { emo: "happy", react: { k: "happy" }, ms: 2300 });
+      S.k.k.g("lean", 7000); await S.say("k", "That’s a label. Let’s ask and get to know them.", { emo: "happy", react: { m: "happy", r: "think" }, ms: 2800 });
+      S.k.k.setX(760, 1100); S.k.r.setX(1260, 1100); await S.w(1300); S.k.r.emo("happy"); S.k.m.emo("happy");
       S.k.k.g("cheer", 2200); S.k.m.g("cheer", 2200); S.sp(1010, 260, 28);
       $$(".rblock", byId.roadblocks.el).forEach((b) => b.classList.add("fix"));
-      S.end("good", "<b>FIX: speak up.</b> Ask, learn, open the circle. One voice can change a whole table."); } }
+      S.end("good", "<b>FIX: speak up.</b> Ask, learn, get to know people, and open the circle."); } }
   ]
 });
 
@@ -4238,8 +4234,8 @@ mkPlay({
   },
   choices: [
     { t: "Argue: my way!", d: "Refuse and shout", run: async (S) => {
-      S.k.t.emo("mad"); await S.say("t", "I'm NOT going!", { emo: "mad", sh: 1, ms: 1500, react: { d: "mad", o: "shock" } });
-      S.shake(); await S.say("d", "Yes, you ARE!", { emo: "mad", sh: 1, ms: 1500, react: { t: "mad" } }); S.k.o.emo("shock");
+      S.k.t.emo("mad"); await S.say("t", "I want to stay with my friends!", { emo: "mad", sh: 1, ms: 1900, react: { d: "mad", o: "shock" } });
+      S.shake(); await S.say("d", "You're going on this vacation!", { emo: "mad", sh: 1, ms: 1900, react: { t: "mad" } }); S.k.o.emo("shock");
       S.end("bad", "<b>Lose-lose.</b> Everyone pushes their own way and nobody listens. Nothing new is made."); } },
     { t: "Give in: their way", d: "“Fine. I'll go.”", run: async (S) => {
       await S.say("t", "Fine. I'll go.", { emo: "sad", ms: 1500, react: { d: "proud", o: "" } }); S.k.t.g("sulk", 0);
@@ -4248,11 +4244,11 @@ mkPlay({
     { t: "Take the High Way", d: "Run the 5 steps together", run: async (S) => {
       const lit = (n) => $$(".kdp i", S.props).forEach((e, i) => { const on = i <= n; e.style.background = on ? "#FF6B5B" : "rgba(255,255,255,.1)"; e.style.color = on ? "#fff" : "#9fb3c2"; });
       lit(0); S.cap("Step 1 · Define the problem: family time AND time with friends."); await S.w(2000);
-      lit(1); S.cap("Step 2 · Their way: seek first to understand."); await S.say("t", "Dad, why does this trip matter so much?", { emo: "listen", react: { d: "listen" }, ms: 2400 });
-      await S.say("d", "We're always so busy. I miss you.", { emo: "sad", react: { t: "listen" }, ms: 2200 }); await S.say("o", "And I'd worry if you were home alone.", { emo: "sad", react: { t: "listen" }, ms: 2200 });
-      lit(2); S.cap("Step 3 · My way: seek to be understood."); await S.say("t", "I have a big week with my friends, and I'd like you to trust me.", { emo: "talk", react: { d: "listen", o: "listen" }, ms: 3000 });
+      lit(1); S.cap("Step 2 · Their way: seek first to understand."); await S.say("t", "Dad, help me understand why this trip matters.", { emo: "listen", react: { d: "listen" }, ms: 2400 });
+      await S.say("d", "It's important that we spend time together.", { emo: "proud", react: { t: "listen" }, ms: 2400 }); await S.say("o", "I don't want you home alone.", { emo: "sad", react: { t: "listen" }, ms: 2000 });
+      lit(2); S.cap("Step 3 · My way: seek to be understood."); await S.say("t", "I want to stay with my friends. Please hear me out.", { emo: "talk", react: { d: "listen", o: "listen" }, ms: 2800 });
       lit(3); S.cap("Step 4 · Brainstorm: new options, no criticism, piggyback.");
-      ["💡 Stay home the first half", "💡 Bus out to join you", "💡 Earn the fare"].forEach((t, i) => S.prop(`<div style="padding:10px 18px;border-radius:14px;background:#fff;color:#0A2E4F;font:800 22px Arial;box-shadow:0 8px 20px rgba(0,0,0,.4)">${t}</div>`, `left:${560 + i * 320}px;top:${60 + (i % 2) * 40}px`, "pop float"));
+      ["💡 Stay home the first half", "💡 Bus out to join you", "💡 Paint the fence for the fare"].forEach((t, i) => S.prop(`<div style="padding:10px 18px;border-radius:14px;background:#fff;color:#0A2E4F;font:800 22px Arial;box-shadow:0 8px 20px rgba(0,0,0,.4)">${t}</div>`, `left:${560 + i * 320}px;top:${60 + (i % 2) * 40}px`, "pop float"));
       S.sp(870, 120, 20); await S.w(3200); S.clearB(true);
       $$(".kdp.float", S.props).forEach((e) => (e.style.opacity = 0)); lit(4); S.cap("Step 5 · The high way."); S.k.f.hide(0); S.k.f.setX(1520); S.k.f.emo("happy");
       await S.say("t", "What if I stay home the first half of the week, then bus out with a friend to join you? I'll paint the fence to cover the bus fare.", { emo: "happy", ms: 5200, react: { d: "shock", o: "shock" } });
@@ -4273,7 +4269,7 @@ mkPlay({
     cast: [{ id: "k", who: "K", x: 430, bc: "#18A0AE" }, { id: "m", who: "M", x: 870, bc: "#FF6B5B" }, { id: "r", who: "R", x: 1310, flip: 1, bc: "#7a5af8" }],
     hint: "Tap BEAT, HUM and LINE to add each layer (clicker: next adds the next layer).",
     onReset: (S) => { stopAll(S); }, after: (S) => check(S),
-    intro: async (S) => { S.cap("Kai: beat on the desk. Milo: hum. Rae: a line about teamwork."); S.k.k.look(S.k.m); S.k.m.look(S.k.r); S.k.r.look(S.k.k); },
+    intro: async (S) => { S.cap("One beat on the desk. One hums. One says a line. 10 seconds."); S.k.k.look(S.k.m); S.k.m.look(S.k.r); S.k.r.look(S.k.k); },
     choices: [
       { t: "🥁 Beat", d: "Kai drums on the desk", run: async (S, b) => {
         const on = b.classList.contains("on"); if (!on) { clearInterval(iv.beat); S.k.k.gOff("drum"); return; } S.k.k.g("drum", 0); S.k.k.emo("happy");
@@ -4283,7 +4279,7 @@ mkPlay({
         const id = setInterval(() => { if (!P_open()) return; tone("triangle", prog[hi++ % prog.length], 0, 0.45, 0.1); }, 500); iv.push(id); iv.hum = id; check(S); } },
       { t: "🎤 Line", d: "Rae says a teamwork line", run: async (S, b) => {
         const on = b.classList.contains("on"); if (!on) { clearInterval(iv.line); S.k.r.emo(""); S.clearB(); return; } S.k.r.emo("proud");
-        const lines = ["Together we rock!", "Alone we do so little!", "Better as a team!"]; let li = 0;
+        const lines = ["Alone we can do so little!", "Together we can do so much!", "Better than any could alone!"]; let li = 0;
         const say = () => { if (!P_open()) return; S.say("r", lines[li++ % 3], { ms: 1700, listen: false, sh: 1, keep: false }); tone("square", 520, 0, 0.12, 0.05); }; say();
         const id = setInterval(say, 2600); iv.push(id); iv.line = id; check(S); } }
     ]
@@ -4305,14 +4301,14 @@ mkPlay({
   const go = (silent) => { clearTimeout(t1); clearTimeout(t2); eq.classList.remove("go"); void eq.offsetWidth; eq.classList.add("go"); if (silent) return; t1 = setTimeout(() => { if (!onSlide("betterway")) return; SFX.pop(); }, 1000); t2 = setTimeout(() => { if (!onSlide("betterway")) return; SFX.right(); const c = elC($(".o3", eq)); sparkle(c.x, c.y, 34, ["#FFE7A8", "#fff", "#FFC85C"], 12); }, 3000); };
   eq.addEventListener("click", (e) => { e.stopPropagation(); go(); });
   hookMerge("betterway", { enter() { eq.classList.remove("go"); setTimeout(() => { if (onSlide("betterway")) go(); }, 1300); }, leave() { clearTimeout(t1); clearTimeout(t2); eq.classList.remove("go"); } });
-  addNote("betterway", "NEW · 1 + 1 = 3: the equation builds itself (teal 1, coral 1, then a gold 3 bursts out). Tap it to replay.\nNEW · ACT IT OUT (coral button, bottom right): Kai wants a robot poster, Milo wants a dragon. Class picks what they do: Kai's way, Milo's way, split the board (compromise), or a better way. Each plays a different ending. The better way ends in a ROBO-DRAGON (1 + 1 = 3). Use ↺ TRY ANOTHER CHOICE to compare endings. Clicker: next = next untried choice, back/Esc closes. Keys 1-4 pick a choice.");
+  addNote("betterway", "NEW · 1 + 1 = 3: the equation builds itself (teal 1, coral 1, then a gold 3 bursts out). Tap it to replay.\nNEW · ACT IT OUT (coral button, bottom right): Kai wants a robot poster, Milo wants a dragon. Class picks what they do: Kai's way, Milo's way, split the board (compromise), or a better way. Each plays a different ending. The better way ends in a ROBO-DRAGON (1 + 1 = 3). Use ↺ TRY ANOTHER CHOICE to compare endings. Clicker: next = next untried choice, back/Esc closes. Keys 1-4 pick a choice.\nOriginal beat: define synergy: not your way, not my way, a better way; two or more people creating something better than any of them could alone.");
 })();
 
 /* 8 · geese: thumbs fly up */
 addNote("geese", "NEW · tapping TRUE / FALSE floats a thumb up for each vote (still counts the same).");
 
 /* 14 · everywhere: bullets float in on one click */
-addNote("everywhere", "NEW · all three lines float in on ONE click (one after another). BAND REMIX button (top right) opens Kai, Milo and Rae: tap BEAT, HUM and LINE to add each layer (clicker: next adds the next layer), then they all play together = SYNERGY. Ask: which part sounds good alone? Back/Esc closes.");
+addNote("everywhere", "NEW · all three lines float in on ONE click (one after another). BAND REMIX button (top right) opens Kai, Milo and Rae: tap BEAT, HUM and LINE to add each layer (clicker: next adds the next layer), then they all play together = SYNERGY. Ask: which part sounds good alone? Back/Esc closes.\nOriginal beat: a good song is synergy; each musician brings strengths to create something better than any could alone; bonus band remix = one beat, one hum, one line, 10 seconds.");
 
 /* 12 · alone, pairs, fours: classmates join in, crown + sum line */
 (() => {
@@ -4364,11 +4360,11 @@ addNote("everywhere", "NEW · all three lines float in on ONE click (one after a
 })();
 
 addNote("isnot", "NEW · REVEAL now flies the phrase chip into its column (teal for IS, red for IS NOT).");
-addNote("diversity", "NEW · ACT IT OUT (top right): Milo is the new kid from Ghana. Class picks how Kai responds: SHUN, TOLERATE or CELEBRATE. Each plays out differently; celebrate ends with Milo teaching Kai a Twi greeting. ↺ TRY ANOTHER CHOICE to compare. Clicker: next = next untried choice, back/Esc closes. Keys 1-3 pick.");
-addNote("otherhalf", "NEW · ACT IT OUT (top right): Kai holds half a picture. Class picks: wait, stick with a best friend, or go find the other half and share name, hobby and fun fact. The halves only snap together on the third choice. Clicker: next = next untried choice. Keys 1-3 pick.");
-addNote("roadblocks", "NEW · the three roadblock cards drop in with a bounce. ACT IT OUT (top right): Rae makes fun of Milo's lunch. Class picks what Kai does: say nothing, laugh along, or speak up. Speak up is the fix: ask, learn, open the circle. Keys 1-3 pick, back/Esc closes.");
-addNote("hwplan", "NEW · ACT IT OUT (top right): Dad, Mom and the teen (Kai) act out the vacation from the book. Class picks what the teen does: argue (lose-lose), give in (not synergy) or take the HIGH WAY. The High Way runs all 5 steps with a progress strip and ends with the book's solution: stay home the first half, bus out with a friend, paint the fence to pay the fare. Keys 1-3 pick, back/Esc closes.");
-addNote("bookq", "NEW · ACT IT OUT (bottom): Kai has an idea for the book pass. Class picks what Milo does: shoot it down, say yes-and, or say nothing. Only yes-and builds ideas into the 1-second answer: brainstorm + piggyback = synergy. Clicker: next = next untried choice, back/Esc closes. Keys 1-3 pick.");
+addNote("diversity", "NEW · ACT IT OUT (top right): Kai meets someone who is different. Class picks how Kai responds: SHUN, TOLERATE or CELEBRATE. Every line Kai says is one of the example lines on this slide's notes. ↺ TRY ANOTHER CHOICE to compare. Clicker: next = next untried choice, back/Esc closes. Keys 1-3 pick.\nOriginal beat: three approaches to diversity: shun (my way is the only way), tolerate (you do your thing, I'll do mine), celebrate (differences are an advantage).");
+addNote("otherhalf", "NEW · ACT IT OUT (top right): Kai holds half a picture. Class picks: wait, stick with a best friend, or go find the other half and share name, hobby and fun fact. The halves only snap together on the third choice. Clicker: next = next untried choice. Keys 1-3 pick.\nOriginal beat: find the person with the other half of your picture; share name, hobby, fun fact; find something in common and a goal you both want to achieve.");
+addNote("roadblocks", "NEW · the three roadblock cards drop in with a bounce. ACT IT OUT (top right): a friend says “I don’t sit with people like them.” Class picks what Kai does: say nothing (prejudice stays), close the circle (cliques) or speak up (the fix: ask, learn, get to know people, open the circle). Keys 1-3 pick, back/Esc closes.\nOriginal beat: three roadblocks to celebrating differences: ignorance (fix: ask, learn), cliques (fix: open the circle), prejudice (fix: speak up).");
+addNote("hwplan", "NEW · ACT IT OUT (top right): Dad, Mom and the teen (Kai) act out the vacation from the book. Class picks what the teen does: argue (lose-lose), give in (not synergy) or take the HIGH WAY. The High Way runs all 5 steps with a progress strip and ends with the book's solution: stay home the first half, bus out with a friend, paint the fence to pay the fare. Keys 1-3 pick, back/Esc closes.\nOriginal beat: the 5-step High Way (define the problem, their way, my way, brainstorm, high way) and the book's family: teen stays home the first half, buses out with a friend, paints the fence for the fare.");
+addNote("bookq", "NEW · ACT IT OUT (bottom): Kai has an idea for the book pass. Class picks what Milo does: shoot it down, say yes-and, or say nothing. Only yes-and builds ideas into the 1-second answer (the ideas are the ones in the Attempt 3 hints above): brainstorm + piggyback = synergy. Clicker: next = next untried choice, back/Esc closes. Keys 1-3 pick.\nOriginal beat: whose idea was it? Did one person solve it, or did ideas build on each other? Brainstorm + piggyback = synergy.");
 
 
 /* ---------------- start ---------------- */
