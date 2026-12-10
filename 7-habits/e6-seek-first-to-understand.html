@@ -4332,7 +4332,7 @@ mkQuote("moccasins", {
   const sl = byId.rate, S = addStage(sl, "stRate", { x: 0, y: 840, w: 1920, h: 235, sc: 0.42, home: { k: [60, 50], m: [1734, 50] } });
   const R = $$(".rt", sl.el), LINES = [["k", "Thanks! What’s one thing to fix?", "think"], ["m", "One thing that hit!", "happy"], ["k", "We love that you love this!", "happy"]];
   R.forEach((b, i) => b.addEventListener("click", () => {
-    const [w, t, p] = LINES[i]; S.stop(); S.clearBubs(); S.pose("k", ""); S.pose("m", ""); S.pose(w, p); S.say(w, t, { side: w === "k" ? "r" : "l", bw: 440 });
+    const [w, t, p] = LINES[i]; S.stop(); S.clearBubs(); S.pose("k", ""); S.pose("m", ""); S.pose(w, p); S.say(w, t, { side: w === "k" ? "r" : "l", bw: 640 });
     if (i === 2) { S.pose("m", "happy"); b.classList.add("love"); const c = elC(b); confettiAt(c.x, c.y, 70); SFX.right(); }
     S.later(3000, () => { S.pose("k", ""); S.pose("m", ""); S.hush("k"); S.hush("m"); });
   }));
