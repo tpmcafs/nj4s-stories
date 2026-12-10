@@ -2054,11 +2054,11 @@ button.cardx:active{transform:scale(.96)}
 .s-riddle #rdq{left:120px;right:120px}
 .rdans{position:absolute;left:460px;top:640px;width:1000px;height:220px;border-radius:24px;border:3px dashed rgba(255,255,255,.35);background:rgba(6,26,44,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:all .5s var(--spring)}
 .rdans small{font:800 18px var(--head);letter-spacing:.26em;color:#7fd3da}
-.rdans b,.rdans span{display:none}
+.rdans b,.rdans #rdw{display:none}
 .s-riddle.rev .rdans{border:3px solid #FFC85C;background:linear-gradient(180deg,rgba(255,200,92,.25),rgba(6,26,44,.9));transform:scale(1.04)}
 .s-riddle.rev .rdans small{display:none}
 .s-riddle.rev .rdans b{display:block;font:800 76px/1 var(--head);text-transform:uppercase;color:#FFC85C;animation:qin .5s var(--spring)}
-.s-riddle.rev .rdans span{display:block;font:500 28px var(--body);color:var(--ice)}
+.s-riddle.rev .rdans #rdw{display:block;font:500 28px var(--body);color:var(--ice)}
 #rdring{position:absolute;left:1560px;top:660px}
 .rdhint{position:absolute;left:0;right:0;top:930px;margin:0;text-align:center;font:500 24px var(--body);color:var(--mist)}
 
@@ -2400,6 +2400,10 @@ button.cardx:active{transform:scale(.96)}
 .kid2.enter{animation:kenter .9s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes kenter{from{opacity:0;transform:translateY(60px) scale(.85)}to{opacity:1;transform:none}}
 .pcast .kid2 .cb{bottom:30%}
+/* saw scene: keep speech bubbles inside the clipped scene card */
+.sw3 .kid2 .cb{max-width:260px;font-size:21px;padding:10px 16px}
+.sw3 #swK .cb{left:0;transform:scale(.6);transform-origin:20% 100%}.sw3 #swK .cb.on{transform:scale(1)}.sw3 #swK .cb::after{left:70px}
+.sw3 #swM .cb{left:auto;right:0;transform:scale(.6);transform-origin:80% 100%}.sw3 #swM .cb.on{transform:scale(1)}.sw3 #swM .cb::after{left:auto;right:60px;margin:0}
 /* four: no more crowded top-right strip */
 .dim4{top:352px}.dt img{height:368px}
 /* why you */
@@ -2424,7 +2428,7 @@ button.cardx:active{transform:scale(.96)}
 .rdans .ch{display:inline-block}
 .s-riddle.rev .rdans{animation:rdflip .75s cubic-bezier(.3,1.3,.5,1) both,rdglow 1.8s ease-in-out .75s infinite}
 .s-riddle.rev .rdans b .ch{animation:rdch .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*.045s + .3s)}
-.s-riddle.rev .rdans span{animation:qin .6s ease .9s both}
+.s-riddle.rev .rdans #rdw{animation:qin .6s ease .9s both}
 @keyframes rdflip{from{transform:perspective(900px) rotateX(-90deg) scale(.9);opacity:.2}to{transform:scale(1.04);opacity:1}}
 @keyframes rdglow{50%{box-shadow:0 0 60px rgba(255,200,92,.5)}}
 @keyframes rdch{from{opacity:0;transform:translateY(40px) scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
@@ -4703,12 +4707,13 @@ function sparks(id, sel, base, gap) {
   const calm = () => { K.reset(); M.reset(); K.look({ x: 960, y: 500 }); M.look({ x: 960, y: 500 }); K.mood("happy"); M.mood("happy"); };
   const sync = () => teams().forEach((t, i) => { seen[i] = +$("b", t).textContent; });
   function crown() { const v = teams().map((t) => +$("b", t).textContent), mx = Math.max(...v); teams().forEach((t, i) => t.classList.toggle("lead", mx > 0 && v[i] === mx)); }
-  $("#tva").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b || !b.classList.contains("no") || b.dataset.fx) return; b.dataset.fx = 1;
+  $("#tva").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setTimeout(() => wrongFx(b), 0); }, true);
+  function wrongFx(b) {
+    if (!b.classList.contains("no") || b.dataset.fx) return; b.dataset.fx = 1;
     const n = teams().findIndex((t) => t.classList.contains("turn")); say(`Not quite! Team ${n + 1}, steal it!`, "no");
     T.clear(); K.mood("surprised"); M.mood("sad"); K.flag("point", false); const c = elC(b); sparkle(c.x, c.y, 10, ["#ff6b5b", "#fff"]);
     T.at(1800, () => { if (onSlide("trivia")) calm(); });
-  });
+  }
   hook("trivia", {
     enter() { intro(K, M); calm(); },
     step(st, silent) {
