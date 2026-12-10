@@ -2937,6 +2937,11 @@ button.boxpic{padding:0;display:block;top:330px}
 .s-cbg .cdeck{top:280px;gap:14px}.s-cbg .cbc{height:180px}.s-cbg .foot{display:none}
 .s-cbg .cbc:nth-child(3n+1) .cf2{box-shadow:inset 6px 0 0 #FF6B5B}.s-cbg .cbc:nth-child(3n+2) .cf2{box-shadow:inset 6px 0 0 #18A0AE}.s-cbg .cbc:nth-child(3n) .cf2{box-shadow:inset 6px 0 0 #FFC85C}
 .s-cbg .cbc:not(.flip):hover .cin2{transform:rotateY(-8deg)}
+.cs.solo .kid.m{display:none}
+#stRope{z-index:7}#stRope .dvb{font-size:22px;padding:10px 16px}
+.s-concl .foot{display:none}
+.s-concl .cli:nth-child(1) b{color:#FF6B5B}.s-concl .cli:nth-child(2) b{color:#7fd3da}.s-concl .cli:nth-child(3) b{color:#FFC85C}.s-concl .cli:nth-child(4) b{color:#c9a7ff}
+.s-concl .cli.on{animation:mflip .7s var(--spring)}
 @media (prefers-reduced-motion:reduce){.kp,.dshine::after,.dpenfly,.s-decide .pens button,.wtree *{animation:none!important}}
 .s-weak .wq>div.seen{animation:none!important;opacity:1!important}
 .s-weak .wq>div.seen:not(.cur){transform:none}
@@ -5403,6 +5408,65 @@ function addStage(sl, id, o) { const h = document.createElement("div"); h.id = i
   }));
   const base = H.cbgame || {};
   H.cbgame = Object.assign({}, base, { enter(st) { base.enter && base.enter(st); idle(); }, leave() { S.reset(); } });
+})();
+
+/* ---------- slide 18: Kai walks the rope of life ---------- */
+(() => {
+  const sl = byId.rope, S = addStage(sl, "stRope", { x: 110, y: 250, w: 1700, h: 180, sc: 0.3 });
+  S.el.classList.add("solo");
+  const ax = (a) => (a + 0.5) * 1700 / 80 - 45, side = (a) => (a > 55 ? "l" : "r");
+  let age = 13;
+  const at = (a, slow) => { age = a; S.k.style.transition = slow ? `left ${slow}ms linear` : ""; S.at("k", ax(a), 52); S.at("m", -600, 52); };
+  const say = (t, o = {}) => S.say("k", t, Object.assign({ side: side(age), bw: 300 }, o));
+  function home(n) {
+    S.reset(); at(13);
+    if (n === 0) { S.pose("k", "happy"); say("This rope is my whole life?!", { quiet: 1 }); }
+    else if (n === 4) { S.pose("k", "think"); say("Which way do I go?", { th: 1, quiet: 1 }); }
+    else if (n === 5) { S.pose("k", "proud"); say("I’m holding my 7 feet!", { cls: "good", quiet: 1 }); }
+  }
+  $("#rp").addEventListener("click", () => {
+    if (sl.el.dataset.s !== "1") return;
+    const m = /(\d+)/.exec($("#rp1o").textContent || ""); if (!m) return;
+    S.stop(); S.clearBubs(); at(+m[1], 900); S.pose("k", "climb");
+    S.later(950, () => { S.pose("k", "happy"); say(`Age ${m[1]}! ${80 - m[1]} feet still ahead!`); });
+  });
+  $$(".rpg button", sl.el).forEach((b) => b.addEventListener("click", () => { S.stop(); S.clearBubs(); at(13); S.pose("k", "wow"); S.later(200, () => say("Only 7 feet?! That’s tiny!")); }));
+  const dom = $("#dom");
+  dom.addEventListener("click", (e) => {
+    const d = e.target.closest(".dmn"), p = e.target.closest("#dompush button");
+    if (p) { S.stop(); S.clearBubs(); at(13); S.pose("k", "think"); say("One choice at 14… what falls next?", { th: 1 }); return; }
+    if (!d || d.dataset.k !== "0") return;
+    const steps = $$(".domlist li small", dom).map((x) => +x.textContent.replace(/\D/g, "")), last = steps[steps.length - 1] || 25, T = (steps.length - 1) * 340 + 420;
+    S.stop(); S.clearBubs(); S.pose("k", "climb"); at(last, T);
+    S.later(T + 120, () => {
+      if (dom.classList.contains("bad")) { S.pose("k", "trip"); say("My END got knocked over…", { th: 1, cls: "bad" }); }
+      else { S.pose("k", "proud"); say("Still standing! I made it!", { cls: "good" }); const c = S.head("k"); sparkle(c.x, c.y, 24); }
+    });
+  });
+  const base = H.rope;
+  H.rope = Object.assign({}, base, {
+    step(st, silent) { base.step(st, silent); home(st.step); },
+    enter() { home(slides[cur] ? slides[cur].step : 0); }, leave() { S.reset(); }
+  });
+})();
+
+/* ---------- slide 38: in conclusion. Kai and Milo huddle and celebrate every line a team nails ---------- */
+(() => {
+  const sl = byId.conclusion, S = addStage(sl, "stConc", { x: 0, y: 850, w: 1920, h: 228, sc: 0.45, floor: 1, home: { k: [700, 6], m: [1080, 6] } });
+  const CHEER = ["Nailed it!", "Boom! Team got it!", "That’s the one!", "Mission explained!"];
+  let n = 0;
+  function idle() { S.reset(); S.pose("k", "talk"); S.prop("⏱️", 930, 40, "bob", "font-size:60px"); S.say("k", "Team huddle! 20 seconds!", { side: "l", bw: 300, quiet: 1 }); S.cap("Tap a line when a team explains it in one sentence"); }
+  $$(".cli", sl.el).forEach((c) => c.addEventListener("click", () => {
+    S.reset();
+    if (!c.classList.contains("on")) { idle(); return; }
+    S.pose("k", "spin"); S.pose("m", "happy"); S.prop("🙌", 950, 20, "float", "font-size:80px");
+    S.later(500, () => { S.say("m", CHEER[n++ % CHEER.length], { side: "r", cls: "good", bw: 300 }); });
+    S.later(1000, () => S.pose("k", "happy"));
+    const done = $$(".cli.on", sl.el).length; S.cap(`${done} of 4 explained`, done === 4 ? "good" : "");
+    if (done === 4) S.later(900, () => { const p = elC(S.el); confettiAt(p.x, p.y - 200, 140); SFX.right(); });
+  }));
+  const base = H.conclusion || {};
+  H.conclusion = Object.assign({}, base, { enter(st) { base.enter && base.enter(st); idle(); }, leave() { S.reset(); } });
 })();
 
 /* ---------- slide 34: 3 watch-outs on the road ---------- */
