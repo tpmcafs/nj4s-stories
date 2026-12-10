@@ -2159,11 +2159,10 @@ button.cardx:active{transform:scale(.96)}
 .s-selfc .htile.on>img:first-child{animation:kb 10s ease-out both}
 .s-gen .gtile2{top:300px;height:530px}
 .s-gen .gtile2>img:first-child{height:430px}
-.s-gen .gtile2 .rkimg{top:150px}
-.s-gen .gtile2 b{top:448px}
+.s-gen .gtile2 .rkimg{top:132px}
+.s-gen .gtile2 b{top:472px}
 .s-gen .gtile2.st{transform:translateY(70px) rotate(2deg) scale(.94)}
 .s-gen .gtile2.st.on{transform:none}
-.s-gen .gtile2.on>img:first-child{animation:kb 10s ease-out both}
 /* mirroring script: starters stagger in and can be tried */
 .s-script .scol span{cursor:pointer;transition:background .35s,transform .45s var(--spring),box-shadow .35s}
 .live .s-script .scol span,.s-script.live .scol span{animation:rise .8s var(--ease) backwards}
@@ -2195,7 +2194,7 @@ button.cardx:active{transform:scale(.96)}
 .s-next .d .tw{transition:color .5s,text-shadow .5s}
 .s-next .d .tw.hot{color:#fff;text-shadow:0 0 28px rgba(127,211,218,.7)}
 .s-rate .rt.love{border-color:var(--coral);box-shadow:0 0 60px rgba(255,107,91,.45)}
-@media (prefers-reduced-motion:reduce){.kn .nb,.s-credits .abc .bs .L,.s-scene .pills span,.chs.fly.show .chb,.msteps li.tapact.cur b,.s-knot.run .ktimer .r30{animation:none!important}.qw,.s-title5 .tquote .tw{transition:none}.s-selfc .htile.on>img:first-child,.s-gen .gtile2.on>img:first-child{animation:none}.live .s-script .scol span{animation:none}}
+@media (prefers-reduced-motion:reduce){.kn .nb,.s-credits .abc .bs .L,.s-scene .pills span,.chs.fly.show .chb,.msteps li.tapact.cur b,.s-knot.run .ktimer .r30{animation:none!important}.qw,.s-title5 .tquote .tw{transition:none}.s-selfc .htile.on>img:first-child.live .s-script .scol span{animation:none}}
 </style></head><body>
 <div id="viewport"><div id="stage">
 
@@ -4061,7 +4060,7 @@ function mkKnot(host) {
   sl.el.insertAdjacentHTML("beforeend", '<div id="knotB" class="kn"></div>');
   const K = mkKnot($("#knotB"));
   const S = addStage(sl, "stKnotB", { x: 0, y: 440, w: 1920, h: 560, sc: 0.62, captop: 1, home: { k: [380, 130], m: [1354, 130] } });
-  const host = addChoices(sl, "chKnot", "left:300px;top:826px;width:1320px");
+  const host = addChoices(sl, "chKnot", "left:300px;top:846px;width:1320px");
   const kst = () => stageXY(S, K.center());
   const CH = S.ask(host, "Audience pick · what happened in your knot?", [
     { ico: "👂", txt: "We listened to each other", fn: () => end(0) },
@@ -4180,7 +4179,7 @@ mkQuote("moccasins", {
 (() => {
   const sl = byId.nowords;
   const S = addStage(sl, "stNoWords", { x: 0, y: 440, w: 1920, h: 560, sc: 0.62, captop: 1, home: { k: [610, 130], m: [1124, 130] } });
-  const host = addChoices(sl, "chNoWords", "left:360px;top:826px;width:1200px");
+  const host = addChoices(sl, "chNoWords", "left:360px;top:846px;width:1200px");
   const FINAL = "Listen with your eyes and heart, not just your ears.";
   const CH = S.ask(host, "Audience pick · what does Milo watch?", [
     { ico: "👀", txt: "Kai’s face", fn: () => end(0) },
@@ -4190,9 +4189,9 @@ mkQuote("moccasins", {
   function ask() { base(); S.pose("k", "sad"); S.say("k", "I’m fine.", { bw: 280 }); S.later(1400, () => { S.pose("m", "think"); S.say("m", "🤔", { th: 1, quiet: 1, bw: 90 }); }); S.later(2600, () => CH.show()); }
   function end(b) {
     base(); S.pose("k", b === 1 ? "huff" : "sad"); S.say("k", "I’m fine.", { bw: 280 });
-    if (b === 0) { S.pose("m", "lean"); S.later(1500, () => { S.say("m", "Your words say fine. Your face says something else.", { bw: 460 }); S.cap("Eyes · the face tells the story"); }); }
-    else if (b === 1) { S.pose("m", "think"); S.look("m", { x: 700, y: 300 }); S.later(1500, () => { S.say("m", "Your words say fine. Your body says something else.", { bw: 460 }); S.cap("Body language · 53%"); }); }
-    else { S.pose("m", "listen"); S.later(1500, () => { S.say("m", "Your words say fine. Your voice says something else.", { bw: 460 }); S.cap("Tone & emotion · 40%"); }); }
+    if (b === 0) { S.pose("m", "lean"); S.later(1500, () => { S.say("m", "Your face says something else.", { bw: 520 }); S.cap("Eyes · the face tells the story"); }); }
+    else if (b === 1) { S.pose("m", "think"); S.look("m", { x: 700, y: 300 }); S.later(1500, () => { S.say("m", "Your body says something else.", { bw: 520 }); S.cap("Body language · 53%"); }); }
+    else { S.pose("m", "listen"); S.later(1500, () => { S.say("m", "Your voice says something else.", { bw: 520 }); S.cap("Tone & emotion · 40%"); }); }
     S.later(4300, () => { S.pose("m", "nod"); S.pose("k", "happy"); S.say("k", "Thanks for noticing!", { cls: "good", bw: 320 }); S.cap(FINAL, "good"); SFX.right(); const h = slideXY(S, S.head("k")); sparkle(h.x, h.y - 30, 22); });
   }
   H.nowords = {
