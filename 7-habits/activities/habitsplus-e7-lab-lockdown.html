@@ -250,6 +250,138 @@ body{background:#0E3B5C;background:radial-gradient(ellipse at 50% 60%,#15527F 0%
 .pad button{height:46px}
 .cols button{background:var(--panel)}
 .trailer{align-self:center;width:auto;height:470px;max-width:none}
+.kd{position:absolute;width:300px;height:440px;transform-origin:0 0;pointer-events:none}
+.kd svg{position:absolute;left:0;top:0;width:300px;height:440px;overflow:visible}
+.kd.fl>svg{transform:scaleX(-1)}
+.kd g{transform-box:view-box}
+.kd .all{transform-origin:150px 425px;animation:kdBreathe 3.4s ease-in-out infinite}
+@keyframes kdBreathe{50%{transform:translateY(-3px) scaleY(1.012)}}
+.kd .sway{transform-origin:150px 425px;transition:transform .9s var(--spring)}
+.kd.shift .sway{animation:kdShift 1.9s ease-in-out}
+@keyframes kdShift{0%,100%{transform:none}25%,75%{transform:translateX(10px) rotate(1.8deg)}}
+.kd .bd{transform-origin:150px 340px;transition:transform .5s var(--spring)}
+.kd .hd{transform-origin:150px 232px;transition:transform .55s var(--spring)}
+.kd .hdt{transform-origin:150px 232px}
+.kd .aF{transform-origin:205px 252px;transition:transform .45s var(--spring)}
+.kd .aB{transform-origin:95px 252px;transition:transform .45s var(--spring)}
+.kd .fF{transform-origin:208px 300px;transition:transform .45s var(--spring)}
+.kd .fB{transform-origin:92px 300px;transition:transform .45s var(--spring)}
+.kd .eyes{transform-origin:150px 148px;animation:kdBlink 4.4s infinite}
+.kd.m .eyes{animation-delay:1.6s}
+@keyframes kdBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.07)}}
+.kd.blink .eyes{animation:kdBlink1 .22s 1}
+@keyframes kdBlink1{50%{transform:scaleY(.07)}}
+.kd .eyes{transition:transform .3s}
+.kd .br path{transform-box:fill-box;transform-origin:center;transition:transform .35s var(--spring)}
+.kd .ms,.kd .mf,.kd .mfl,.kd .mt,.kd .mO,.kd .mg,.kd .mo,.kd .fl2,.kd .wv,.kd .tr,.kd .sw{opacity:0;transition:opacity .22s}
+.kd .ms{opacity:1}
+.kd .mo{transform-origin:150px 182px;transform:scaleY(0);opacity:1;transition:transform .2s}
+.kd .fl2{transition:opacity .4s}
+.kd.talk .ms,.kd.talk .mg,.kd.talk .mf,.kd.talk .mfl,.kd.talk .mt{opacity:0}
+.kd.talk .mo{animation:kdJaw .26s ease-in-out infinite alternate}
+@keyframes kdJaw{from{transform:scaleY(.18)}to{transform:scaleY(.95)}}
+.kd.talk .aF{animation:kdExplain 1.7s ease-in-out infinite}
+.kd.talk .hd{animation:kdBob 1.1s ease-in-out infinite}
+@keyframes kdExplain{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(-48deg)}}
+@keyframes kdBob{50%{transform:translateY(-3px) rotate(1.5deg)}}
+/* emotions */
+.kd.e-happy .ms,.kd.e-proud .ms{opacity:0}
+.kd.e-happy .mg{opacity:1}.kd.e-proud .mt{opacity:1}
+.kd.e-happy .br path{transform:translateY(-7px)}
+.kd.e-happy .all{animation:kdHop .6s ease-in-out infinite}
+@keyframes kdHop{50%{transform:translateY(-15px)}}
+.kd.e-happy .aF{transform:rotate(-140deg)}.kd.e-happy .aB{transform:rotate(140deg)}
+.kd.e-happy .fF{transform:rotate(-20deg)}.kd.e-happy .fB{transform:rotate(20deg)}
+.kd.e-sad .ms{opacity:0}.kd.e-sad .mf{opacity:1}.kd.e-sad .tr{opacity:1}
+.kd.e-sad .hd{transform:translateY(9px) rotate(-7deg)}
+.kd.e-sad .bd{transform:scaleY(.97) translateY(5px)}
+.kd.e-sad .br .l{transform:rotate(-20deg) translateY(-2px)}.kd.e-sad .br .r{transform:rotate(20deg) translateY(-2px)}
+.kd.e-sad .aF{transform:rotate(6deg)}.kd.e-sad .aB{transform:rotate(-6deg)}
+.kd.e-mad .ms{opacity:0}.kd.e-mad .mf{opacity:1}.kd.e-mad .fl2{opacity:.32}
+.kd.e-mad .br .l{transform:rotate(24deg) translateY(5px)}.kd.e-mad .br .r{transform:rotate(-24deg) translateY(5px)}
+.kd.e-mad .hd{transform:translateY(-3px) rotate(8deg)}
+.kd.e-mad .aF{transform:rotate(-42deg)}.kd.e-mad .fF{transform:rotate(112deg)}
+.kd.e-mad .aB{transform:rotate(42deg)}.kd.e-mad .fB{transform:rotate(-112deg)}
+.kd.e-mad.talk .all{animation:kdShake .12s linear infinite}
+@keyframes kdShake{0%{transform:translate(-3px,0) rotate(-1deg)}50%{transform:translate(3px,-2px) rotate(1deg)}100%{transform:translate(-1px,1px)}}
+.kd.e-think .ms{opacity:0}.kd.e-think .mt{opacity:1}
+.kd.e-think .br .r{transform:translateY(-9px) rotate(-10deg)}
+.kd.e-think .hd{transform:rotate(7deg)}
+.kd.e-think .aF{transform:rotate(-30deg)}.kd.e-think .fF{transform:rotate(150deg)}
+.kd.e-listen .br path{transform:translateY(-5px)}
+.kd.e-listen .wv{opacity:1;animation:kdWv 1.2s ease-in-out infinite}
+@keyframes kdWv{50%{opacity:.3}}
+.kd.e-listen .hd{animation:kdNod 1.6s ease-in-out infinite}
+@keyframes kdNod{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-6deg) translateY(7px)}}
+.kd.e-shock .ms{opacity:0}.kd.e-shock .mO{opacity:1}
+.kd.e-shock .br path{transform:translateY(-11px)}
+.kd.e-shock .eyes{transform:scale(1.14)}
+.kd.e-shock .sway{transform:translateX(-8px) rotate(-3deg)}
+.kd.e-shock .aF{transform:rotate(-28deg)}.kd.e-shock .aB{transform:rotate(28deg)}
+.kd.e-shock .sw{opacity:1}
+.kd.e-proud .hd{transform:translateY(-4px) rotate(-5deg)}
+.kd.e-proud .bd{transform:scaleY(1.03)}
+.kd.e-proud .aF{transform:rotate(-38deg)}.kd.e-proud .fF{transform:rotate(104deg)}
+.kd.e-proud .aB{transform:rotate(38deg)}.kd.e-proud .fB{transform:rotate(-104deg)}
+.kd.e-shrug .ms{opacity:0}.kd.e-shrug .mf{opacity:1}
+.kd.e-shrug .aF{transform:rotate(-52deg)}.kd.e-shrug .fF{transform:rotate(-30deg)}
+.kd.e-shrug .aB{transform:rotate(52deg)}.kd.e-shrug .fB{transform:rotate(30deg)}
+.kd.e-shrug .hd{transform:rotate(9deg)}
+.kd.e-shrug .br path{transform:translateY(-6px)}
+.kd.e-shrug .bd{transform:translateY(-4px)}
+/* gestures */
+.kd.g-wave .aF{animation:kdWave .5s ease-in-out 4 alternate}
+@keyframes kdWave{from{transform:rotate(-120deg)}to{transform:rotate(-165deg)}}
+.kd.g-point .aF{transform:rotate(-82deg)}.kd.g-point .fF{transform:rotate(-8deg)}
+.kd.g-cheer .aF{animation:kdCheerA .4s ease-in-out infinite alternate}.kd.g-cheer .aB{animation:kdCheerB .4s ease-in-out infinite alternate}
+.kd.g-cheer .all{animation:kdHop .5s ease-in-out infinite}
+@keyframes kdCheerA{from{transform:rotate(-135deg)}to{transform:rotate(-170deg)}}
+@keyframes kdCheerB{from{transform:rotate(135deg)}to{transform:rotate(170deg)}}
+.kd.g-nod .hd{animation:kdNodY .5s ease-in-out 2}
+@keyframes kdNodY{50%{transform:translateY(9px) rotate(-4deg)}}
+.kd.g-no .hd{animation:kdNo .3s ease-in-out 3}
+@keyframes kdNo{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.kd.g-jump .all{animation:kdJump .6s cubic-bezier(.3,.8,.4,1)}
+@keyframes kdJump{40%{transform:translateY(-34px)}}
+.kd.g-lean .sway{transform:translateX(26px) rotate(5deg)}
+.kd.g-away .sway{transform:translateX(-18px) rotate(-5deg)}
+.kd.g-idea .aF{transform:rotate(-165deg)}.kd.g-idea .fF{transform:rotate(-10deg)}
+.kd.g-hold .aF{transform:rotate(-70deg)}.kd.g-hold .fF{transform:rotate(60deg)}
+.kd.g-hold .aB{transform:rotate(70deg)}.kd.g-hold .fB{transform:rotate(-60deg)}
+.kd.g-drum .aF{animation:kdDrumA .3s ease-in-out infinite alternate}.kd.g-drum .aB{animation:kdDrumB .3s ease-in-out .15s infinite alternate}
+@keyframes kdDrumA{from{transform:rotate(-30deg)}to{transform:rotate(-8deg)}}
+@keyframes kdDrumB{from{transform:rotate(30deg)}to{transform:rotate(8deg)}}
+.kd.g-sway .sway{animation:kdSway 1s ease-in-out infinite alternate}
+@keyframes kdSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.kd.walk .all{animation:kdStep .5s ease-in-out}
+@keyframes kdStep{40%{transform:translateY(-12px)}}
+.kd.g-sulk .hd{transform:translateY(12px) rotate(10deg)}.kd.g-sulk .sway{transform:translateX(-10px)}
+.kd.g-arms .aF{transform:rotate(-8deg)}.kd.g-arms .aB{transform:rotate(8deg)}
+.kd.g-cross .aF{transform:rotate(60deg)}.kd.g-cross .fF{transform:rotate(100deg)}
+.kd.g-cross .aB{transform:rotate(-60deg)}.kd.g-cross .fB{transform:rotate(-100deg)}
+.kdb{position:absolute;max-width:520px;padding:14px 22px;border-radius:24px;background:#fff;color:#0A2E4F;font:700 25px/1.25 var(--body);box-shadow:0 12px 28px rgba(0,0,0,.35);transform-origin:var(--ox,30px) 120%;animation:kdbIn .36s var(--spring) both;border:4px solid var(--bc,#18A0AE)}
+.kdb::after{content:"";position:absolute;bottom:-15px;left:var(--tx,50px);border:15px solid transparent;border-top-color:var(--bc,#18A0AE);border-bottom:0}
+.kdb.sh{font:800 28px/1.1 var(--head);text-transform:uppercase;transform:rotate(var(--r,0deg))}
+.kdb.out{animation:kdbOut .3s ease forwards}
+@keyframes kdbIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes kdbOut{to{opacity:0;transform:scale(.85) translateY(-12px)}}
+
+:root{--spring:cubic-bezier(.34,1.56,.64,1)}
+.beatrow{display:grid;grid-template-columns:minmax(0,1fr) 450px;gap:24px;align-items:end}
+.crew{position:relative;width:450px;flex:none}
+.crew .kd{pointer-events:none}
+.cbubs{position:absolute;inset:0;pointer-events:none;z-index:5}
+.crew .kdb{font:700 19px/1.25 var(--body);padding:9px 14px;border-radius:16px;max-width:330px;border-width:3px}
+.crew .kdb::after{border-width:11px;bottom:-11px}
+.crew .nm{position:absolute;bottom:-2px;width:112px;text-align:center;font:800 11px var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.crew .nm.star{color:var(--gold)}
+.podium{display:flex;align-items:flex-end;gap:0;position:absolute;left:0;right:0;bottom:0;height:46px}
+.podium i{flex:1;height:40px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--gold),var(--gold-deep));margin:0 3px;font:800 10px/40px var(--label);letter-spacing:.08em;text-transform:uppercase;font-style:normal;text-align:center;color:#03111D;transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--spring)}
+.podium i.up{transform:none}
+.lk.open{animation:pop .6s ease-out}
+.fxp{position:fixed;z-index:99;width:10px;height:6px;pointer-events:none;border-radius:1px}
+.again{border-color:var(--squad);color:var(--squad)}
+
 </style>
 <div class="app">
   <header class="hud">
@@ -432,6 +564,179 @@ const HF = (() => {
 
 </script>
 <script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches; const rnd = (a, b) => a + Math.random() * (b - a);
+/* ===== Synergize v2 · lifelike characters ===== */
+const KDSPEC = {
+  K: { skin: "#8D5A3B", hair: "#1b1410", shirt: "#18A0AE", dark: "#0f7f8b", style: "curly" },
+  M: { skin: "#E2B48C", hair: "#4a2c1a", shirt: "#FF6B5B", dark: "#d94f40", style: "short" },
+  R: { skin: "#6b4430", hair: "#2b1d33", shirt: "#7a5af8", dark: "#5a3fd0", style: "bun" },
+  V: { skin: "#C98F63", hair: "#101010", shirt: "#3fb06a", dark: "#2b8a4f", style: "short" },
+  D: { skin: "#B77B55", hair: "#2a1c14", shirt: "#3d5a8c", dark: "#2c4570", style: "short", glasses: 1, stache: 1 },
+  O: { skin: "#E8BE9C", hair: "#5a2e1a", shirt: "#9a5aae", dark: "#76408a", style: "long" }
+};
+function kdSVG(o) {
+  const { skin, hair, shirt, dark, style } = o;
+  const back = style === "long" ? `<path d="M68 150C58 64 108 40 150 40s92 24 82 110c4 52 12 96 18 126-34 16-66 8-78-22H128c-12 30-44 38-78 22 6-30 14-74 18-126z" fill="${hair}"/>` : style === "bun" ? `<circle cx="150" cy="58" r="30" fill="${hair}"/>` : "";
+  const front = style === "curly" ? `<g fill="${hair}"><circle cx="92" cy="112" r="30"/><circle cx="120" cy="86" r="32"/><circle cx="156" cy="78" r="33"/><circle cx="190" cy="90" r="31"/><circle cx="214" cy="118" r="24"/><circle cx="80" cy="138" r="18"/><circle cx="222" cy="140" r="14"/></g>`
+    : `<path d="M73 152C66 84 116 60 160 64c46 4 72 34 66 88-12-30-34-46-70-46-20 0-30 10-44 18-14 8-26 14-39 28z" fill="${hair}"/>`;
+  const gl = o.glasses ? `<g fill="none" stroke="#2a2a2a" stroke-width="5"><circle cx="125" cy="148" r="22"/><circle cx="175" cy="148" r="22"/><path d="M147 148h6"/></g>` : "";
+  const st = o.stache ? `<path d="M126 176q24-14 48 0q-10 10-24 6q-14 4-24-6z" fill="${hair}"/>` : "";
+  return `<svg viewBox="0 0 300 440"><g class="all"><g class="sway">
+  <ellipse cx="150" cy="428" rx="96" ry="11" fill="rgba(0,0,0,.28)"/>
+  <rect x="112" y="350" width="32" height="66" rx="15" fill="#12304d"/><rect x="156" y="350" width="32" height="66" rx="15" fill="#12304d"/>
+  <ellipse cx="124" cy="417" rx="25" ry="12" fill="#EAF4F6"/><ellipse cx="178" cy="417" rx="25" ry="12" fill="#EAF4F6"/>
+  <g class="aB"><path d="M95 252L90 300" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><g class="fB"><path d="M90 300L88 338" stroke="${dark}" stroke-width="28" stroke-linecap="round"/><circle cx="88" cy="348" r="16" fill="${skin}"/></g></g>
+  <g class="bd"><rect x="138" y="212" width="24" height="24" fill="${skin}"/>
+  <rect x="82" y="226" width="136" height="142" rx="48" fill="${shirt}"/>
+  <path d="M112 320h76v24a14 14 0 0 1-14 14h-48a14 14 0 0 1-14-14z" fill="${dark}" opacity=".45"/>
+  <path d="M140 236v34M160 236v34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></g>
+  <g class="hd"><g class="hdt">${back}
+    <circle cx="76" cy="156" r="15" fill="${skin}"/><circle cx="224" cy="156" r="15" fill="${skin}"/>
+    <circle cx="150" cy="150" r="76" fill="${skin}"/>
+    <circle class="fl2" cx="150" cy="160" r="70" fill="#ff3b2f"/>
+    ${front}
+    <g class="eyes"><ellipse cx="125" cy="148" rx="14" ry="15" fill="#fff"/><ellipse cx="175" cy="148" rx="14" ry="15" fill="#fff"/>
+      <g class="pu"><circle cx="130" cy="150" r="8" fill="#0A2E4F"/><circle cx="180" cy="150" r="8" fill="#0A2E4F"/><circle cx="133" cy="147" r="2.6" fill="#fff"/><circle cx="183" cy="147" r="2.6" fill="#fff"/></g></g>
+    ${gl}
+    <g class="br" stroke="${hair === "#1b1410" || hair === "#101010" || hair === "#2b1d33" ? "#1b1410" : hair}" stroke-width="7" stroke-linecap="round"><path class="l" d="M110 120l28-5"/><path class="r" d="M162 115l28 5"/></g>
+    <circle cx="106" cy="177" r="11" fill="#FF6B5B" opacity=".22"/><circle cx="194" cy="177" r="11" fill="#FF6B5B" opacity=".22"/>
+    <path class="ms" d="M132 181q18 16 36 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path class="mf" d="M134 195q16-13 32 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path class="mfl" d="M136 188h28" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path class="mt" d="M134 189q16 8 32-7" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse class="mO" cx="150" cy="190" rx="9" ry="12" fill="#4a1712"/>
+    <g class="mg"><path d="M124 176h52q-3 30-26 30t-26-30z" fill="#4a1712"/><path d="M136 196q14-9 28 0q-14 10-28 0z" fill="#e46a6a"/></g>
+    <g class="mo"><ellipse cx="150" cy="188" rx="18" ry="14" fill="#4a1712"/><ellipse cx="150" cy="196" rx="10" ry="5" fill="#e46a6a"/></g>
+    ${st}
+    <path class="tr" d="M120 170q-8 16 0 24q8-8 0-24z" fill="#7fd3da"/><path class="sw" d="M216 112q-9 16 0 24q9-8 0-24z" fill="#9fe3ee"/>
+    <g class="wv" stroke="#7fd3da" stroke-width="5" fill="none" stroke-linecap="round"><path d="M244 140q8 16 0 32"/><path d="M258 130q14 26 0 52"/></g>
+  </g></g>
+  <g class="aF"><path d="M205 252L210 300" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><g class="fF"><path d="M210 300L212 338" stroke="${dark}" stroke-width="28" stroke-linecap="round"/><circle cx="212" cy="348" r="16" fill="${skin}"/></g></g>
+  </g></g></svg>`;
+}
+window.KIDSVG = { K: kdSVG(KDSPEC.K), M: kdSVG(KDSPEC.M), R: kdSVG(KDSPEC.R), V: kdSVG(KDSPEC.V), D: kdSVG(KDSPEC.D), O: kdSVG(KDSPEC.O) };
+
+const KDS = []; const KDM = { x: innerWidth / 2, y: innerHeight / 2 };
+addEventListener("pointermove", (e) => { KDM.x = e.clientX; KDM.y = e.clientY; }, { passive: true });
+const clamp1 = (v) => Math.max(-1, Math.min(1, v));
+function kdAim(k) {
+  if (!k.el.isConnected || !k.live()) return;
+  const r = k.el.getBoundingClientRect(); if (!r.width) return;
+  let tx, ty, f = k.focus, now = performance.now();
+  if (k.glance && now < k.glance.until) { tx = r.left + r.width / 2 + k.glance.dx * r.width; ty = r.top + r.height * 0.3 + k.glance.dy * r.width; }
+  else if (f === "cursor" || f === undefined) { tx = KDM.x; ty = KDM.y; }
+  else if (f) { const fr = (f.el || f).getBoundingClientRect(); tx = fr.left + fr.width / 2; ty = fr.top + fr.height * 0.3; }
+  else { tx = r.left + r.width / 2; ty = r.top + r.height * 0.3; }
+  const hx = r.left + r.width / 2, hy = r.top + r.height * 0.34, sc = r.width / 300;
+  k.tx = clamp1((tx - hx) / (520 * sc)); k.ty = clamp1((ty - hy) / (360 * sc));
+}
+function kdApply(k, instant) {
+  const sx = k.flip ? -1 : 1;
+  k.cx += (k.tx - k.cx) * (instant ? 1 : 0.13); k.cy += (k.ty - k.cy) * (instant ? 1 : 0.13);
+  k.pu.style.transform = `translate(${(sx * k.cx * 7).toFixed(2)}px,${(k.cy * 5).toFixed(2)}px)`;
+  k.hdt.style.transform = `rotate(${(sx * k.cx * 5).toFixed(2)}deg) translate(${(sx * k.cx * 4).toFixed(2)}px,${(k.cy * 2).toFixed(2)}px)`;
+}
+let kdRaf = 0;
+function kdLoop() {
+  const now = performance.now();
+  for (let i = KDS.length - 1; i >= 0; i--) if (!KDS[i].el.isConnected) KDS.splice(i, 1);
+  KDS.forEach((k) => {
+    if (!k.el.isConnected || !k.live()) return;
+    if (now > k.nextIdle && !k.el.classList.contains("talk")) {
+      k.nextIdle = now + rnd(2600, 6500);
+      const c = Math.random();
+      if (c < 0.4) { k.glance = { dx: rnd(-1.6, 1.6), dy: rnd(-0.3, 0.6), until: now + rnd(500, 1100) }; }
+      else if (c < 0.7) { k.el.classList.add("shift"); setTimeout(() => k.el.classList.remove("shift"), 1900); }
+      else { k.el.classList.remove("blink"); void k.el.offsetWidth; k.el.classList.add("blink"); }
+    }
+    kdAim(k); kdApply(k, false);
+  });
+  kdRaf = requestAnimationFrame(kdLoop);
+}
+function mkKid(host, spec, o = {}) {
+  host.classList.add("kd"); if (o.flip) host.classList.add("fl");
+  host.insertAdjacentHTML("afterbegin", kdSVG(spec));
+  const k = {
+    el: host, flip: !!o.flip, focus: o.focus === undefined ? "cursor" : o.focus, cx: 0, cy: 0, tx: 0, ty: 0, emoN: "", glance: null, nextIdle: performance.now() + rnd(1500, 5000),
+    pu: host.querySelector(".pu"), hdt: host.querySelector(".hdt"),
+    live: o.live || (() => true),
+    emo(e) { host.className = host.className.replace(/\be-\w+\b/g, "").trim(); if (e) host.classList.add("e-" + e); k.emoN = e || ""; return k; },
+    talk(on) { host.classList.toggle("talk", !!on); return k; },
+    g(n, ms = 1400) { host.classList.remove("g-" + n); void host.offsetWidth; host.classList.add("g-" + n); if (ms) setTimeout(() => host.classList.remove("g-" + n), ms); return k; },
+    gOff(n) { host.classList.remove("g-" + n); return k; },
+    clearG() { host.className = host.className.replace(/\bg-\w+\b/g, "").replace(/\bwalk\b/g, "").trim(); return k; },
+    look(t) { k.focus = t; if (RM) { kdAim(k); kdApply(k, true); } return k; },
+    blinkNow() { host.classList.remove("blink"); void host.offsetWidth; host.classList.add("blink"); return k; }
+  };
+  KDS.push(k);
+  if (!kdRaf && !RM) kdRaf = requestAnimationFrame(kdLoop);
+  return k;
+}
+
+/* ---------- the crew: Kai, Jada, Sam and Dev act out the lockdown ---------- */
+const CREWM = [['Kai', 'K'], ['Jada', 'R'], ['Sam', 'M'], ['Dev', 'V']];
+const crewHTML = (h, o = {}) => `<div class="crew" id="crew" style="height:${h}px"><div class="cbubs"></div>${o.podium ? '<div class="podium">' + o.podium.map((t) => `<i>${t}</i>`).join('') + '</div>' : ''}</div>`;
+let crewK = [], crewT = [];
+const crewLater = (ms, fn) => crewT.push(setTimeout(fn, ms));
+function crewMount(scale) {
+  crewT.forEach(clearTimeout); crewT = []; crewK = [];
+  const el = document.getElementById('crew'); if (!el) return null;
+  const H = el.offsetHeight, s = scale || 0.4, sp = 112, bot = el.querySelector('.podium') ? 44 : 4;
+  CREWM.forEach(([n, w], i) => {
+    const h = document.createElement('div'); h.style.transform = `scale(${s})`; h.style.left = (i * sp + 6 - 150 * (1 - s) * 0.0) + 'px'; h.style.top = (H - 428 * s - bot) + 'px'; h.style.left = (i * sp + 56 - 150 * s) + 'px';
+    el.insertBefore(h, el.firstChild); const k = mkKid(h, KDSPEC[w], { focus: 'cursor' }); k.n = n; k.x = i * sp + 56; k.top = H - 428 * s - bot; k.s = s; crewK.push(k);
+  });
+  return el;
+}
+function crewSay(i, text, ms = 2400) {
+  const el = document.getElementById('crew'); if (!el || !crewK[i]) return; const k = crewK[i], bubs = el.querySelector('.cbubs');
+  $$b('.kdb', bubs).forEach((b) => b.remove());
+  const b = document.createElement('div'); b.className = 'kdb'; b.textContent = text; b.style.setProperty('--bc', ['#18A0AE', '#7a5af8', '#FF6B5B', '#3fb06a'][i]); bubs.appendChild(b);
+  const w = b.offsetWidth, left = Math.max(2, Math.min(el.offsetWidth - w - 2, k.x - w / 2)), tail = Math.max(18, Math.min(w - 36, k.x - left - 10));
+  b.style.left = left + 'px'; b.style.bottom = (el.offsetHeight - (k.top + 40 * k.s)) + 'px'; b.style.setProperty('--tx', tail + 'px'); b.style.setProperty('--ox', (tail + 11) + 'px');
+  crewK.forEach((o, j) => { if (j !== i) o.look(k); }); k.look(null); k.talk(true);
+  crewLater(ms, () => { k.talk(false); b.classList.add('out'); setTimeout(() => b.remove(), 320); });
+}
+const $$b = (q, r) => [...(r || document).querySelectorAll(q)];
+function crewAll(fn) { crewK.forEach(fn); }
+function crewConfetti(el, n = 60) {
+  if (RM || !el) return; const r = el.getBoundingClientRect(), cols = ['#FF6B5B', '#2CBCC8', '#F1DFC0', '#ffb84d', '#b98cff', '#5AA2F8'];
+  for (let i = 0; i < n; i++) { const p = document.createElement('i'); p.className = 'fxp'; p.style.background = cols[i % 6]; p.style.left = (r.left + r.width / 2) + 'px'; p.style.top = (r.top + r.height * 0.3) + 'px'; document.body.appendChild(p);
+    const dx = (Math.random() - 0.5) * 520, dy = -120 - Math.random() * 260; p.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) rotate(${dx}deg)`, opacity: 1, offset: 0.45 }, { transform: `translate(${dx * 1.15}px,${dy + 520}px) rotate(${dx * 2}deg)`, opacity: 0 }], { duration: 1500 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => p.remove(); }
+}
+const CREW_LINES = { Dev: 'All four clues are numbers from our episodes.', Sam: 'Let’s write every piece on the board, in order.', Jada: 'I see these colors like dance counts.', Kai: 'I have an idea. And Jada has one too.' };
+function crewScene(screen, ctx) {
+  const el = crewMount(ctx && ctx.scale); if (!el) return;
+  if (screen === 'title') {
+    crewK[0].g('wave', 2200); crewLater(300, () => crewSay(0, 'Nobody escapes alone!', 2600)); crewLater(3200, () => { crewK[3].blinkNow(); crewK[1].g('nod', 1000); });
+  } else if (screen === 'beat') {
+    const si = CREWM.findIndex((c) => c[0] === ctx.star), st = crewK[si];
+    st.emo('think'); crewK.forEach((k, j) => { if (j !== si) { k.look(st); k.emo('listen'); } }); crewLater(350, () => crewSay(si, CREW_LINES[ctx.star], 3200));
+  } else if (screen === 'beatRev') {
+    const si = CREWM.findIndex((c) => c[0] === ctx.star), q = (ctx.t.match(/^[“"](.*)[”"]$/) || [])[1];
+    crewK.forEach((k, j) => { if (j !== 0) k.look(crewK[0]); k.emo(j === 0 ? '' : 'listen'); });
+    if (q) crewLater(200, () => crewSay(0, q, 3000));
+    crewLater(q ? 2300 : 300, () => {
+      crewK.forEach((k, j) => {
+        k.look(ctx.k === 'X' ? null : crewK[si]);
+        if (ctx.k === 'C') { k.emo('happy'); if (j === si) k.g('cheer', 2600); }
+        else if (ctx.k === 'T') { k.emo('shrug'); }
+        else { k.emo(j === si ? 'sad' : j === 0 ? 'mad' : 'shock'); if (j === si) k.g('sulk', 0); }
+      });
+      if (ctx.k === 'C') crewConfetti(el, 40);
+    });
+  } else if (screen === 'opened') {
+    crewK.forEach((k, j) => { k.emo('happy'); crewLater(j * 140, () => k.g('cheer', 2200)); }); crewLater(150, () => crewConfetti(el, 80));
+  } else if (screen === 'out') {
+    crewK.forEach((k) => { k.emo(''); k.el.style.opacity = 1; });
+    $$b('.podium i', el).forEach((b, j) => crewLater(500 + j * 450, () => { b.classList.add('up'); crewK[j].emo('happy'); crewK[j].g('jump', 700); }));
+    crewLater(2600, () => { crewAll((k) => k.g('cheer', 2500)); crewConfetti(el, 100); });
+  }
+}
+function countUp(el, to, fmt, ms = 1400) { if (!el) return; if (RM) { el.textContent = fmt(to); return; } const t0 = performance.now(); const f = (n) => { const q = Math.min(1, (n - t0) / ms); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - q, 3)))); if (q < 1 && el.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+
+</script>
+<script>
 (() => {
 const S = HF.store('hf-e7-lab-v1');
 const TOTAL = 20 * 60;
@@ -548,11 +853,11 @@ function render(){
         <p class="lede">Ms. Patel has locked the Season Finale trailer behind four locks. Every crew holds one piece of every clue. Nobody escapes alone, and Kai's crew is Kai, Jada, Sam and Dev.</p>
         ${nextBtn('Enter the lab')}
       </div>
-      <div class="panel">
+      <div class="stack">${crewHTML(250)}<div class="panel">
         <h4>You need</h4>
         <ul><li>The Lab Lockdown clue cards from the print pack: one envelope per crew</li><li>4 temporary crews: count off 1, 2, 3, 4</li><li>About 20 minutes</li></ul>
         <h4>The one rule</h4><p class="note">Cards stay with their crew. Send a messenger to read yours out loud to the other crews.</p>
-      </div></div></section>`;
+      </div></div></div></section>`;
   }
   else if(s.screen === 'carry'){
     h = `<section class="screen top"><div class="split top">
@@ -591,14 +896,14 @@ function render(){
     const L = LOCKS[s.li], opts = HF.order(s.li + 61, 3).map(i => L.o[i]);
     const top = `<div class="split"><div class="eyebrow"><b>Lock ${s.li + 1} · ${L.name}</b> · Kai's crew</div><div class="btns" style="justify-content:flex-end">${clockHTML()}</div></div>${locksRow()}`;
     if(s.screen === 'beat'){
-      h = `<section class="screen top">${top}<p class="prompt">${L.beat(p)}</p><p class="note">What does Kai do?</p>${HF.optsHTML(opts.map(o => ({t:o.t})))}</section>`;
+      h = `<section class="screen top">${top}<div class="beatrow"><div class="stack"><p class="prompt">${L.beat(p)}</p><p class="note">What does Kai do? Class votes with fingers, then tap the choice.</p></div>${crewHTML(290)}</div>${HF.optsHTML(opts.map(o => ({t:o.t})))}</section>`;
     } else {
       const l = s.last, c = CHOICE[l.k];
       h = `<section class="screen top">${top}
-        <p class="chosen">The class chose: <b>${l.t}</b></p>
+        <div class="beatrow"><div class="stack"><p class="chosen">The class chose: <b>${l.t}</b></p>
         <p class="result">${l.r}</p>
-        <div class="chips"><span class="chip ${l.k === 'C' ? 'good' : l.k === 'X' ? 'vio' : 'warn'} pop">${c.n} · ${c.line}</span>${c.fx ? HF.fxChips({s:c.fx}) : ''}${l.k === 'C' ? HF.pbaChip('+talent', LOCKS[l.li].star === 'Kai' ? 'Everyone\'s PBA, a' : LOCKS[l.li].star + '\'s PBA, a') : ''}</div>
-        ${nextBtn(`Open lock ${s.li + 1}`)}</section>`;
+        <div class="chips"><span class="chip ${l.k === 'C' ? 'good' : l.k === 'X' ? 'vio' : 'warn'} pop">${c.n} · ${c.line}</span>${c.fx ? HF.fxChips({s:c.fx}) : ''}${l.k === 'C' ? HF.pbaChip('+talent', LOCKS[l.li].star === 'Kai' ? 'Everyone\'s PBA, a' : LOCKS[l.li].star + '\'s PBA, a') : ''}</div></div>${crewHTML(290)}</div>
+        <div class="btns"><button class="btn primary big" data-act="next">Open lock ${s.li + 1} →</button><button class="btn again" data-act="back">↺ Try another choice</button></div></section>`;
     }
   }
   else if(s.screen === 'lock'){
@@ -616,14 +921,16 @@ function render(){
       ${locksRow()}
       <div class="lockbox opened"><span class="eyebrow" style="color:var(--good)">Unlocked</span><h2>${L.answer.split('').join(' ')}</h2>
       <p class="note">${s.li === 0 ? 'Every crew had one digit. No crew could open it alone.' : s.li === 1 ? 'Celebrate differences. Ms. Patel hid the word in the lock on purpose.' : s.li === 2 ? 'Four clues, four crews, one order: Green, Yellow, Red, Blue.' : 'Define the problem, their way, my way, brainstorm, high way. U, N, I, T, E.'}</p></div>
+      ${crewHTML(200)}
       ${nextBtn(s.li < 3 ? `Lock ${s.li + 2}` : 'Escape')}</section>`;
   }
   else if(s.screen === 'out'){
     const t = elapsed(), cel = s.picks.filter(x => x.k === 'C').length, hints = s.hints.filter(Boolean).length;
     h = `<section class="screen top"><div class="split top">
       <div class="stack">
-        <div class="eyebrow"><b>Lockdown over</b> · ${HF.mmss(t)} · ${hints} Help Desk hint${hints === 1 ? '' : 's'}</div>
+        <div class="eyebrow"><b>Lockdown over</b> · <span id="cu">${HF.mmss(t)}</span> · ${hints} Help Desk hint${hints === 1 ? '' : 's'}</div>
         <h1>You're out</h1>
+        ${crewHTML(190, {podium:['Final','Color','Word','Number']})}
         <p class="lede">${t <= TOTAL ? 'Inside the time limit.' : 'In overtime, and still out together.'} Kai's crew celebrated differences ${cel} of 4 times. ${cel >= 3 ? 'Dev saw the pattern, Sam kept the order, Jada cracked the colors, and together they found a third way.' : 'Imagine how much faster it goes when every crew member gets to use their strength.'}</p>
         <ol class="qs">
           <li>Which lock needed a piece from every crew? (Trick question.)</li>
@@ -645,6 +952,11 @@ function render(){
       <div class="btns"><button class="btn ghost" data-act="restart-now">Play again</button></div></section>`;
   }
   main.innerHTML = h;
+  if(s.screen === 'title') crewScene('title');
+  else if(s.screen === 'beat') crewScene('beat', {star:LOCKS[s.li].star});
+  else if(s.screen === 'beatRev') crewScene('beatRev', {star:LOCKS[s.last.li].star, t:s.last.t, k:s.last.k});
+  else if(s.screen === 'opened') crewScene('opened', {scale:.34});
+  else if(s.screen === 'out'){ crewScene('out', {scale:.3}); countUp(document.getElementById('cu'), elapsed(), HF.mmss); }
   const c = document.getElementById('clock'); if(c) paintClock(c);
   const f = document.getElementById('wf');
   if(f){ const inp = document.getElementById('wordin'); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);

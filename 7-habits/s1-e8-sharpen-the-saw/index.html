@@ -2168,11 +2168,310 @@ button.cardx:active{transform:scale(.96)}
 
 /* finale */
 .s-fin{background:#000}
+/* ===== lifelike characters: Kai + Milo (shared rig) ===== */
+.kid2{position:absolute;width:300px;height:440px;z-index:2;--lx:0px;--ly:0px;--lr:0deg;--px:0px;--py:0px;--lid:0;--sp:.9s}
+.kid2.s4{width:130px;height:190px}.kid2.s5{width:150px;height:220px}.kid2.s7{width:210px;height:308px}.kid2.s8{width:240px;height:352px}
+.kid2 svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.kid2.m svg{transform:scaleX(-1)}
+.kid2 .all,.kid2 .bd,.kid2 .hd,.kid2 .hb,.kid2 .hl,.kid2 .aF,.kid2 .aB,.kid2 .eyes,.kid2 .pu,.kid2 .mo,.kid2 .sw{transform-box:view-box}
+.kid2 .all{transform-origin:150px 425px;animation:kbreathe 3.4s ease-in-out infinite}
+@keyframes kbreathe{50%{transform:translateY(-2px) scaleY(1.011)}}
+.kid2 .bd{transform-origin:150px 420px;transition:transform 1.1s cubic-bezier(.3,.8,.3,1)}
+.kid2.wl .bd{transform:translateX(-5px) rotate(-.9deg)}
+.kid2.wr .bd{transform:translateX(5px) rotate(.9deg)}
+.kid2 .hd{transform-origin:150px 230px;transition:transform .55s cubic-bezier(.3,.9,.3,1)}
+.kid2 .hb{transform-origin:150px 230px}
+.kid2 .hl{transform-origin:150px 230px;transform:translate(var(--lx),var(--ly)) rotate(var(--lr));transition:transform .28s ease-out}
+.kid2 .aF{transform-origin:205px 252px;transition:transform .5s cubic-bezier(.3,.9,.3,1)}
+.kid2 .aB{transform-origin:95px 252px;transition:transform .5s cubic-bezier(.3,.9,.3,1)}
+.kid2 .br path{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.kid2 .eyes{transform-origin:150px 148px;transition:transform .3s}
+.kid2 .pu{transform:translate(var(--px),var(--py));transition:transform .18s ease-out}
+.kid2 .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(var(--lid));transition:transform .1s linear}
+.kid2.blink .lid{transform:scaleY(1)}
+.kid2 .mm{opacity:0;transition:opacity .14s}
+.kid2[data-m=ms] .ms,.kid2[data-m=mt] .mt,.kid2[data-m=mf] .mf,.kid2[data-m=mg] .mg,.kid2[data-m=mw] .mw,.kid2[data-m=mk] .mk{opacity:1}
+.kid2 .mo{transform-origin:150px 184px;transform:scaleY(0)}
+.kid2.talking .mm:not(.mo){opacity:0}
+.kid2.talking .mo{opacity:1;animation:kjaw .22s ease-in-out infinite alternate}
+@keyframes kjaw{from{transform:scaleY(.18)}to{transform:scaleY(.95)}}
+.kid2.talking .aF{animation:kexplain 1.7s ease-in-out infinite}
+.kid2.talking .hb{animation:kbob .9s ease-in-out infinite}
+@keyframes kexplain{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(-52deg)}}
+@keyframes kbob{50%{transform:translateY(-3px) rotate(1.4deg)}}
+.kid2 .sw,.kid2 .fl{opacity:0;transition:opacity .3s}
+.kid2 .blush{opacity:.22;transition:opacity .3s}
+
+/* emotions: face, brows, posture */
+.e-happy{--lid:.22}.e-happy .hd{transform:translateY(-3px) rotate(-3deg)}.e-happy .br path{transform:translateY(-7px)}
+.e-happy .aF{transform:rotate(-26deg)}.e-happy .aB{transform:rotate(26deg)}.e-happy .blush{opacity:.5}
+.e-cheer{--lid:.3}.e-cheer .all{animation:khop .6s ease-in-out infinite}.e-cheer .br path{transform:translateY(-7px)}
+.e-cheer .aF{transform:rotate(-150deg)}.e-cheer .aB{transform:rotate(150deg)}.e-cheer .blush{opacity:.55}
+@keyframes khop{50%{transform:translateY(-18px)}}
+.e-sad{--lid:.3}.e-sad .hd{transform:rotate(8deg) translateY(10px)}.e-sad .bd{transform:translateY(6px) scaleY(.97)}
+.e-sad .br .l{transform:rotate(-18deg)}.e-sad .br .r{transform:rotate(18deg)}.e-sad .aF{transform:rotate(8deg)}.e-sad .aB{transform:rotate(-8deg)}
+.e-tired{--lid:.62}.e-tired .all{animation-duration:5.2s}.e-tired .hd{transform:rotate(-6deg) translateY(13px)}.e-tired .bd{transform:translateY(10px) scaleY(.96)}
+.e-tired .br path{transform:translateY(6px)}.e-tired .sw{opacity:1}.e-tired .aF{transform:rotate(5deg)}.e-tired .aB{transform:rotate(-5deg)}
+.e-worried{--lid:.05}.e-worried .hd{transform:rotate(-4deg) translateY(3px)}.e-worried .br .l{transform:rotate(-20deg) translateY(-3px)}.e-worried .br .r{transform:rotate(20deg) translateY(-3px)}
+.e-worried .sw{opacity:1}.e-worried .aF{transform:rotate(24deg)}.e-worried .aB{transform:rotate(-24deg)}
+.e-surprised{--lid:0}.e-surprised .eyes{transform:scale(1.14)}.e-surprised .br path{transform:translateY(-13px)}
+.e-surprised .bd{transform:translateX(-6px) rotate(-3deg)}.e-surprised .aF{transform:rotate(-40deg)}.e-surprised .aB{transform:rotate(40deg)}
+.e-determined{--lid:.12}.e-determined .br .l{transform:rotate(15deg) translateY(3px)}.e-determined .br .r{transform:rotate(-15deg) translateY(3px)}
+.e-determined .hd{transform:translateY(3px)}.e-determined .aF{transform:rotate(-72deg)}.e-determined .aB{transform:rotate(14deg)}
+.e-flex{--lid:.1}.e-flex .br .l{transform:rotate(14deg)}.e-flex .br .r{transform:rotate(-14deg)}.e-flex .aF{transform:rotate(-112deg)}.e-flex .aB{transform:rotate(112deg)}
+.e-flex .bd{transform:scale(1.03)}
+.e-think{--lid:.1}.e-think .br .l{transform:translateY(-10px) rotate(-6deg)}.e-think .br .r{transform:translateY(2px) rotate(8deg)}
+.e-think .hd{transform:rotate(7deg)}.e-think .aF{transform:rotate(-44deg)}
+.e-calm{--lid:.94}.e-calm .all{animation-duration:5.6s}.e-calm .br path{transform:translateY(-2px)}.e-calm .aF{transform:rotate(22deg)}.e-calm .aB{transform:rotate(-22deg)}
+.e-listen .br path{transform:translateY(-5px)}.e-listen .hd{animation:knod 1.5s ease-in-out infinite}
+@keyframes knod{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(-7deg) translateY(6px)}}
+.e-laugh{--lid:.5}.e-laugh .all{animation:klaugh .3s ease-in-out infinite}.e-laugh .aF{transform:rotate(-20deg)}.e-laugh .aB{transform:rotate(20deg)}
+@keyframes klaugh{50%{transform:translateY(-6px)}}
+.kid2.point .aF{transform:rotate(-82deg)!important;animation:none!important}
+.kid2.hug .aF{transform:rotate(40deg)!important}.kid2.hug .aB{transform:rotate(-40deg)!important}
+.kid2.dance .all{animation:kdance .5s ease-in-out infinite alternate}
+@keyframes kdance{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-14px) rotate(3deg)}}
+.kid2.dance .aF{animation:kwavea .5s ease-in-out infinite alternate!important}.kid2.dance .aB{animation:kwaveb .5s ease-in-out infinite alternate!important}
+@keyframes kwavea{from{transform:rotate(-60deg)}to{transform:rotate(-140deg)}}
+@keyframes kwaveb{from{transform:rotate(140deg)}to{transform:rotate(60deg)}}
+.kid2.walk .all{animation:kwalk .45s ease-in-out infinite}
+@keyframes kwalk{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+.kid2.sawing .bd{animation:ksaw var(--sp,.4s) ease-in-out infinite alternate}
+.kid2.sawing .aF{animation:ksawa var(--sp,.4s) ease-in-out infinite alternate}
+@keyframes ksaw{from{transform:translateX(0)}to{transform:translateX(-16px) rotate(-2deg)}}
+@keyframes ksawa{from{transform:rotate(-20deg)}to{transform:rotate(-52deg)}}
+.kid2 .zz{opacity:0}.e-calm .zz{opacity:0}
+
+/* speech bubble that follows the character */
+.kid2 .cb{position:absolute;left:50%;bottom:calc(100% - 24px);transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;width:max-content;max-width:520px;padding:14px 22px;border-radius:26px;background:#fff;color:#0A2E4F;font:700 27px/1.25 var(--body,system-ui,sans-serif);text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35);pointer-events:none;transition:opacity .25s,transform .4s cubic-bezier(.34,1.56,.64,1);z-index:6}
+.kid2 .cb.on{opacity:1;transform:translateX(-50%) scale(1)}
+.kid2 .cb::after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-14px;border:14px solid transparent;border-top-color:#fff;border-bottom:0}
+.kid2.k .cb{border:4px solid #18A0AE}.kid2.k .cb::after{border-top-color:#18A0AE}
+.kid2.m .cb{border:4px solid #FF6B5B}.kid2.m .cb::after{border-top-color:#FF6B5B}
+.kid2.s5 .cb,.kid2.s7 .cb{font-size:24px;max-width:430px}
+
+/* audience choices */
+.chx{position:relative;display:flex;flex-direction:column;gap:10px;padding:14px 18px 16px;border-radius:22px;background:rgba(6,26,44,.84);border:2px solid rgba(255,200,92,.5);box-shadow:0 20px 50px rgba(0,0,0,.4);text-align:left}
+.chx .cq{display:flex;align-items:center;gap:14px;padding-right:250px;min-height:36px;font:800 16px/1.2 var(--head,system-ui,sans-serif);letter-spacing:.2em;color:#FFC85C;text-transform:uppercase}
+.chx .cq em{font:600 22px/1.3 var(--body,system-ui,sans-serif);letter-spacing:0;color:#EAF4F6;font-style:normal;text-transform:none}
+.chx .cbtns{display:flex;gap:12px}
+.chx .cbtns button{flex:1;min-height:80px;border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:14px;text-align:left;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.25);color:#fff;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s,opacity .3s}
+.chx .cbtns button i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#FFC85C;color:#03111D;font:800 22px var(--head,system-ui,sans-serif);font-style:normal}
+.chx .cbtns button b{display:block;font:800 21px/1.15 var(--head,system-ui,sans-serif);text-transform:uppercase}
+.chx .cbtns button span{display:block;margin-top:3px;font:500 17px/1.2 var(--body,system-ui,sans-serif);color:#BCC8CF}
+.chx .cbtns button:active{transform:scale(.97)}
+.chx .cbtns button.on{background:rgba(255,200,92,.22);border-color:#FFC85C;transform:scale(1.02)}
+.chx.done .cbtns button:not(.on){opacity:.45}
+.chx .crs{display:none;position:absolute;right:16px;top:10px;height:36px;padding:0 16px;border-radius:999px;border:2px solid #7fd3da;color:#7fd3da;font:800 16px var(--head,system-ui,sans-serif);letter-spacing:.14em;background:rgba(127,211,218,.1)}
+.chx.done .crs{display:inline-flex;align-items:center;gap:8px}
+@media (prefers-reduced-motion:reduce){
+  .kid2 .all,.kid2 .hb,.kid2 .bd,.kid2 .aF,.kid2 .aB,.kid2 .mo,.kid2.talking .mo{animation:none!important}
+  .kid2 .hd,.kid2 .hl,.kid2 .pu,.kid2 .aF,.kid2 .aB,.kid2 .bd,.kid2 .cb{transition:none!important}
+  .e-listen .hd{animation:none!important}
+}
+
+/* ===== E8 reworked scenes ===== */
+/* too busy sawing: Kai meets the sawyer */
+.s-saw .sawart{display:none}
+.s-saw .chat{width:1060px;top:285px;gap:8px}
+.s-saw .chat p{max-width:940px;padding:10px 22px;font-size:26px}
+.s-saw .chat p small{font-size:13px;margin-bottom:2px}
+.sw3-cap p{margin:0}
+.sw3{position:absolute;left:1150px;top:190px;width:720px;height:740px;border-radius:30px;overflow:hidden;border:3px solid rgba(255,255,255,.14);background:linear-gradient(180deg,#0d4f6e 0%,#1c7d86 55%,#2c8f6c 100%);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.sw3-sun{position:absolute;left:70px;top:150px;width:90px;height:90px;border-radius:50%;background:#ffe7a8;box-shadow:0 0 70px 30px rgba(255,231,168,.4);transition:transform 4s ease-in,background 4s,opacity 4s}
+.sw3.late .sw3-sun{transform:translateY(120px);background:#ff9a5c;box-shadow:0 0 70px 30px rgba(255,120,60,.4)}
+.sw3-dusk{position:absolute;inset:0;background:#0a1230;opacity:0;transition:opacity 4s;pointer-events:none;z-index:5}
+.sw3.late .sw3-dusk{opacity:.6}
+.sw3-ground{position:absolute;left:0;right:0;top:650px;bottom:0;background:linear-gradient(180deg,#2f6b45,#173d2a);border-top:4px solid #4f9a63}
+.sw3-prog{position:absolute;left:18px;right:18px;top:14px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:10px 16px;border-radius:16px;background:rgba(3,17,29,.7);z-index:4}
+.sw3-prog small{font:800 14px var(--head);letter-spacing:.22em;color:#7fd3da}
+.sw3-prog b{grid-column:3;font:400 44px/1 var(--num);color:#fff}
+.sw3-prog div{height:18px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;grid-column:2;grid-row:1}
+.sw3-prog div i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#FF6B5B,#FFC85C);transition:width 3s cubic-bezier(.3,.7,.2,1)}
+.sw3-prog em{grid-column:1/-1;font:700 15px var(--head);font-style:normal;letter-spacing:.2em;color:#BCC8CF;margin-top:-2px}
+.sw3.won .sw3-prog div i{background:linear-gradient(90deg,#3fd47e,#b8ff9a)}
+.sw3-tree{position:absolute;left:290px;top:150px;width:150px;height:500px;transform-origin:50% 100%;transition:transform 1.6s cubic-bezier(.55,0,.9,.4),opacity 1.4s 1s}
+.sw3-tree svg{width:100%;height:100%;overflow:visible}
+.sw3-tree .cut{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(var(--cut,.05));transition:transform 3s cubic-bezier(.3,.7,.2,1)}
+.sw3-tree.fall{transform:perspective(700px) rotateX(-84deg);opacity:0}
+.sw3-saw{position:absolute;left:300px;top:556px;width:270px;height:64px;z-index:3;transition:filter .5s}
+.sw3-saw svg{width:100%;height:100%;overflow:visible}
+.sw3-saw .blade{fill:#8a98a6;transition:fill .6s}
+.sw3-saw.sharp .blade{fill:#e8f6ff;filter:drop-shadow(0 0 8px #bfeaff)}
+.sw3.cutting .sw3-saw{animation:swmove var(--sp,.42s) ease-in-out infinite alternate}
+@keyframes swmove{from{transform:translateX(0)}to{transform:translateX(-22px)}}
+.sw3-saw .dull{position:absolute;left:50px;top:-52px;padding:6px 14px;border-radius:99px;background:#FF6B5B;color:#fff;font:800 18px var(--head);letter-spacing:.2em;opacity:0;transform:scale(.4);transition:all .4s var(--spring);white-space:nowrap}
+.sw3-saw .dull.on{opacity:1;transform:none}
+.sw3-saw .dull.ok{background:#3fd47e;color:#03111D}
+.sw3 .kid2{top:308px;z-index:2}
+.sw3 .kid2.k{left:20px;transition:transform 1.6s cubic-bezier(.4,.1,.2,1),opacity .6s}
+.sw3 .kid2.m{left:430px;transition:transform .8s}
+.sw3 .kid2.k.away{transform:translateX(-300px);opacity:0}
+.sw3-cap{position:absolute;left:0;right:0;bottom:0;height:86px;padding:0 24px;display:flex;align-items:center;background:rgba(3,17,29,.78);font:600 24px/1.3 var(--body);color:#EAF4F6;z-index:4}
+.sw3-cap b{color:#FFC85C}
+.sw3-hint{position:absolute;right:20px;top:92px;z-index:4;font:800 14px var(--head);letter-spacing:.2em;color:#FFC85C;opacity:0;transition:opacity .4s}
+.s-saw .chx{position:absolute;left:65px;top:735px;width:1060px}
+.s-saw .chx .cbtns button b{font-size:19px}
+.s-saw .chx .cbtns button span{font-size:15px}
+.s-saw .sawq{top:935px;font-size:34px;line-height:1.25}
+
+/* four dimensions: Kai's battery */
+.en4{position:absolute;left:1000px;top:112px;width:640px;z-index:3;display:flex;flex-direction:column;gap:12px}
+.en4 .top{display:flex;align-items:flex-end;gap:18px}
+.en4 .top small{display:block;font:800 15px var(--head);letter-spacing:.22em;color:#7fd3da}
+.en4 .top b{font:400 62px/.9 var(--num);transition:color .4s}
+.en4 .top b.lo{color:#FF6B5B}.en4 .top b.mid{color:#FFC85C}.en4 .top b.hi{color:#7fd37a}
+.en4 .top em{margin-left:auto;font:700 21px var(--body);font-style:normal;color:var(--ice);text-align:right;max-width:300px}
+.enbat{position:relative;display:flex;gap:8px;height:64px;padding:8px;border-radius:14px;border:4px solid #EAF4F6;margin-right:16px}
+.enbat::after{content:"";position:absolute;right:-18px;top:16px;width:10px;height:24px;border-radius:0 5px 5px 0;background:#EAF4F6}
+.enbat i{flex:1;border-radius:6px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.enbat i::before{content:"";position:absolute;inset:0;background:var(--dc);transform:scaleY(0);transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,.8,.2,1)}
+.enbat i.on::before{transform:scaleY(1)}
+.enbat i.on{box-shadow:0 0 22px var(--dc)}
+.enbat.low i:first-child::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;background:#FF6B5B;animation:enblink 1s steps(2) infinite}
+@keyframes enblink{50%{opacity:.2}}
+.enchips{display:flex;gap:10px}
+.enchips button{flex:1;height:50px;border-radius:12px;border:2px solid var(--dc);background:rgba(255,255,255,.07);font:800 17px var(--head);letter-spacing:.1em;text-transform:uppercase;color:#fff;transition:transform .3s var(--spring),background .3s}
+.enchips button.on{background:var(--dc);color:#03111D}
+.enchips button:active{transform:scale(.95)}
+.enchips .enrs{flex:none;width:auto;padding:0 18px;border-color:#7fd3da;color:#7fd3da}
+.en4 ~ .kid2{top:108px;left:1700px}
+.en4 ~ .kid2 .cb{display:none}
+.en4 ~ .kid2 .cb{left:auto;right:100%;bottom:60%;transform:translateX(0) scale(.6);transform-origin:100% 50%;margin-right:8px}
+.en4 ~ .kid2 .cb.on{transform:translateX(0) scale(1)}
+.en4 ~ .kid2 .cb::after{left:auto;right:-14px;bottom:20px;margin:0;border:14px solid transparent;border-left-color:#18A0AE;border-right:0}
+.s-four .dt.st{cursor:pointer}
+.s-four .dt:active img{transform:scale(.98)}
+
+/* pressure scripts: Milo pushes, Kai answers */
+.pcast{position:absolute;left:65px;top:850px;width:860px;height:220px;pointer-events:none}
+.pcast .kid2{top:0;pointer-events:auto}
+.pcast .kid2.k{left:90px;transition:transform 1s cubic-bezier(.4,.1,.2,1),opacity .5s}
+.pcast .kid2.m{left:560px}
+.pcast .kid2.k.gone{transform:translateX(-120px);opacity:.15}
+.pcast .kid2 .cb{left:100%;bottom:42%;transform:scale(.6);transform-origin:0 70%;margin-left:8px;max-width:290px;font-size:21px;padding:10px 16px}
+.pcast .kid2 .cb.on{transform:scale(1)}
+.pcast .kid2 .cb::after{left:-14px;bottom:18px;margin:0;border:14px solid transparent;border-right-color:#fff}
+.pcast .kid2.k .cb::after{border-right-color:#18A0AE}.pcast .kid2.m .cb::after{border-right-color:#FF6B5B}
+.pcast .tagk,.pcast .tagm{position:absolute;top:196px;font:800 14px var(--head);letter-spacing:.22em;color:var(--mist)}
+.pcast .tagk{left:130px}.pcast .tagm{left:520px}
+.pcast .mood{position:absolute;left:960px;top:40px;width:560px;font:600 20px/1.3 var(--body);color:var(--sand)}
+
+/* finale: Kai and Milo celebrate (the audience picks how) */
+.s-fin .kid2{top:515px;z-index:4;transition:transform 1.4s cubic-bezier(.4,.1,.2,1)}
+.s-fin .kid2.k{left:70px}.s-fin .kid2.m{left:1550px}
+.s-fin .chx{position:absolute;left:340px;top:872px;width:1240px;z-index:5;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s var(--spring);pointer-events:none}
+.s-fin.live .chx.show{opacity:1;transform:none;pointer-events:auto}
+.s-fin .chx .cbtns button b{font-size:19px}
+.s-fin .kid2.huddle.k{transform:translateX(620px)}.s-fin .kid2.huddle.m{transform:translateX(-560px)}
+.s-fin .kid2.huddle .cb{font-size:24px}
+.s-fin .fstars{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s}
+.s-fin.night .fstars{opacity:1}
+.s-fin .fstars i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;animation:ftw 2.4s ease-in-out infinite}
+@keyframes ftw{50%{opacity:.2;transform:scale(.5)}}
+.s-fin .fstars i:nth-child(2n){animation-delay:-.8s}.s-fin .fstars i:nth-child(3n){animation-delay:-1.6s}
+.s-fin .sub{transition:opacity .6s}.s-fin.hud .sub{opacity:0}
+
+/* one-click staggered bullets (E5 pattern) */
+.s-mind .ml li.st,.rows5>div.st{will-change:opacity,transform}
+
+@media (prefers-reduced-motion:reduce){
+  .sw3.cutting .sw3-saw,.enbat.low i:first-child::after,.s-fin .fstars i{animation:none!important}
+  .sw3-prog div i,.sw3-tree,.sw3-tree .cut,.sw3-sun,.sw3-dusk,.enbat i::before{transition:none!important}
+}
+
 
 .sbtn{display:flex;gap:14px}
 .sbtn button{flex:1;height:70px;border-radius:14px;font:800 24px var(--head);letter-spacing:.1em;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3)}
 .sbtn #srv{background:var(--coral);border-color:var(--coral)}
 .sbtn button:active{transform:scale(.96)}
+
+/* ================= E8 second pass: static slides come alive ================= */
+.kid2.sr .cb{left:100%;bottom:46%;transform:scale(.6);transform-origin:0 70%;margin-left:8px;max-width:400px;font-size:24px}
+.kid2.sr .cb.on{transform:scale(1)}
+.kid2.sr .cb::after{left:-14px;bottom:18px;margin:0;border:14px solid transparent;border-right-color:#fff}
+.kid2.k.sr .cb::after{border-right-color:#18A0AE}.kid2.m.sr .cb::after{border-right-color:#FF6B5B}
+.kid2.sl .cb{left:auto;right:100%;bottom:46%;transform:scale(.6);transform-origin:100% 70%;margin-right:8px;max-width:400px;font-size:24px}
+.kid2.sl .cb.on{transform:scale(1)}
+.kid2.sl .cb::after{left:auto;right:-14px;bottom:18px;margin:0;border:14px solid transparent;border-left-color:#fff}
+.kid2.k.sl .cb::after{border-left-color:#18A0AE}.kid2.m.sl .cb::after{border-left-color:#FF6B5B}
+.kid2.nb .cb{display:none}
+.kid2.bw .cb{max-width:300px}
+.kid2.enter{animation:kenter .9s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes kenter{from{opacity:0;transform:translateY(60px) scale(.85)}to{opacity:1;transform:none}}
+.pcast .kid2 .cb{bottom:30%}
+/* four: no more crowded top-right strip */
+.dim4{top:352px}.dt img{height:368px}
+/* why you */
+#wyK{left:250px;top:730px}#wyM{left:1460px;top:730px}
+[data-id=whyyou] .big .c{display:inline-block;animation:wypulse 2.6s ease-in-out infinite;cursor:pointer}
+@keyframes wypulse{50%{text-shadow:0 0 38px rgba(255,107,91,.65);transform:scale(1.03)}}
+/* overmuch */
+#omK{left:100px;top:770px}#omM{left:560px;top:770px}
+.s-over .bal{transition:box-shadow .5s}.s-over.okbal .bal{box-shadow:0 0 70px rgba(127,211,115,.35)}
+/* kai title card */
+#kcK{left:1280px;top:772px}#kcM{left:1560px;top:772px}
+.kcbat{position:absolute;left:129px;top:1004px;display:flex;gap:6px;width:420px;height:34px;padding:5px;border:3px solid #EAF4F6;border-radius:10px;z-index:3;cursor:pointer}
+.kcbat::after{content:"";position:absolute;right:-13px;top:7px;width:8px;height:14px;border-radius:0 4px 4px 0;background:#EAF4F6}
+.kcbat i{flex:1;border-radius:4px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.kcbat i::before{content:"";position:absolute;inset:0;background:var(--dc);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s cubic-bezier(.3,.8,.2,1)}
+.kcbat i.on::before{transform:scaleX(1)}.kcbat i.on{box-shadow:0 0 16px var(--dc)}
+/* riddles */
+#rdM{left:70px;top:845px}#rdK{left:1745px;top:845px}
+.rdhint{top:1012px!important}
+.rdans .ch{display:inline-block}
+.s-riddle.rev .rdans{animation:rdflip .75s cubic-bezier(.3,1.3,.5,1) both,rdglow 1.8s ease-in-out .75s infinite}
+.s-riddle.rev .rdans b .ch{animation:rdch .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*.045s + .3s)}
+.s-riddle.rev .rdans span{animation:qin .6s ease .9s both}
+@keyframes rdflip{from{transform:perspective(900px) rotateX(-90deg) scale(.9);opacity:.2}to{transform:scale(1.04);opacity:1}}
+@keyframes rdglow{50%{box-shadow:0 0 60px rgba(255,200,92,.5)}}
+@keyframes rdch{from{opacity:0;transform:translateY(40px) scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
+.s-riddle .rdans{cursor:pointer}.s-riddle:not(.rev) .rdans small{animation:rdtap 1.6s ease-in-out infinite}
+@keyframes rdtap{50%{opacity:.35;letter-spacing:.34em}}
+/* trivia title card */
+#t0K{left:430px;top:830px}#t0M{left:1340px;top:830px}
+/* trivia board */
+#tvM{left:6px;top:872px}#tvK{left:1782px;top:872px}
+.tvfb{position:absolute;left:144px;right:144px;top:826px;height:60px;display:flex;align-items:center;justify-content:center;font:800 34px var(--head);letter-spacing:.04em;opacity:0;transform:translateY(14px);pointer-events:none}
+.tvfb.on{animation:tvfb 2.2s ease both}
+.tvfb.ok{color:#3fd47e}.tvfb.no{color:#ff6b5b}
+@keyframes tvfb{0%{opacity:0;transform:translateY(20px) scale(.7)}12%{opacity:1;transform:scale(1.08)}22%{transform:none}85%{opacity:1}100%{opacity:0}}
+.tva button.ok{animation:tvok .7s cubic-bezier(.3,1.5,.5,1)}
+.tva button.ok i{animation:tvchk .6s cubic-bezier(.3,1.6,.5,1)}
+.tva button.ok::after{content:"";position:absolute;inset:-4px;border-radius:22px;border:4px solid #3fd47e;animation:tvring .9s ease-out forwards;pointer-events:none}
+.tva button{position:relative}
+.tva button.no{animation:tvno .45s ease}
+@keyframes tvok{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1.03)}}
+@keyframes tvchk{0%{transform:rotate(-180deg) scale(.3)}100%{transform:none}}
+@keyframes tvring{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.12)}}
+@keyframes tvno{0%,100%{background:rgba(255,80,70,.25)}30%{background:rgba(255,80,70,.7)}}
+.tt{position:relative}
+.tt.bump{animation:ttb .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ttb{40%{transform:translateY(-18px) scale(1.12)}}
+.tt.lead::before{content:"\1F451";position:absolute;top:-26px;left:50%;margin-left:-16px;font-size:28px;animation:crown 2s ease-in-out infinite}
+@keyframes crown{50%{transform:translateY(-4px) rotate(6deg)}}
+/* post-credits baby step */
+.lli b{display:inline-block;animation:lliglow 3.6s ease-in-out infinite}
+.lli b:nth-of-type(2){animation-delay:1.2s}.lli b:nth-of-type(3){animation-delay:2.4s}
+@keyframes lliglow{0%,70%,100%{transform:none;text-shadow:none}12%{transform:translateY(-6px) scale(1.18);text-shadow:0 0 24px rgba(255,200,92,.9)}}
+.bs .stamp{position:absolute;right:-10px;top:-20px;padding:8px 18px;border-radius:999px;background:#FFC85C;color:#03111D;font:800 18px var(--head);letter-spacing:.14em;transform:rotate(8deg) scale(0);transition:transform .5s cubic-bezier(.3,1.8,.5,1);z-index:2}
+.bs.sel .stamp{transform:rotate(8deg) scale(1)}
+.bs:not(.sel):hover{transform:translateY(-8px)}
+/* credits roll */
+#rlK{left:150px;top:630px}#rlM{left:1530px;top:630px}
+.s-roll .kid2{transition:transform 1.8s cubic-bezier(.2,.9,.3,1),opacity 1s;z-index:4}
+.s-roll .kid2.off.k{transform:translateX(-380px);opacity:0}.s-roll .kid2.off.m{transform:translateX(380px);opacity:0}
+.rlstars{position:absolute;inset:0;pointer-events:none;z-index:3}
+.rlstars i{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff;animation:ftw 2.4s ease-in-out infinite}
+.rlstars i:nth-child(2n){animation-delay:-.8s}.rlstars i:nth-child(3n){animation-delay:-1.6s}
+.rolltxt small.hot{color:#FFC85C;transition:color .4s}
+/* rate */
+#rtK{left:120px;top:520px}#rtM{left:1590px;top:520px}
+@media (prefers-reduced-motion:reduce){
+  .kid2.enter,[data-id=whyyou] .big .c,.s-riddle.rev .rdans,.s-riddle.rev .rdans b .ch,.s-riddle:not(.rev) .rdans small,.tvfb.on,.tva button.ok,.tva button.ok i,.tva button.ok::after,.tva button.no,.tt.bump,.tt.lead::before,.lli b,.rlstars i{animation:none!important}
+  .tvfb.on{opacity:1}
+  .s-roll .kid2{transition:none}
+}
 
 </style></head><body>
 <div id="viewport"><div id="stage">
@@ -2306,6 +2605,15 @@ button.cardx:active{transform:scale(.96)}
   <svg class="sawart" viewBox="0 0 600 260" aria-hidden="true"><path d="M20 70 L520 70 L520 150 L20 150 Z" fill="#9fb3c4"/><path d="M20 150 L520 150" stroke="#6c8296" stroke-width="2"/><g fill="#9fb3c4" id="teeth"></g><rect x="500" y="40" width="90" height="140" rx="30" fill="#c0703a"/><rect x="525" y="80" width="40" height="60" rx="16" fill="#03111D"/></svg>
   <div class="kicker abs rise" style="left:65px;top:123px;--d:.3s">A story from the book · two readers</div>
   <h2 class="ttl abs split" style="left:65px;top:178px;font-size:76px;--d:.35s">Too busy <span class="c">sawing</span></h2>
+  <div class="sw3 rise" id="sw3" style="--d:.5s">
+    <div class="sw3-sun"></div><div class="sw3-ground"></div>
+    <div class="sw3-prog"><small>TREE CUT</small><div><i id="swbar"></i></div><b id="swpct">0%</b><em id="swhrs">SAWING…</em></div>
+    <div class="sw3-tree" id="swtree"><svg viewBox="0 0 150 500" aria-hidden="true"><rect x="45" y="170" width="60" height="330" rx="8" fill="#7a4a2a"/><rect x="45" y="170" width="16" height="330" fill="#5d3719" opacity=".6"/><g fill="#2f9e57"><circle cx="75" cy="110" r="70"/><circle cx="30" cy="150" r="46"/><circle cx="122" cy="150" r="46"/><circle cx="75" cy="60" r="50" fill="#3bb868"/></g><rect class="cut" x="45" y="432" width="60" height="18" fill="#2a1608"/></svg></div>
+    <div class="sw3-saw" id="swsaw"><svg viewBox="0 0 270 64" aria-hidden="true"><rect class="blade" x="0" y="18" width="190" height="22"/><g class="blade" id="swteeth"></g><rect x="190" y="6" width="70" height="44" rx="18" fill="#c0703a"/><rect x="208" y="20" width="34" height="18" rx="8" fill="#03111D"/></svg><span class="dull">DULL SAW</span></div>
+    <div id="swK"></div><div id="swM"></div>
+    <div class="sw3-cap" id="swcap"></div>
+    <div class="sw3-dusk"></div>
+  </div>
   <div class="chat">
     <p class="nar st" data-step="1">You come upon a guy in the woods, furiously sawing down a tree.</p>
     <p class="me st" data-step="2"><small>YOU</small>“How long have you been at it?”</p>
@@ -2322,6 +2630,7 @@ button.cardx:active{transform:scale(.96)}
   <div class="kicker abs center-x rise" style="top:220px;--d:.3s">Why sharpen the saw?</div>
   <h1 class="big abs center-x split" style="top:290px;font-size:104px;--d:.4s">No one benefits more from taking care of you <span class="c">than you.</span></h1>
   <p class="sub abs center-x rise" style="top:600px;left:260px;right:260px;--d:1s;color:var(--ice);text-align:center">And no one else knows exactly how to take care of you, except you.</p>
+  <div id="wyK"></div><div id="wyM"></div>
 </section>
 
 <!-- 10–11 · CLASSMATE SCAVENGER HUNT -->
@@ -2354,6 +2663,12 @@ button.cardx:active{transform:scale(.96)}
     <div class="dt st" data-step="4"><img src="a/t_soul.webp" alt=""><b>Soul</b><small>SPIRITUAL</small><span>Meditate · keep a journal · pray · quality media</span></div>
   </div>
   <p class="foot rise" style="--d:1s;top:985px;text-align:center;font-size:28px">Which one do you already take care of the most? Which one gets ignored?</p>
+  <div class="en4 rise" id="en4" style="--d:.8s">
+    <div class="top"><div><small>KAI'S ENERGY · TAP A RECHARGE</small><b class="lo">8%</b></div><em>Running on empty…</em></div>
+    <div class="enbat low"><i style="--dc:#FF6B5B"></i><i style="--dc:#18A0AE"></i><i style="--dc:#ff7aa8"></i><i style="--dc:#FFC85C"></i></div>
+    <div class="enchips"><button data-d="0" style="--dc:#FF6B5B">1 Body</button><button data-d="1" style="--dc:#18A0AE">2 Brain</button><button data-d="2" style="--dc:#ff7aa8">3 Heart</button><button data-d="3" style="--dc:#FFC85C">4 Soul</button><button class="enrs">&#8634; DRAIN</button></div>
+  </div>
+  <div id="enK"></div>
 </section>
 
 <!-- 13 · NOTHING OVERMUCH + BALANCE CHECK -->
@@ -2366,6 +2681,7 @@ button.cardx:active{transform:scale(.96)}
     <div class="wheelbox"><svg class="bwheel" id="wheel" viewBox="-110 -110 220 220"><circle r="100" fill="#0b2742" stroke="#1b1b1b" stroke-width="18"/><circle r="62" fill="#9fb3c4"/><circle r="16" fill="#03111D"/><g stroke="#03111D" stroke-width="8" stroke-linecap="round"><path d="M0-20V-56"/><path d="M19 6L53 17"/><path d="M-19 6L-53 17"/><path d="M12 16L33 46"/><path d="M-12 16L-33 46"/></g></svg><div class="road"></div><b id="balmsg">Rate each one</b></div>
     <div class="bars4" id="bars4"></div>
   </div>
+  <div id="omK"></div><div id="omM"></div>
 </section>
 
 <!-- 14 · SCENE 3: FOUR CORNERS -->
@@ -2398,12 +2714,12 @@ button.cardx:active{transform:scale(.96)}
 </section>
 
 <!-- 16 · BODY -->
-<section class="slide bg-navy s-mind" data-id="body" data-steps="4" data-title="Body · You are what you consume">
+<section class="slide bg-navy s-mind" data-id="body" data-steps="1" data-title="Body · You are what you consume">
   <div class="mimg"><img src="a/puppet.webp" alt=""><img src="a/f_ov8.webp" alt=""></div>
   <div class="kicker abs rise" style="left:880px;top:144px;--d:.3s">Body · caring for your body</div>
   <h2 class="ttl abs split" style="left:880px;top:200px;font-size:72px;width:960px;--d:.35s">You are what<br>you <span class="c">consume</span></h2>
   <p class="bq rise" style="--d:.8s;top:400px">What is something <b>positive</b> you do for your body?</p>
-  <ul class="ml" style="top:580px"><li class="st" data-step="1">Listen to your body</li><li class="st" data-step="2">Be moderate and avoid extremes</li><li class="st" data-step="3">Your body is always changing</li><li class="st" data-step="4">Exercise gives you energy, melts stress and clears your mind. It’s not just about how it makes you look.</li></ul>
+  <ul class="ml" style="top:580px"><li class="st" data-step="1" style="--sd:0.00s">Listen to your body</li><li class="st" data-step="1" style="--sd:0.45s">Be moderate and avoid extremes</li><li class="st" data-step="1" style="--sd:0.90s">Your body is always changing</li><li class="st" data-step="1" style="--sd:1.35s">Exercise gives you energy, melts stress and clears your mind. It’s not just about how it makes you look.</li></ul>
 </section>
 
 <!-- 17 · SCENE 4: THE REFUSAL SKILLS -->
@@ -2417,15 +2733,15 @@ button.cardx:active{transform:scale(.96)}
 </section>
 
 <!-- 18 · THE 5 REFUSAL SKILLS -->
-<section class="slide bg-navy s-five" data-id="skills" data-steps="5" data-title="The refusal skills">
+<section class="slide bg-navy s-five" data-id="skills" data-steps="1" data-title="The refusal skills">
   <div class="kicker abs rise" style="left:108px;top:123px;--d:.3s">Consider this next time you feel pressured</div>
   <h2 class="ttl abs split" style="left:108px;top:170px;font-size:76px;--d:.35s">The <span class="c">refusal skills</span></h2>
   <div class="rows5">
-    <div class="st" data-step="1"><i>1</i><b>Ask questions</b><span>“Why would I want to do this?”</span></div>
-    <div class="st" data-step="2"><i>2</i><b>Name the trouble</b><span>“That’s illegal.”</span></div>
-    <div class="st" data-step="3"><i>3</i><b>State the consequences</b><span>“I could get suspended.”</span></div>
-    <div class="st" data-step="4"><i>4</i><b>Suggest an alternative</b><span>“Let’s go shoot hoops instead.”</span></div>
-    <div class="st" data-step="5"><i>5</i><b>Take off</b><span>“Sorry, I’m out of here.”</span></div>
+    <div class="st" data-step="1" style="--sd:0.00s"><i>1</i><b>Ask questions</b><span>“Why would I want to do this?”</span></div>
+    <div class="st" data-step="1" style="--sd:0.45s"><i>2</i><b>Name the trouble</b><span>“That’s illegal.”</span></div>
+    <div class="st" data-step="1" style="--sd:0.90s"><i>3</i><b>State the consequences</b><span>“I could get suspended.”</span></div>
+    <div class="st" data-step="1" style="--sd:1.35s"><i>4</i><b>Suggest an alternative</b><span>“Let’s go shoot hoops instead.”</span></div>
+    <div class="st" data-step="1" style="--sd:1.80s"><i>5</i><b>Take off</b><span>“Sorry, I’m out of here.”</span></div>
   </div>
 </section>
 
@@ -2434,6 +2750,7 @@ button.cardx:active{transform:scale(.96)}
   <div class="kicker abs rise" style="left:65px;top:123px;--d:.3s">Trios · pressurer · target · coach</div>
   <h2 class="ttl abs split" style="left:65px;top:178px;font-size:70px;--d:.35s">Read it. <span class="c">Refuse it.</span></h2>
   <button class="pscene cardx rise" id="pscene" style="--d:.5s"><small>THE PRESSURER READS <i>TAP FOR A NEW SCRIPT</i></small><b id="pline">Tap for a script</b></button>
+  <div class="pcast"><div id="pcM"></div><div id="pcK"></div><div class="mood"></div></div>
   <div class="preply" id="preply"><small>THE TARGET READS</small><b id="ptxt"></b></div>
   <div class="pskills rise" id="pskills" style="--d:.6s"></div>
   <div class="pside rise" style="--d:.7s">
@@ -2443,11 +2760,11 @@ button.cardx:active{transform:scale(.96)}
 </section>
 
 <!-- 20 · BRAIN -->
-<section class="slide bg-navy s-mind" data-id="brain" data-steps="5" data-title="Brain · sharpen your mind">
+<section class="slide bg-navy s-mind" data-id="brain" data-steps="1" data-title="Brain · sharpen your mind">
   <div class="mimg"><img src="a/brainimg.webp" alt=""><img src="a/f_ov8.webp" alt=""></div>
   <div class="kicker abs rise" style="left:880px;top:144px;--d:.3s">Brain · things to think about</div>
   <h2 class="ttl abs split" style="left:880px;top:200px;font-size:80px;width:960px;--d:.35s">Sharpen your <span class="c">mind</span></h2>
-  <ul class="ml mlb" style="top:340px"><li class="st" data-step="1"><b>Desire:</b> how much do you want your goal?</li><li class="st" data-step="2"><b>Communication:</b> how well can you speak and write?</li><li class="st" data-step="3"><b>Extracurriculars:</b> what are you involved in?</li><li class="st" data-step="4"><b>Recommendations:</b> what do others think of you?</li><li class="st" data-step="5"><b>Academics:</b> how are you doing in school?</li></ul>
+  <ul class="ml mlb" style="top:340px"><li class="st" data-step="1" style="--sd:0.00s"><b>Desire:</b> how much do you want your goal?</li><li class="st" data-step="1" style="--sd:0.45s"><b>Communication:</b> how well can you speak and write?</li><li class="st" data-step="1" style="--sd:0.90s"><b>Extracurriculars:</b> what are you involved in?</li><li class="st" data-step="1" style="--sd:1.35s"><b>Recommendations:</b> what do others think of you?</li><li class="st" data-step="1" style="--sd:1.80s"><b>Academics:</b> how are you doing in school?</li></ul>
   <button class="drawc bcard rise" id="bcard" style="--d:.8s"><small>BRAIN SHARPENER <i>TAP</i></small><b>Tap for a brain sharpener</b></button>
 </section>
 
@@ -2459,28 +2776,29 @@ button.cardx:active{transform:scale(.96)}
   <button class="rdans" id="rdans"><small>TAP TO REVEAL</small><b id="rda"></b><span id="rdw"></span></button>
   <button class="r30" id="rdring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="p" cx="60" cy="60" r="52"/></svg><b>10</b><em>GUESS</em></button>
   <p class="rdhint">Solved it at the BRAIN station? Keep it secret!</p>
+  <div id="rdK"></div><div id="rdM"></div>
 </section>
 
 <!-- 29 · MENTAL BARRIERS -->
-<section class="slide bg-navy s-bar" data-id="barriers" data-steps="3" data-title="Mental barriers">
+<section class="slide bg-navy s-bar" data-id="barriers" data-steps="1" data-title="Mental barriers">
   <div class="kicker abs rise" style="left:108px;top:123px;--d:.3s">Brain · what gets in the way</div>
   <h2 class="ttl abs split" style="left:108px;top:170px;font-size:76px;--d:.35s">Mental <span class="c">barriers</span></h2>
   <div class="mb3">
-    <div class="mbt st" data-step="1"><div class="im"><img src="a/mb_screen.webp" alt=""></div><b>Screentime</b><span>Any time spent in front of a screen.</span></div>
-    <div class="mbt st" data-step="2"><div class="im"><img src="a/mb_nerd.webp" alt=""></div><b>Nerd syndrome</b><span>Playing it down so nobody labels you.</span></div>
-    <div class="mbt st" data-step="3"><div class="im"><img src="a/mb_press.webp" alt=""></div><b>Pressure</b><span>Fear of the high expectations doing well creates.</span></div>
+    <div class="mbt st" data-step="1" style="--sd:0.00s"><div class="im"><img src="a/mb_screen.webp" alt=""></div><b>Screentime</b><span>Any time spent in front of a screen.</span></div>
+    <div class="mbt st" data-step="1" style="--sd:0.45s"><div class="im"><img src="a/mb_nerd.webp" alt=""></div><b>Nerd syndrome</b><span>Playing it down so nobody labels you.</span></div>
+    <div class="mbt st" data-step="1" style="--sd:0.90s"><div class="im"><img src="a/mb_press.webp" alt=""></div><b>Pressure</b><span>Fear of the high expectations doing well creates.</span></div>
   </div>
   <p class="foot rise" style="--d:1s;top:985px;text-align:center;font-size:28px">Turn and talk: what might be a barrier for you?</p>
 </section>
 
 <!-- 30 · HEART -->
-<section class="slide bg-navy s-mind" data-id="heart" data-steps="4" data-title="Heart · laugh or you'll cry">
+<section class="slide bg-navy s-mind" data-id="heart" data-steps="2" data-title="Heart · laugh or you'll cry">
   <div class="mimg"><img src="a/heartimg.webp" alt=""><img src="a/f_ov8.webp" alt=""></div>
   <div class="kicker abs rise" style="left:880px;top:144px;--d:.3s">Heart · caring for your heart</div>
   <h2 class="ttl abs split" style="left:880px;top:200px;font-size:70px;width:960px;--d:.35s">Laugh or <span class="c">you’ll&nbsp;cry</span></h2>
   <p class="bq rise" style="--d:.8s;top:320px;font-size:32px">Laughter loosens your mental gears, helps you cope and connects you with others.</p>
-  <ul class="ml" style="top:500px"><li class="st" data-step="1">Keep promises to yourself and others</li><li class="st" data-step="2">Small acts of kindness · be loyal and honest</li><li class="st" data-step="3">Listen · say you’re sorry · set clear expectations</li></ul>
-  <p class="mland help st" data-step="4" style="top:800px;font-style:normal">Feeling down most days for weeks? Don’t handle it alone. Talk to a parent, a counselor, a teacher or another adult you trust. <b>Asking for help is a proactive choice.</b></p>
+  <ul class="ml" style="top:500px"><li class="st" data-step="1" style="--sd:0.00s">Keep promises to yourself and others</li><li class="st" data-step="1" style="--sd:0.45s">Small acts of kindness · be loyal and honest</li><li class="st" data-step="1" style="--sd:0.90s">Listen · say you’re sorry · set clear expectations</li></ul>
+  <p class="mland help st" data-step="2" style="--sd:0.00s;top:800px;font-style:normal">Feeling down most days for weeks? Don’t handle it alone. Talk to a parent, a counselor, a teacher or another adult you trust. <b>Asking for help is a proactive choice.</b></p>
 </section>
 
 <!-- 31 · SOUL -->
@@ -2495,14 +2813,14 @@ button.cardx:active{transform:scale(.96)}
 </section>
 
 <!-- 32 · YOU'RE ALREADY SHARPENING -->
-<section class="slide bg-navy s-five s-already" data-id="already" data-steps="4" data-title="You're already sharpening">
+<section class="slide bg-navy s-five s-already" data-id="already" data-steps="1" data-title="You're already sharpening">
   <div class="kicker abs rise" style="left:108px;top:123px;--d:.3s">You can do it</div>
   <h2 class="ttl abs split" style="left:108px;top:170px;font-size:76px;--d:.35s">You’re <span class="c">already sharpening</span></h2>
   <div class="rows5 r4">
-    <div class="st d-brain" data-step="1"><i>1</i><b>Working hard at school?</b><span>→ sharpening your <em>MIND</em></span></div>
-    <div class="st d-body" data-step="2"><i>2</i><b>Into fitness or sports?</b><span>→ sharpening your <em>BODY</em></span></div>
-    <div class="st d-heart" data-step="3"><i>3</i><b>Being a good friend, son, daughter?</b><span>→ sharpening your <em>HEART</em></span></div>
-    <div class="st d-soul" data-step="4"><i>4</i><b>Quality time with yourself?</b><span>→ sharpening your <em>SOUL</em></span></div>
+    <div class="st d-brain" data-step="1" style="--sd:0.00s"><i>1</i><b>Working hard at school?</b><span>→ sharpening your <em>MIND</em></span></div>
+    <div class="st d-body" data-step="1" style="--sd:0.45s"><i>2</i><b>Into fitness or sports?</b><span>→ sharpening your <em>BODY</em></span></div>
+    <div class="st d-heart" data-step="1" style="--sd:0.90s"><i>3</i><b>Being a good friend, son, daughter?</b><span>→ sharpening your <em>HEART</em></span></div>
+    <div class="st d-soul" data-step="1" style="--sd:1.35s"><i>4</i><b>Quality time with yourself?</b><span>→ sharpening your <em>SOUL</em></span></div>
   </div>
   <p class="foot rise" style="--d:1s;top:985px;text-align:center;font-size:28px;color:var(--sand)">Be kind to yourself, so you can be kind to others.</p>
 </section>
@@ -2517,6 +2835,8 @@ button.cardx:active{transform:scale(.96)}
   <p class="edesc rise" style="--d:1s">Kai’s last chapter. A recharge week, the refusal skills, and a replay of the E2 Sunday night.</p>
   <a class="openact pop" style="left:129px;top:880px;--d:1.2s" href="../activities/habitsplus-e8-recharge.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg><span>Play</span></a>
   <div class="votehint rise" style="--d:1.3s">Vote: show 1–4 fingers</div>
+  <div class="kcbat" id="kcbat" data-nodrag title="Tap to recharge Kai"><i style="--dc:#FF6B5B"></i><i style="--dc:#18A0AE"></i><i style="--dc:#ff7aa8"></i><i style="--dc:#FFC85C"></i></div>
+  <div id="kcK"></div><div id="kcM"></div>
 </section>
 
 <!-- 34 · SEASON FINALE TRIVIA -->
@@ -2527,6 +2847,7 @@ button.cardx:active{transform:scale(.96)}
   <h1 class="big abs center-x split" style="top:400px;font-size:150px;--d:.4s">What did we <span class="c">learn?</span></h1>
   <p class="sub abs center-x rise" style="top:780px;left:260px;right:260px;--d:1s;color:var(--ice);text-align:center">30 questions. The whole season. Teams take turns. Wrong answer? The next team can steal.</p>
   <button class="tskip rise" data-go="credits" style="--d:1.2s">SKIP TRIVIA »</button>
+  <div id="t0K"></div><div id="t0M"></div>
 </section>
 
 <!-- 35–64 · TRIVIA BOARD -->
@@ -2537,6 +2858,8 @@ button.cardx:active{transform:scale(.96)}
   <div class="tvteams" id="tvteams"></div>
   <button class="tvnext" id="tvnext">NEXT ►</button>
   <div class="tvctl"><button id="tvrs">↺ RESTART</button><button id="tvend">SKIP TO END »</button></div>
+  <div class="tvfb" id="tvfb"></div>
+  <div id="tvK"></div><div id="tvM"></div>
 </section>
 
 <!-- 65 · POST CREDITS: BABY STEP -->
@@ -2568,6 +2891,8 @@ button.cardx:active{transform:scale(.96)}
     <small>PRESENTED BY</small><p>Your NJ4S team</p>
     <h2 class="end">Thank you</h2>
   </div></div>
+  <div class="rlstars" id="rlstars"></div>
+  <div id="rlK"></div><div id="rlM"></div>
 </section>
 
 <!-- RATE THIS EPISODE -->
@@ -2582,6 +2907,7 @@ button.cardx:active{transform:scale(.96)}
     <button class="rt pop" style="--d:.94s"><em>0</em><img src="a/thumbs_love.webp" alt="" style="height:130px"><span>LOVE THIS!</span></button>
   </div>
   <p class="sub rise" style="--d:1.2s">Sticky on the door: your favorite episode + one thing to fix. Then the Bank opens for Checkout.</p>
+  <div id="rtK"></div><div id="rtM"></div>
 </section>
 
 <!-- 67 · SEASON 2: YOUR LIFE -->
@@ -2592,6 +2918,7 @@ button.cardx:active{transform:scale(.96)}
   <div class="kicker abs center-x rise" style="top:250px;--d:.4s">Now streaming</div>
   <h1 class="big abs center-x split" style="top:330px;font-size:132px;--d:.6s">Season 2: <span class="c">your life.</span></h1>
   <p class="sub abs center-x rise" style="top:760px;left:260px;right:260px;--d:1.4s;color:var(--ice);text-align:center">Thank you for a great experience.</p>
+  <div class="fstars"></div><div id="fK"></div><div id="fM"></div>
 </section>
 <!-- ============ CHAPTERS OVERLAY ============ -->
 <div class="ov" id="chap">
@@ -3894,6 +4221,357 @@ H.roll = {
   leave(s) { pauseV(s); $("#rolltxt").classList.remove("go"); }
 };
 H.finale = { enter(s) { playV(s); setTimeout(() => { if (onSlide("finale")) { SFX.sparkle(); confettiAt(960, 300, 160); } }, 1400); }, leave: pauseV };
+
+/* ================= lifelike characters: Kai + Milo (shared rig, extends E5's kid()) ================= */
+window.Chars = (() => {
+  const RMq = matchMedia("(prefers-reduced-motion: reduce)");
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const kid = (skin, hair, shirt, dark, curly) => `<svg viewBox="0 0 300 440"><g class="all">
+    <ellipse cx="150" cy="428" rx="96" ry="11" fill="rgba(0,0,0,.28)"/>
+    <g class="bd">
+    <rect x="112" y="350" width="32" height="66" rx="15" fill="#12304d"/><rect x="156" y="350" width="32" height="66" rx="15" fill="#12304d"/>
+    <ellipse cx="124" cy="417" rx="25" ry="12" fill="#EAF4F6"/><ellipse cx="178" cy="417" rx="25" ry="12" fill="#EAF4F6"/>
+    <rect x="138" y="212" width="24" height="24" fill="${skin}"/>
+    <rect x="82" y="226" width="136" height="142" rx="48" fill="${shirt}"/>
+    <path d="M112 320h76v24a14 14 0 0 1-14 14h-48a14 14 0 0 1-14-14z" fill="${dark}" opacity=".45"/>
+    <path d="M140 236v34M160 236v34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <g class="aB"><path d="M95 252L88 338" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><circle cx="88" cy="346" r="16" fill="${skin}"/></g>
+    <g class="aF"><path d="M205 252L212 338" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><circle cx="212" cy="346" r="16" fill="${skin}"/></g>
+    <g class="hd"><g class="hb"><g class="hl">
+      <circle cx="76" cy="156" r="15" fill="${skin}"/><circle cx="224" cy="156" r="15" fill="${skin}"/>
+      <circle cx="150" cy="150" r="76" fill="${skin}"/>
+      <circle class="fl" cx="150" cy="160" r="70" fill="#ff3b2f"/>
+      ${curly ? `<g fill="${hair}"><circle cx="92" cy="112" r="30"/><circle cx="120" cy="86" r="32"/><circle cx="156" cy="78" r="33"/><circle cx="190" cy="90" r="31"/><circle cx="214" cy="118" r="24"/><circle cx="80" cy="138" r="18"/><circle cx="222" cy="140" r="14"/></g>`
+              : `<path d="M73 152C66 84 116 60 160 64c46 4 72 34 66 88-12-30-34-46-70-46-20 0-30 10-44 18-14 8-26 14-39 28z" fill="${hair}"/>`}
+      <g class="eyes"><ellipse cx="125" cy="148" rx="14" ry="15" fill="#fff"/><ellipse cx="175" cy="148" rx="14" ry="15" fill="#fff"/>
+        <g class="pu"><circle cx="125" cy="150" r="8" fill="#0A2E4F"/><circle cx="175" cy="150" r="8" fill="#0A2E4F"/><circle cx="128" cy="147" r="2.6" fill="#fff"/><circle cx="178" cy="147" r="2.6" fill="#fff"/></g>
+        <rect class="lid" x="109" y="131" width="32" height="33" rx="15" fill="${skin}"/><rect class="lid" x="159" y="131" width="32" height="33" rx="15" fill="${skin}"/></g>
+      <g class="br" stroke="${hair}" stroke-width="7" stroke-linecap="round"><path class="l" d="M110 120l28-5"/><path class="r" d="M162 115l28 5"/></g>
+      <circle class="blush" cx="106" cy="177" r="11" fill="#FF6B5B"/><circle class="blush" cx="194" cy="177" r="11" fill="#FF6B5B"/>
+      <path class="mm ms" d="M132 181q18 16 36 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path class="mm mt" d="M136 190h28" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path class="mm mf" d="M134 194q16-12 32 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path class="mm mk" d="M134 188q16 10 34-6" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse class="mm mw" cx="150" cy="193" rx="9" ry="11" fill="#4a1712"/>
+      <g class="mm mg"><path d="M124 176h52q-3 30-26 30t-26-30z" fill="#4a1712"/><path d="M136 196q14-9 28 0q-14 10-28 0z" fill="#e46a6a"/></g>
+      <g class="mm mo"><ellipse cx="150" cy="188" rx="18" ry="14" fill="#4a1712"/><ellipse cx="150" cy="196" rx="10" ry="5" fill="#e46a6a"/></g>
+      <path class="sw" d="M232 100q11 17 0 26q-11-9 0-26z" fill="#7fd3da"/>
+    </g></g></g></g></g></svg>`;
+  const SV = { k: kid("#8D5A3B", "#1b1410", "#18A0AE", "#0f7f8b", true), m: kid("#E2B48C", "#4a2c1a", "#FF6B5B", "#d94f40", false) };
+  // emotion -> [mouth, eyelid droop]
+  const EMO = { idle: ["ms", 0], happy: ["mg", .22], cheer: ["mg", .3], sad: ["mf", .3], tired: ["mt", .62], worried: ["mf", .05], surprised: ["mw", 0], determined: ["mk", .12], flex: ["mk", .1], think: ["mt", .1], calm: ["ms", .94], listen: ["ms", 0], laugh: ["mg", .5] };
+  // where each emotion looks when nobody is being watched (nx, ny in -1..1)
+  const LOOK = { think: [-.55, -.9], tired: [.1, .7], sad: [0, .8], calm: [0, .5] };
+  const list = []; let ptr = null;
+  addEventListener("pointermove", (e) => { ptr = { x: e.clientX, y: e.clientY, t: performance.now() }; }, { passive: true });
+  const headPt = (c) => { const r = c.el.getBoundingClientRect(); return { x: r.left + r.width * .5, y: r.top + r.height * .34 }; };
+  function look(c, nx, ny) {
+    const f = c.who === "m" ? -1 : 1, s = c.el.style;
+    s.setProperty("--px", (nx * f * 5.5).toFixed(1) + "px"); s.setProperty("--py", (ny * 4).toFixed(1) + "px");
+    s.setProperty("--lx", (nx * f * 5).toFixed(1) + "px"); s.setProperty("--ly", (ny * 2).toFixed(1) + "px"); s.setProperty("--lr", (nx * f * 3).toFixed(1) + "deg");
+  }
+  function blink(c) { c.el.classList.add("blink"); setTimeout(() => { c.el.classList.remove("blink"); if (Math.random() < .25) setTimeout(() => blink(c), 140); }, 110); }
+  function tick() {
+    const now = performance.now();
+    list.forEach((c) => {
+      const el = c.el; if (!el.isConnected || RMq.matches) return;
+      const sl = el.closest(".slide"); if (sl && !sl.classList.contains("active")) return;
+      if (!el.classList.contains("blink") && Math.random() < (c.emo === "tired" ? .06 : .03)) blink(c);
+      if (now > c.nextShift) {
+        c.nextShift = now + rnd(3500, 7500); el.classList.remove("wl", "wr");
+        const r = Math.random(); if (r < .4) el.classList.add("wl"); else if (r < .8) el.classList.add("wr");
+      }
+      let tgt = null;
+      if (c.gaze) tgt = c.gaze.el ? headPt(c.gaze) : c.gaze; else if (ptr && now - ptr.t < 7000) tgt = ptr;
+      if (LOOK[c.emo] && !c.gaze) { look(c, LOOK[c.emo][0], LOOK[c.emo][1]); return; }
+      if (!tgt) { if (now > c.nextGlance) { c.nextGlance = now + rnd(1800, 4200); c.wx = rnd(-.6, .6); c.wy = rnd(-.3, .3); } look(c, c.wx || 0, c.wy || 0); return; }
+      const h = headPt(c), dx = tgt.x - h.x, dy = tgt.y - h.y, m = Math.min(1, Math.hypot(dx, dy) / 420), a = Math.atan2(dy, dx);
+      look(c, Math.cos(a) * m, Math.sin(a) * m);
+    });
+  }
+  setInterval(tick, 130);
+  function make(host, who, cls) {
+    host.classList.add("kid2", who); if (cls) host.classList.add(...cls.split(" "));
+    host.insertAdjacentHTML("afterbegin", SV[who]); host.insertAdjacentHTML("beforeend", '<div class="cb"></div>');
+    const cb = host.querySelector(".cb");
+    const c = { el: host, who, emo: "idle", gaze: null, nextShift: 0, nextGlance: 0, _t: 0 };
+    c.mood = (n) => { if (!EMO[n]) n = "idle"; c.emo = n; host.className = host.className.replace(/\be-\S+/g, "").trim() + " e-" + n; host.dataset.m = EMO[n][0]; host.style.setProperty("--lid", EMO[n][1]); return c; };
+    c.say = (t, ms, after) => {
+      cb.textContent = t; cb.classList.add("on"); host.classList.add("talking"); clearTimeout(c._t);
+      c._t = setTimeout(() => { host.classList.remove("talking"); cb.classList.remove("on"); if (after) after(); }, ms || Math.max(1700, t.length * 55)); return c;
+    };
+    c.talk = (ms, after) => { host.classList.add("talking"); clearTimeout(c._t); c._t = setTimeout(() => { host.classList.remove("talking"); if (after) after(); }, ms); return c; };
+    c.hush = () => { clearTimeout(c._t); host.classList.remove("talking"); cb.classList.remove("on"); return c; };
+    c.look = (t) => { c.gaze = t || null; if (!t) look(c, 0, 0); return c; };
+    c.flag = (cl, on) => { host.classList.toggle(cl, on !== false); return c; };
+    c.reset = () => { c.hush(); ["point", "hug", "dance", "walk", "sawing"].forEach((k) => host.classList.remove(k)); c.mood("idle"); c.gaze = null; return c; };
+    // poke: tapping a character makes it react, then it goes back to what it was doing
+    host.addEventListener("click", (e) => {
+      if (e.target.closest(".cb")) return; const was = c.emo; if (c._poke) return; c._poke = 1;
+      c.mood(was === "calm" || was === "tired" ? "surprised" : "laugh"); setTimeout(() => { c.mood(was); c._poke = 0; }, 900);
+    });
+    c.mood("idle"); list.push(c); return c;
+  }
+  // 2 to 4 tappable choices + a visible "try another choice" control
+  function choice(cfg) {
+    const el = document.createElement("div"); el.className = "chx"; el.setAttribute("data-nodrag", "");
+    el.innerHTML = `<div class="cq">${cfg.tag || "Audience choice"} <em>${cfg.q}</em></div><div class="cbtns">${cfg.opts.map((o, i) => `<button data-i="${i}"><i>${i + 1}</i><div><b>${o[0]}</b><span>${o[1] || ""}</span></div></button>`).join("")}</div><button class="crs">&#8634; Try another choice</button>`;
+    const q = el.querySelector(".cq em"); let picked = -1;
+    el.pick = (i) => { if (i < 0 || i >= cfg.opts.length) return; picked = i; el.classList.add("done"); [...el.querySelectorAll(".cbtns button")].forEach((b, j) => b.classList.toggle("on", j === i)); if (cfg.onPick) cfg.onPick(i); };
+    el.reset = () => { picked = -1; el.classList.remove("done"); el.querySelectorAll(".cbtns button").forEach((b) => b.classList.remove("on")); q.textContent = cfg.q; if (cfg.onReset) cfg.onReset(); };
+    el.say = (t) => { q.textContent = t; };
+    Object.defineProperty(el, "picked", { get: () => picked });
+    el.querySelectorAll(".cbtns button").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); el.pick(+b.dataset.i); }));
+    el.querySelector(".crs").addEventListener("click", (e) => { e.stopPropagation(); el.reset(); });
+    return el;
+  }
+  return { make, choice, EMO, rnd };
+})();
+
+/* ================= E8 rework: Kai and Milo scenes, audience choices, staggered bullets ================= */
+{
+const CH2 = window.Chars;
+const mkT = () => { let a = []; return { at: (ms, fn) => { a.push(setTimeout(fn, RM ? Math.min(ms, 60) : ms)); }, clear: () => { a.forEach(clearTimeout); a = []; } }; };
+function countTo(el, from, to, ms, suf = "") {
+  if (RM || ms <= 0) { el.textContent = Math.round(to) + suf; return; }
+  const t0 = performance.now();
+  (function f(t) { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e) + suf; if (k < 1) requestAnimationFrame(f); })(t0);
+}
+const nums = (k) => /^[1-9]$/.test(k) ? +k - 1 : -1;
+
+/* ---------- presenter notes for everything that changed ---------- */
+Object.assign(NOTES, {
+  saw: "ON SCREEN: Kai walks up to the sawyer (Milo) in the woods. Each click = the next line of the story (YOU in teal, THE SAWYER in grey) and the characters act it out: the saw gets a DULL tag, the progress bar barely moves. Click 6 = the question PLUS 3 audience choices.\n\nTHE POINT: feel why you stop to sharpen.\nVIBE: fun race, then a twist.\nHOW I RUN IT:\n• 2 volunteers only, nobody pushed up.\n[SCENE 1: THE DULL PENCIL RACE · 3 MIN]\nDO: Two volunteers, each with a DULL (almost flat) pencil. Task: write the alphabet 3 times, legibly. Volunteer A must start immediately. Volunteer B is allowed to stop and use the sharpener first.\n(B almost always wins, or at least writes much clearer.)\nTELL THE STORY (book): You come upon a guy furiously sawing down a tree. \"How long have you been at it?\" \"Four hours, but I'm making progress.\" \"Your saw looks really dull. Why don't you take a break and sharpen it?\" \"I can't, you idiot. I'm too busy sawing.\"\n• Race, then story, then:\nASK: \"Who's the real idiot? Have you ever been too busy LIVING to take time to renew yourself?\"\nAUDIENCE CHOICE (click 6): \"What does Kai do next?\" Take the group's vote, then tap it (or press 1, 2 or 3):\n  1 Offer to sharpen it: Kai sharpens, Milo saws fast, the tree is down.\n  2 Ask him to take a break: Milo rests, sees the dull saw himself, sharpens it, tree down.\n  3 Walk away: Milo saws all day and the tree barely moves. Say: \"Same saw, same effort. The only thing that changed is whether anyone stopped to sharpen.\"\n  Tap \"Try another choice\" (or press R) to replay. Every branch teaches the same habit. Tap a character and they react.\nOR SAY:\n• \"Who wants to race? Two volunteers.\"\n• \"Was stopping to sharpen a waste of time, or the smart move?\"\nDON'T FORGET: B almost always wins. That’s the whole habit. Clicker still just advances: the choice is optional.",
+  four: "ON SCREEN: Kai starts nearly out of energy (the battery in the corner). Each click brings in the next dimension tile AND charges one section of Kai's battery. You can also tap a tile, or the BODY / BRAIN / HEART / SOUL buttons (keys 1-4), to give Kai that recharge: he acts it out and says one example. R or the drain button = start over.\n\nTHE POINT: the four key dimensions: body, brain, heart, soul.\nVIBE: clear, teach it.\nHOW I RUN IT:\n• Point to each box as I say it. Let the class vote which recharge Kai gets next.\nMUST LAND (Session 8 deck): The four key dimensions:\nBODY (physical): exercise, eat healthy, sleep well, relax.\nBRAIN (mental): read, educate, write, learn new skills, create.\nHEART (emotional): build relationships, give service, laugh, love yourself.\nSOUL (spiritual): meditate, keep a journal, pray, take in quality media.\nOR SAY:\n• \"Body, brain, heart, soul, sharpen all four.\"\n• \"Which one do you already take care of the most?\"\nDON'T FORGET: these are the 4 corners in a minute. A full battery needs all four.",
+  skills: "ON SCREEN: ONE click and all 5 skills float in one after another, each with a sparkle.\n\nTHE POINT: the 5 refusal skills.\nVIBE: clear and confident.\nHOW I RUN IT:\n• One click, then read each one with its example line as it lands.\nMUST LAND: the 5 refusal skills exactly: Ask Questions · Name the Trouble · State the Consequences · Suggest an Alternative · Take Off.\nOR SAY:\n• \"Have your alternative ready before you need it.\"\n• \"Taking off is always an option.\"\nDON'T FORGET: target uses at least 3. Timer next.",
+  pressure: "ON SCREEN: READING role-play, no acting. Tap the card for a script: the PRESSURER reads it and Milo (bottom) pushes. The TARGET answers using the skill buttons (or keys 1-5): tap a skill and its line appears for the target to read, and Kai acts it out while Milo reacts differently to each skill (thinks, gets nervous, gives up). The COACH watches the meter: 3 skills = ESCAPED and Kai celebrates. 6 scripts. 2:00 ring per round, then rotate roles.\n\nAUDIENCE CHOICE: the coach's skill taps ARE the choices, so let the group vote which skill comes next and watch Milo's reaction change. Tap the card for a new script (or press S) to try again.\n\nTHE POINT: 2:00 role-play timer.\nHOW I RUN IT:\n• Click for each 2:00 round.\n• Rotate roles twice.\nDON'T FORGET: coach checks off the skills.",
+  body: "ON SCREEN: the question first. ONE click floats in all 4 lines one after another.\n\nTHE POINT: BODY debrief: you are what you consume.\nVIBE: quick, positive.\nHOW I RUN IT:\n• 1 min. Hit the 4 lines on screen.\nASK: \"What is something POSITIVE you do for your body?\" (1 answer per team)\nOR SAY:\n• \"Exercise isn’t just about looks, it’s energy and a clear head.\"\n• \"Listen to your body, it’s always changing.\"\nDON'T FORGET: one answer per team, keep it moving.",
+  brain: "ON SCREEN: ONE click floats in all 5 lines one after another. Tap the card for a brain sharpener to shout out.\n\nTHE POINT: BRAIN debrief: things to think about + brain sharpeners.\nVIBE: quick, shout-outs.\nHOW I RUN IT:\n• 2 min. Hit the 5 lines on screen: desire, communication skills, extracurriculars, letters of recommendation, academics.\n• Teams shout their favorite brain sharpener: read anything and everything · reliable news · travel somewhere new · gardening · wildlife · lectures · documentaries · library · research articles or your history.\n• More: write a story, poem or song · Sudoku-type games · debate · museum · speak up in class · ballet, opera, concert or play · learn an instrument · ask friends questions · learn a new language.\nOR SAY:\n• \"What’s one way you’ll sharpen your brain this week?\"\n• \"Shout out your favorite, any one counts.\"\nDON'T FORGET: from the Session 8 deck “Things to think about.” Riddles next.",
+  barriers: "ON SCREEN: ONE click floats in all 3 barriers one after another.\n\nTHE POINT: BRAIN: what gets in the way.\nVIBE: honest, no judging.\nHOW I RUN IT:\n• One click, read the 3 barriers on screen.\nMUST LAND (Session 8 deck): Mental barriers: screentime, nerd syndrome, pressure.\n• Turn-and-talk first, share out only if they want:\nASK: \"What are some things that might be a barrier for you?\"\nOR SAY:\n• \"Everybody has barriers, naming yours is the first step.\"\n• \"Ever played it down so nobody would label you?\"\nDON'T FORGET: Session 8 deck: screentime, nerd syndrome, pressure.",
+  heart: "ON SCREEN: click 1 floats in the 3 lines one after another; click 2 = the ask-for-help box.\n\nTHE POINT: HEART debrief: laugh, connect, and ask for help when you need it.\nVIBE: warm, then slow and real.\nHOW I RUN IT:\n• 2 min. Deposits into your PBA + RBA feed your heart.\nYOU'RE GONNA MAKE IT: \"It's totally okay to feel down at times. But there's a big difference between the occasional blues and depression that doesn't go away.\"\nSAY (important): \"If you or a friend feel down most days for weeks, that's not something to handle alone. Talk to a parent, a counselor, a teacher or another adult you trust. Asking for help is a proactive choice.\"\nDO: Students deliver their HEART-station sticky notes now (the Session 8 \"Be nice to someone\" activity).\nOR SAY:\n• \"Laughing together is good for your heart.\"\n• \"Asking for help is a strong, proactive choice.\"\nDON'T FORGET: nobody has to share anything personal. Know who the counselor is today.",
+  already: "ON SCREEN: ONE click floats in all 4 rows one after another, then a small celebration.\n\nTHE POINT: you’re already sharpening the saw.\nVIBE: encouraging, strengths-first.\nHOW I RUN IT:\n• Read the 4: school = mind, fitness = body, friends/family = heart, time alone = soul.\nMUST LAND (Session 8 deck): The truth is, you're probably already doing a lot of saw-sharpening without even knowing it. Be kind to yourself, so you can be kind to others!\nOR SAY:\n• \"You’re probably already sharpening more than you think.\"\n• \"Be kind to yourself so you can be kind to others.\"\nDON'T FORGET: Kai’s Recharge next.",
+  finale: "ON SCREEN: Season 2: your life. Confetti, and Kai and Milo cheer. After a moment a choice box appears: \"How do they celebrate?\" BODY (dance party) · BRAIN (plan Season 2) · HEART (group hug) · SOUL (stargazing). Press 1-4 or tap one; R or \"Try another choice\" replays.\n\nTHE POINT: final slide, Season 2: your life. Sharpen all four, every week.\nHOW I RUN IT:\n• Let the class vote which dimension Kai and Milo celebrate with. Every ending says the same thing: keep sharpening.\n• Tap Kai or Milo for a reaction. Leave it up as students leave.\nDON'T FORGET: thank them on the way out."
+});
+
+/* ---------- one-click staggered bullets: sparkle on each as it lands ---------- */
+function stagger(id, sel, gap, after) {
+  const T = mkT();
+  H[id] = Object.assign(H[id] || {}, {
+    step(st, silent) {
+      T.clear();
+      if (silent || !st.step) return;
+      const its = $$(sel, byId[id].el).filter((e) => +e.dataset.step === st.step);
+      its.forEach((e, i) => T.at(250 + i * gap, () => { if (!onSlide(id)) return; SFX.pop(); const c = elC(e.querySelector("i") || e); sparkle(c.x - (e.tagName === "LI" ? 0 : 0), c.y, 9); }));
+      if (after) after(st, its, T);
+    },
+    leave() { T.clear(); }
+  });
+}
+stagger("body", ".ml li", 450);
+stagger("brain", ".ml li", 450);
+stagger("barriers", ".mbt", 450);
+stagger("skills", ".rows5 > div", 450);
+stagger("heart", ".ml li", 450, (st, its, T) => { if (st.step === 2) T.at(300, () => SFX.sparkle()); });
+stagger("already", ".rows5 > div", 450, (st, its, T) => { if (st.step === 1) T.at(250 + its.length * 450 + 200, () => { if (onSlide("already")) { SFX.right(); confettiAt(960, 600, 80); } }); });
+
+/* ================= too busy sawing: Kai meets the sawyer ================= */
+(() => {
+  const s = byId.saw, P = $("#sw3"), T = mkT();
+  $("#swteeth").innerHTML = Array.from({ length: 11 }, (_, i) => `<path d="M${i * 17.3} 40 L${i * 17.3 + 8.6} 56 L${i * 17.3 + 17.3} 40Z"/>`).join("");
+  const K = CH2.make($("#swK"), "k", "s8 away"), M = CH2.make($("#swM"), "m", "s8");
+  const tree = $("#swtree"), saw = $("#swsaw"), dull = $(".dull", saw), bar = $("#swbar"), pc = $("#swpct"), hrs = $("#swhrs"), cap = $("#swcap");
+  let pct = 0;
+  const setPct = (v, ms = 2800) => { bar.style.width = v + "%"; tree.style.setProperty("--cut", Math.max(.05, v / 100)); countTo(pc, pct, v, ms, "%"); pct = v; };
+  const cutting = (on, sp) => { P.classList.toggle("cutting", on); P.style.setProperty("--sp", sp + "s"); M.el.style.setProperty("--sp", sp + "s"); M.flag("sawing", on); };
+  const cp = (h) => { cap.innerHTML = "<p>" + h + "</p>"; };
+  const CAP = ["Deep in the woods, someone is working very hard.", "<b>The sawyer</b> is furiously cutting down a tree.", "<b>You</b> ask how long he has been at it.", "<b>Four hours</b> in, and the tree has barely moved.", "<b>The saw is dull.</b> Why not sharpen it?", "<b>Too busy sawing</b> to sharpen the saw.", "<b>What does Kai do next?</b> Pick one and watch it play out."];
+  function base(n) {
+    T.clear(); P.classList.remove("late", "won"); tree.classList.remove("fall"); saw.classList.remove("sharp"); P.style.setProperty("--cut", ".05");
+    K.reset(); M.reset(); K.el.classList.toggle("away", n < 1);
+    cutting(true, n < 1 ? .6 : n >= 6 ? .5 : n >= 5 ? .2 : .3);
+    M.mood(n >= 6 ? "tired" : "determined"); K.mood(n === 4 ? "worried" : n === 5 ? "surprised" : n >= 6 ? "think" : "idle");
+    K.look(n >= 1 ? M : null); M.look(n >= 2 && n !== 4 ? K : n === 4 ? { x: 1500, y: 620 } : null);
+    dull.className = "dull" + (n >= 4 ? " on" : ""); dull.textContent = "DULL SAW";
+    pct = n >= 3 ? 8 : 0; bar.style.width = pct + "%"; pc.textContent = pct + "%"; tree.style.setProperty("--cut", Math.max(.05, pct / 100));
+    hrs.textContent = n >= 3 ? "4 HOURS IN" : "SAWING…"; cp(CAP[n]);
+  }
+  // the three audience branches
+  function finish(by) {
+    cutting(true, .16); M.mood("determined"); M.look(null); K.look(M); P.classList.add("won"); hrs.textContent = "SAWING WITH A SHARP SAW";
+    setPct(100, 3000); SFX.whoosh();
+    T.at(3300, () => { tree.classList.add("fall"); SFX.boom(); cutting(false, .3); });
+    T.at(4300, () => { K.mood("cheer"); M.mood("cheer"); SFX.right(); confettiAt(1500, 520, 90); hrs.textContent = "TREE DOWN"; cp("<b>Five minutes of sharpening</b> saved hours of sawing. " + by); });
+  }
+  function sharpen(who) {
+    saw.classList.add("sharp"); dull.textContent = "SHARP!"; dull.classList.add("ok"); noise(0.7, 0.09, 1500, 6000); SFX.sparkle();
+    const c = elC(saw); sparkle(c.x, c.y, 22, ["#FFFFFF", "#bfeaff", "#FFE7A8"]); who.mood("happy");
+  }
+  function play(i) {
+    base(6); const ch = s.el.querySelector(".chx");
+    if (i === 0) {
+      cutting(false, .3); K.mood("happy"); M.mood("surprised"); M.look(K); K.say("Give me five minutes. I'll sharpen it for you.", 2900);
+      cp("<b>Kai offers to sharpen the saw.</b>");
+      T.at(3000, () => { M.mood("idle"); M.say("Fine. Five minutes.", 1700); });
+      T.at(4600, () => { cp("<b>Five minutes of sharpening…</b>"); sharpen(K); });
+      T.at(6000, () => { M.say("Whoa, it glides!", 1400); finish("Kai renewed the saw, and the work got easier."); });
+    } else if (i === 1) {
+      cutting(false, .3); K.mood("happy"); M.mood("surprised"); M.look(K); K.say("Hey, take five. Sit down for a minute.", 2700);
+      cp("<b>Kai asks Milo to take a short break.</b>");
+      T.at(2800, () => { M.mood("calm"); M.look(null); cp("<b>Milo rests.</b> Breathing, drinking water, thinking."); });
+      T.at(4700, () => { M.mood("think"); M.look({ x: 1500, y: 620 }); M.say("Huh. This saw really is dull.", 2200); });
+      T.at(7000, () => { cp("<b>Milo sharpens it himself.</b>"); sharpen(M); K.mood("happy"); });
+      T.at(8200, () => finish("A short break let Milo see the problem himself."));
+    } else {
+      K.mood("sad"); K.say("Okay… good luck!", 1700); cp("<b>Kai walks away.</b>"); cutting(true, .5);
+      T.at(1900, () => { K.flag("walk", true); K.el.classList.add("away"); M.look(null); M.mood("tired"); P.classList.add("late"); hrs.textContent = "9 HOURS IN"; setPct(11, 3500); });
+      T.at(3600, () => { K.flag("walk", false); M.say("I'm making progress. I think.", 2800); });
+      T.at(6000, () => { SFX.wrong(); cp("<b>Still sawing. Still dull. Still standing.</b> Hours later, almost nothing changed. Try another choice."); });
+    }
+    if (ch) ch.scrollTop = 0;
+  }
+  const chx = CH2.choice({ tag: "Audience choice", q: "What does Kai do next? Take a vote.", opts: [["Offer to sharpen it", "Kai takes five minutes"], ["Ask him to take a break", "Rest first, then see"], ["Walk away", "Let him keep sawing"]], onPick: play, onReset: () => base(6) });
+  chx.classList.add("st"); chx.dataset.step = "6"; s.el.appendChild(chx);
+  H.saw = {
+    step(st, silent) {
+      const n = st.step; if (n < 6 && chx.picked >= 0) chx.classList.remove("done");
+      base(n);
+      if (silent || !n) return;
+      if (n < 6) SFX.pop(); else SFX.sparkle();
+      if (n === 1) { K.flag("walk", true); T.at(1500, () => K.flag("walk", false)); }
+      if (n === 2) { K.talk(2000); }
+      if (n === 3) { M.talk(2300); countTo(pc, 0, 8, 1500, "%"); bar.style.width = "8%"; }
+      if (n === 4) { K.flag("point", true); K.talk(2400, () => K.flag("point", false)); const c = elC(saw); T.at(300, () => { SFX.buzz(); sparkle(c.x, c.y - 40, 10, ["#FF6B5B", "#FFFFFF"]); }); }
+      if (n === 5) { M.talk(2300); M.mood("determined"); shake(P, 8, 450); }
+    },
+    leave() { T.clear(); chx.reset(); },
+    key(k) { const i = nums(k); if (i >= 0 && i < 3 && slides[cur].step >= 6) chx.pick(i); else if (/^[rR]$/.test(k)) chx.reset(); }
+  };
+  base(0);
+})();
+
+/* ================= four dimensions: Kai's battery ================= */
+(() => {
+  const s = byId.four, E = $("#en4"), T = mkT();
+  const K = CH2.make($("#enK"), "k", "s4");
+  const cells = $$(".enbat i", E), chips = $$(".enchips button[data-d]", E), PC = $(".top b", E), MSG = $(".top em", E), bat = $(".enbat", E), tiles = $$(".dt", s.el);
+  const SAY = [["Stretch, run, sleep!", "A bike ride!", "Nine hours of sleep!"], ["Reading a great book!", "Learning guitar!", "Writing a story!"], ["Laughing with friends!", "A big hug!", "Doing something kind!"], ["Quiet time. Breathe.", "Writing in my journal.", "A walk outside."]];
+  const MOOD = ["flex", "think", "happy", "calm"];
+  const MS = ["Running on empty…", "A little better.", "Getting there!", "Almost full!", "Fully charged!"];
+  const tapped = new Set(); let shown = 8, last = 0;
+  const have = () => { const st = slides[cur] === s ? s.step : s.step, u = new Set(tapped); for (let i = 0; i < st; i++) u.add(i); return u; };
+  const speak = (txt, ms = 2300, after) => { MSG.textContent = "\u201C" + txt + "\u201D"; K.talk(ms, () => { MSG.textContent = MS[have().size]; if (after) after(); }); };
+  const baseMood = (k) => K.mood(k < 2 ? "tired" : k < 3 ? "idle" : k < 4 ? "happy" : "cheer");
+  function paint(anim) {
+    const u = have(), k = u.size, pct = k ? k * 25 : 8;
+    cells.forEach((c, i) => c.classList.toggle("on", u.has(i))); chips.forEach((c, i) => c.classList.toggle("on", u.has(i)));
+    bat.classList.toggle("low", k === 0); PC.className = k < 2 ? "lo" : k < 4 ? "mid" : "hi";
+    countTo(PC, shown, pct, anim ? 700 : 0, "%"); shown = pct; MSG.textContent = MS[k];
+    return k;
+  }
+  function give(i, fromStep) {
+    const was = have().size; tapped.add(i);
+    const k = paint(true); T.clear();
+    K.mood(MOOD[i]); speak(SAY[i][Math.floor(Math.random() * 3)], 2300, () => baseMood(have().size));
+    tiles[i] && tiles[i].animate && !RM && tiles[i].animate([{ transform: "scale(1)" }, { transform: "scale(1.04)" }, { transform: "scale(1)" }], { duration: 500, easing: "ease-out" });
+    SFX.pop(); const c = elC(cells[i]); sparkle(c.x, c.y, 12);
+    if (k === 4 && was < 4) T.at(900, () => { if (!onSlide("four")) return; SFX.right(); confettiAt(1500, 200, 80); K.mood("cheer"); });
+  }
+  function drain() {
+    tapped.clear(); T.clear(); K.hush(); const st = s; if (st.step) { st.step = 0; applyStep(st); } else { paint(true); baseMood(0); }
+    SFX.whoosh(); K.mood("tired"); speak("Running low again…", 1800, () => baseMood(0));
+  }
+  chips.forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); give(+b.dataset.d); }));
+  $(".enrs", E).addEventListener("click", (e) => { e.stopPropagation(); drain(); });
+  tiles.forEach((t, i) => t.addEventListener("click", (e) => { if (!t.classList.contains("on")) return; e.stopPropagation(); give(i); }));
+  H.four = {
+    step(st, silent) {
+      const k = paint(!silent); if (silent) { baseMood(k); return; }
+      if (st.step) {
+        SFX.pop(); const t = tiles[st.step - 1]; if (t) { const c = elC(t); setTimeout(() => sparkle(c.x, c.y - 80, 14), 250); }
+        const i = st.step - 1; T.clear(); K.mood(MOOD[i]); speak(SAY[i][Math.floor(Math.random() * 3)], 2200, () => baseMood(have().size));
+        const c2 = elC(cells[i]); sparkle(c2.x, c2.y, 10);
+        if (have().size === 4) T.at(900, () => { if (!onSlide("four")) return; SFX.right(); confettiAt(1500, 200, 70); K.mood("cheer"); });
+      } else baseMood(k);
+    },
+    enter() { baseMood(have().size); T.clear(); T.at(1500, () => { if (onSlide("four") && have().size === 0) speak("I'm so tired…", 2200); }); },
+    leave() { T.clear(); K.hush(); },
+    key(k) { const i = nums(k); if (i >= 0 && i < 4) give(i); else if (/^[rR]$/.test(k)) drain(); }
+  };
+  paint(false); baseMood(0);
+})();
+
+/* ================= pressure scripts: Milo pushes, Kai answers ================= */
+(() => {
+  const s = byId.pressure, T = mkT();
+  const M = CH2.make($("#pcM"), "m", "s5"), K = CH2.make($("#pcK"), "k", "s5");
+  M.look(K); K.look(M);
+  const PUSH = ["Come on!", "Don't be boring.", "Everyone's doing it!", "Just once."];
+  const KL = ["Why would I want to do that?", "That's against the rules.", "I could get in trouble.", "Let's do this instead.", "Nope. I'm out of here."];
+  const MR = [["think", "Uh… I hadn't thought about that."], ["worried", "Okay, okay, I get it."], ["worried", "Whoa, that's serious."], ["surprised", "Oh. That sounds better."], ["sad", "Fine. Whatever."]];
+  const reset = () => { T.clear(); K.reset(); M.reset(); K.el.classList.remove("gone"); M.look(K); K.look(M); };
+  $("#pscene").addEventListener("click", () => {
+    reset(); M.mood("determined"); K.mood("worried");
+    M.say(PUSH[Math.floor(Math.random() * 4)], 1900, () => { M.mood("idle"); });
+    $(".mood", s.el).textContent = "Milo is pressuring Kai. What will Kai do?";
+  });
+  $$("#pskills button").forEach((b) => b.addEventListener("click", () => {
+    if (/^Tap for/.test($("#pline").textContent)) return;
+    const i = +b.dataset.i, n = +$("#pcount").textContent;
+    T.clear(); K.el.classList.remove("gone"); K.mood("determined"); K.say(KL[i], 2200);
+    M.hush(); M.mood(MR[i][0]); T.at(900, () => M.say(MR[i][1], 1900));
+    $(".mood", s.el).textContent = ["Kai asks a question.", "Kai names the trouble.", "Kai states the consequences.", "Kai suggests an alternative.", "Kai takes off."][i];
+    if (i === 4) { T.at(1400, () => { K.flag("walk", true); K.el.classList.add("gone"); }); T.at(2600, () => K.flag("walk", false)); }
+    if (n === 3 && s.el.classList.contains("won")) T.at(1700, () => { K.el.classList.remove("gone"); K.mood("cheer"); M.mood("sad"); SFX.right(); $(".mood", s.el).textContent = "ESCAPED! Kai used 3 skills."; });
+  }));
+  H.pressure = {
+    enter() { reset(); const k = $("#pline").textContent; $(".mood", s.el).textContent = /^Tap for/.test(k) ? "Tap the card for a script." : ""; },
+    leave() { T.clear(); },
+    key(k) { const i = nums(k); if (i >= 0 && i < 5) $$("#pskills button")[i].click(); else if (/^[sS]$/.test(k)) $("#pscene").click(); }
+  };
+})();
+
+/* ================= season finale: the audience picks how Kai and Milo celebrate ================= */
+(() => {
+  const s = byId.finale, T = mkT();
+  const K = CH2.make($("#fK"), "k", "s8"), M = CH2.make($("#fM"), "m", "s8");
+  $(".fstars", s.el).innerHTML = Array.from({ length: 46 }, () => `<i style="left:${Math.random() * 100}%;top:${Math.random() * 55}%"></i>`).join("");
+  const stand = () => { T.clear(); K.reset(); M.reset(); K.mood("happy"); M.mood("happy"); K.look(M); M.look(K); ["dance", "hug"].forEach((c) => { K.flag(c, false); M.flag(c, false); }); K.el.classList.remove("huddle"); M.el.classList.remove("huddle"); s.el.classList.remove("night", "hud"); };
+  const both = (m) => { K.mood(m); M.mood(m); };
+  function play(i) {
+    stand(); const say = (t) => chx.say(t);
+    if (i === 0) {
+      say("BODY: Kai and Milo dance the season away.");
+      both("cheer"); K.flag("dance"); M.flag("dance"); K.say("We did it!", 2200); T.at(900, () => M.say("Season 2, here we come!", 2400));
+      [300, 1700, 3100, 4500].forEach((t) => T.at(t, () => { if (onSlide("finale")) { SFX.sparkle(); confettiAt(rnd(500, 1400), 420, 70); } }));
+    } else if (i === 1) {
+      say("BRAIN: they plan how to keep the habits going.");
+      both("think"); K.say("What if we teach this to someone tonight?", 2600);
+      T.at(2800, () => { M.mood("surprised"); M.say("Yes! Give it!", 1800); SFX.ding(); const c = elC(M.el); sparkle(c.x, c.y - 140, 22); });
+      T.at(4800, () => { both("cheer"); K.look(M); M.look(K); SFX.right(); confettiAt(960, 500, 80); });
+    } else if (i === 2) {
+      say("HEART: a big group hug for everyone who showed up.");
+      s.el.classList.add("hud"); K.el.classList.add("huddle"); M.el.classList.add("huddle"); K.flag("walk"); M.flag("walk"); both("happy");
+      T.at(1500, () => { K.flag("walk", false); M.flag("walk", false); K.flag("hug"); M.flag("hug"); both("laugh"); K.say("Thanks for being you.", 2400); SFX.sparkle(); });
+      [1800, 2700, 3600, 4500].forEach((t) => T.at(t, () => { if (onSlide("finale")) floatText("♥", rnd(820, 1100), 640, "#ff7aa8"); }));
+      T.at(3400, () => M.say("Back at you, team.", 2400));
+    } else {
+      say("SOUL: a quiet moment under the stars.");
+      s.el.classList.add("night"); both("calm"); K.look({ x: 700, y: 0 }); M.look({ x: 1200, y: 0 });
+      T.at(1800, () => { K.mood("idle"); K.say("Take a breath. We earned it.", 2800); SFX.sparkle(); });
+      T.at(4800, () => { both("happy"); M.say("Same time next season?", 2400); });
+    }
+  }
+  const chx = CH2.choice({ tag: "How do they celebrate?", q: "Sharpen all four. Pick one for tonight.", opts: [["Body", "Dance party"], ["Brain", "Plan season 2"], ["Heart", "Big group hug"], ["Soul", "Stargazing"]], onPick: play, onReset: stand });
+  s.el.appendChild(chx);
+  const prev = H.finale;
+  H.finale = {
+    enter(x) { prev.enter(x); chx.reset(); chx.classList.remove("show"); K.mood("cheer"); M.mood("cheer"); K.look(M); M.look(K); T.clear(); T.at(3200, () => { if (!onSlide("finale")) return; if (chx.picked < 0) { K.mood("happy"); M.mood("happy"); } chx.classList.add("show"); }); },
+    leave(x) { prev.leave(x); T.clear(); stand(); chx.classList.remove("show"); },
+    key(k) { const i = nums(k); if (i >= 0 && i < 4) { chx.classList.add("show"); chx.pick(i); } else if (/^[rR]$/.test(k)) chx.reset(); }
+  };
+  stand();
+})();
+}
 
 /* ---------------- start ---------------- */
 let started = false;

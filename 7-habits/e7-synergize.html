@@ -2117,6 +2117,232 @@ button.cardx:active{transform:scale(.96)}
 .cring{animation:spin 30s linear infinite;transform-origin:480px 430px;transform-box:view-box}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* ===== Synergize v2: lifelike cast (Kai, Milo, family) + act-it-out scenes ===== */
+.kd{position:absolute;width:300px;height:440px;transform-origin:0 0;pointer-events:none}
+.kd svg{position:absolute;left:0;top:0;width:300px;height:440px;overflow:visible}
+.kd.fl>svg{transform:scaleX(-1)}
+.kd g{transform-box:view-box}
+.kd .all{transform-origin:150px 425px;animation:kdBreathe 3.4s ease-in-out infinite}
+@keyframes kdBreathe{50%{transform:translateY(-3px) scaleY(1.012)}}
+.kd .sway{transform-origin:150px 425px;transition:transform .9s var(--spring)}
+.kd.shift .sway{animation:kdShift 1.9s ease-in-out}
+@keyframes kdShift{0%,100%{transform:none}25%,75%{transform:translateX(10px) rotate(1.8deg)}}
+.kd .bd{transform-origin:150px 340px;transition:transform .5s var(--spring)}
+.kd .hd{transform-origin:150px 232px;transition:transform .55s var(--spring)}
+.kd .hdt{transform-origin:150px 232px}
+.kd .aF{transform-origin:205px 252px;transition:transform .45s var(--spring)}
+.kd .aB{transform-origin:95px 252px;transition:transform .45s var(--spring)}
+.kd .fF{transform-origin:208px 300px;transition:transform .45s var(--spring)}
+.kd .fB{transform-origin:92px 300px;transition:transform .45s var(--spring)}
+.kd .eyes{transform-origin:150px 148px;animation:kdBlink 4.4s infinite}
+.kd.m .eyes{animation-delay:1.6s}
+@keyframes kdBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.07)}}
+.kd.blink .eyes{animation:kdBlink1 .22s 1}
+@keyframes kdBlink1{50%{transform:scaleY(.07)}}
+.kd .eyes{transition:transform .3s}
+.kd .br path{transform-box:fill-box;transform-origin:center;transition:transform .35s var(--spring)}
+.kd .ms,.kd .mf,.kd .mfl,.kd .mt,.kd .mO,.kd .mg,.kd .mo,.kd .fl2,.kd .wv,.kd .tr,.kd .sw{opacity:0;transition:opacity .22s}
+.kd .ms{opacity:1}
+.kd .mo{transform-origin:150px 182px;transform:scaleY(0);opacity:1;transition:transform .2s}
+.kd .fl2{transition:opacity .4s}
+.kd.talk .ms,.kd.talk .mg,.kd.talk .mf,.kd.talk .mfl,.kd.talk .mt{opacity:0}
+.kd.talk .mo{animation:kdJaw .26s ease-in-out infinite alternate}
+@keyframes kdJaw{from{transform:scaleY(.18)}to{transform:scaleY(.95)}}
+.kd.talk .aF{animation:kdExplain 1.7s ease-in-out infinite}
+.kd.talk .hd{animation:kdBob 1.1s ease-in-out infinite}
+@keyframes kdExplain{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(-48deg)}}
+@keyframes kdBob{50%{transform:translateY(-3px) rotate(1.5deg)}}
+/* emotions */
+.kd.e-happy .ms,.kd.e-proud .ms{opacity:0}
+.kd.e-happy .mg{opacity:1}.kd.e-proud .mt{opacity:1}
+.kd.e-happy .br path{transform:translateY(-7px)}
+.kd.e-happy .all{animation:kdHop .6s ease-in-out infinite}
+@keyframes kdHop{50%{transform:translateY(-15px)}}
+.kd.e-happy .aF{transform:rotate(-140deg)}.kd.e-happy .aB{transform:rotate(140deg)}
+.kd.e-happy .fF{transform:rotate(-20deg)}.kd.e-happy .fB{transform:rotate(20deg)}
+.kd.e-sad .ms{opacity:0}.kd.e-sad .mf{opacity:1}.kd.e-sad .tr{opacity:1}
+.kd.e-sad .hd{transform:translateY(9px) rotate(-7deg)}
+.kd.e-sad .bd{transform:scaleY(.97) translateY(5px)}
+.kd.e-sad .br .l{transform:rotate(-20deg) translateY(-2px)}.kd.e-sad .br .r{transform:rotate(20deg) translateY(-2px)}
+.kd.e-sad .aF{transform:rotate(6deg)}.kd.e-sad .aB{transform:rotate(-6deg)}
+.kd.e-mad .ms{opacity:0}.kd.e-mad .mf{opacity:1}.kd.e-mad .fl2{opacity:.32}
+.kd.e-mad .br .l{transform:rotate(24deg) translateY(5px)}.kd.e-mad .br .r{transform:rotate(-24deg) translateY(5px)}
+.kd.e-mad .hd{transform:translateY(-3px) rotate(8deg)}
+.kd.e-mad .aF{transform:rotate(-42deg)}.kd.e-mad .fF{transform:rotate(112deg)}
+.kd.e-mad .aB{transform:rotate(42deg)}.kd.e-mad .fB{transform:rotate(-112deg)}
+.kd.e-mad.talk .all{animation:kdShake .12s linear infinite}
+@keyframes kdShake{0%{transform:translate(-3px,0) rotate(-1deg)}50%{transform:translate(3px,-2px) rotate(1deg)}100%{transform:translate(-1px,1px)}}
+.kd.e-think .ms{opacity:0}.kd.e-think .mt{opacity:1}
+.kd.e-think .br .r{transform:translateY(-9px) rotate(-10deg)}
+.kd.e-think .hd{transform:rotate(7deg)}
+.kd.e-think .aF{transform:rotate(-30deg)}.kd.e-think .fF{transform:rotate(150deg)}
+.kd.e-listen .br path{transform:translateY(-5px)}
+.kd.e-listen .wv{opacity:1;animation:kdWv 1.2s ease-in-out infinite}
+@keyframes kdWv{50%{opacity:.3}}
+.kd.e-listen .hd{animation:kdNod 1.6s ease-in-out infinite}
+@keyframes kdNod{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-6deg) translateY(7px)}}
+.kd.e-shock .ms{opacity:0}.kd.e-shock .mO{opacity:1}
+.kd.e-shock .br path{transform:translateY(-11px)}
+.kd.e-shock .eyes{transform:scale(1.14)}
+.kd.e-shock .sway{transform:translateX(-8px) rotate(-3deg)}
+.kd.e-shock .aF{transform:rotate(-28deg)}.kd.e-shock .aB{transform:rotate(28deg)}
+.kd.e-shock .sw{opacity:1}
+.kd.e-proud .hd{transform:translateY(-4px) rotate(-5deg)}
+.kd.e-proud .bd{transform:scaleY(1.03)}
+.kd.e-proud .aF{transform:rotate(-38deg)}.kd.e-proud .fF{transform:rotate(104deg)}
+.kd.e-proud .aB{transform:rotate(38deg)}.kd.e-proud .fB{transform:rotate(-104deg)}
+.kd.e-shrug .ms{opacity:0}.kd.e-shrug .mf{opacity:1}
+.kd.e-shrug .aF{transform:rotate(-52deg)}.kd.e-shrug .fF{transform:rotate(-30deg)}
+.kd.e-shrug .aB{transform:rotate(52deg)}.kd.e-shrug .fB{transform:rotate(30deg)}
+.kd.e-shrug .hd{transform:rotate(9deg)}
+.kd.e-shrug .br path{transform:translateY(-6px)}
+.kd.e-shrug .bd{transform:translateY(-4px)}
+/* gestures */
+.kd.g-wave .aF{animation:kdWave .5s ease-in-out 4 alternate}
+@keyframes kdWave{from{transform:rotate(-120deg)}to{transform:rotate(-165deg)}}
+.kd.g-point .aF{transform:rotate(-82deg)}.kd.g-point .fF{transform:rotate(-8deg)}
+.kd.g-cheer .aF{animation:kdCheerA .4s ease-in-out infinite alternate}.kd.g-cheer .aB{animation:kdCheerB .4s ease-in-out infinite alternate}
+.kd.g-cheer .all{animation:kdHop .5s ease-in-out infinite}
+@keyframes kdCheerA{from{transform:rotate(-135deg)}to{transform:rotate(-170deg)}}
+@keyframes kdCheerB{from{transform:rotate(135deg)}to{transform:rotate(170deg)}}
+.kd.g-nod .hd{animation:kdNodY .5s ease-in-out 2}
+@keyframes kdNodY{50%{transform:translateY(9px) rotate(-4deg)}}
+.kd.g-no .hd{animation:kdNo .3s ease-in-out 3}
+@keyframes kdNo{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.kd.g-jump .all{animation:kdJump .6s cubic-bezier(.3,.8,.4,1)}
+@keyframes kdJump{40%{transform:translateY(-34px)}}
+.kd.g-lean .sway{transform:translateX(26px) rotate(5deg)}
+.kd.g-away .sway{transform:translateX(-18px) rotate(-5deg)}
+.kd.g-idea .aF{transform:rotate(-165deg)}.kd.g-idea .fF{transform:rotate(-10deg)}
+.kd.g-hold .aF{transform:rotate(-70deg)}.kd.g-hold .fF{transform:rotate(60deg)}
+.kd.g-hold .aB{transform:rotate(70deg)}.kd.g-hold .fB{transform:rotate(-60deg)}
+.kd.g-drum .aF{animation:kdDrumA .3s ease-in-out infinite alternate}.kd.g-drum .aB{animation:kdDrumB .3s ease-in-out .15s infinite alternate}
+@keyframes kdDrumA{from{transform:rotate(-30deg)}to{transform:rotate(-8deg)}}
+@keyframes kdDrumB{from{transform:rotate(30deg)}to{transform:rotate(8deg)}}
+.kd.g-sway .sway{animation:kdSway 1s ease-in-out infinite alternate}
+@keyframes kdSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.kd.walk .all{animation:kdStep .5s ease-in-out}
+@keyframes kdStep{40%{transform:translateY(-12px)}}
+.kd.g-sulk .hd{transform:translateY(12px) rotate(10deg)}.kd.g-sulk .sway{transform:translateX(-10px)}
+.kd.g-arms .aF{transform:rotate(-8deg)}.kd.g-arms .aB{transform:rotate(8deg)}
+.kd.g-cross .aF{transform:rotate(60deg)}.kd.g-cross .fF{transform:rotate(100deg)}
+.kd.g-cross .aB{transform:rotate(-60deg)}.kd.g-cross .fB{transform:rotate(-100deg)}
+/* stage + overlay */
+.kp{position:absolute;inset:0;z-index:60;display:none;background:radial-gradient(ellipse at 50% 30%,#0a2e4f,#03111d),#03111d;opacity:0;transition:opacity .35s}
+.kp.open{display:block}.kp.in{opacity:1}
+.kp .kp-k{position:absolute;left:90px;top:84px}
+.kp .kp-q{position:absolute;left:90px;top:128px;width:1400px;margin:0;font:800 50px/1.08 var(--head);text-transform:uppercase;color:var(--ice)}
+.kp .kp-q span{color:var(--coral)}
+.kp .kp-x{position:absolute;right:70px;top:100px;padding:14px 26px;border-radius:99px;border:2px solid rgba(255,255,255,.28);background:rgba(6,26,44,.7);color:var(--ice);font:800 18px var(--head);letter-spacing:.16em;cursor:pointer}
+.kp-stage{position:absolute;left:90px;top:244px;width:1740px;height:540px;border-radius:30px;overflow:hidden;border:2px solid rgba(255,255,255,.09);background:linear-gradient(180deg,#0e4256,#0a2f4b 55%,#061a2c)}
+.kp-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.28));pointer-events:none}
+.kp-stage.good{box-shadow:inset 0 0 120px rgba(63,212,126,.25)}.kp-stage.bad{box-shadow:inset 0 0 120px rgba(255,107,91,.3)}.kp-stage.meh{box-shadow:inset 0 0 120px rgba(255,200,92,.22)}
+.kp-props{position:absolute;inset:0;pointer-events:none;z-index:3}
+.kp-bubs{position:absolute;inset:0;pointer-events:none;z-index:5}
+.kp-cap{position:absolute;left:30px;right:30px;bottom:14px;z-index:6;text-align:center;font:800 28px/1.2 var(--head);color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6);opacity:0;transition:opacity .4s,transform .5s var(--spring);transform:translateY(14px)}
+.kp-cap.on{opacity:1;transform:none}
+.kp-cap b{color:var(--sand)}
+.kp-cap.good b{color:#7fe6a6}.kp-cap.bad b{color:#ff9a8f}
+.kp-ch{position:absolute;left:90px;top:802px;width:1740px;display:flex;gap:22px;align-items:stretch}
+.kp-ch button{flex:1;display:flex;flex-direction:column;gap:6px;text-align:left;padding:18px 26px;border-radius:18px;border:2px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(22,66,104,.85),rgba(7,28,48,.95));color:#fff;cursor:pointer;transition:transform .35s var(--spring),border-color .3s,opacity .3s,background .3s;opacity:.35;pointer-events:none}
+.kp-ch.live button{opacity:1;pointer-events:auto}
+.kp-ch button:active{transform:scale(.97)}
+.kp-ch button i{font:400 40px/1 var(--num);font-style:normal;color:var(--coral)}
+.kp-ch button b{font:800 26px/1.15 var(--head);text-transform:uppercase}
+.kp-ch button span{font:500 21px/1.3 var(--body);color:var(--mist)}
+.kp-ch button.on{border-color:var(--coral);background:linear-gradient(180deg,#c0473a,#7a2a22)}
+.kp-ch button.done::after{content:"✓ tried";position:absolute;right:18px;top:12px;font:800 15px var(--head);letter-spacing:.12em;color:#7fe6a6}
+.kp-ch button{position:relative}
+.kp-foot{position:absolute;left:90px;top:988px;width:1740px;display:flex;gap:26px;align-items:center}
+.kp-re{padding:14px 30px;border-radius:99px;border:2px solid rgba(255,255,255,.3);background:rgba(6,26,44,.8);color:#fff;font:800 20px var(--head);letter-spacing:.14em;cursor:pointer;transition:transform .35s var(--spring),background .3s}
+.kp-re.pulse{background:var(--coral);animation:kdPulse 1.2s ease-in-out infinite}
+@keyframes kdPulse{50%{transform:scale(1.06)}}
+.kp-hint{font:500 22px var(--body);color:var(--mist)}
+.kp-open{position:absolute;z-index:8;display:flex;align-items:center;gap:14px;padding:18px 34px;border-radius:99px;border:0;background:var(--coral);color:#fff;font:800 24px var(--head);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 16px 36px rgba(255,107,91,.35);transition:transform .4s var(--spring)}
+.kp-open:active{transform:scale(.95)}
+.kp-open svg{width:26px;height:26px;fill:#fff}
+.kp-open.st:not(.on){pointer-events:none}
+.kdb{position:absolute;max-width:520px;padding:14px 22px;border-radius:24px;background:#fff;color:#0A2E4F;font:700 25px/1.25 var(--body);box-shadow:0 12px 28px rgba(0,0,0,.35);transform-origin:var(--ox,30px) 120%;animation:kdbIn .36s var(--spring) both;border:4px solid var(--bc,#18A0AE)}
+.kdb::after{content:"";position:absolute;bottom:-15px;left:var(--tx,50px);border:15px solid transparent;border-top-color:var(--bc,#18A0AE);border-bottom:0}
+.kdb.sh{font:800 28px/1.1 var(--head);text-transform:uppercase;transform:rotate(var(--r,0deg))}
+.kdb.out{animation:kdbOut .3s ease forwards}
+@keyframes kdbIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes kdbOut{to{opacity:0;transform:scale(.85) translateY(-12px)}}
+.kdp{position:absolute;transition:transform .8s var(--spring),opacity .5s,left .9s var(--spring),top .9s var(--spring)}
+.kdp svg{display:block;overflow:visible}
+@keyframes kdPop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.kdp.pop{animation:kdPop .5s var(--spring) both}
+.kdp.float{animation:kdFloat 2.4s ease-in-out infinite alternate}
+@keyframes kdFloat{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+/* slide 9: 1 + 1 = 3 */
+.oneone{position:absolute;left:0;right:0;top:590px;height:250px;display:flex;justify-content:center;align-items:center;gap:46px;cursor:pointer}
+.oneone>*{opacity:0}
+.oneone .orb{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;font:400 100px/1 var(--num);color:#fff}
+.oneone .o1{background:radial-gradient(circle at 35% 30%,#7fd3da,#18A0AE);box-shadow:0 0 50px rgba(24,160,174,.6)}
+.oneone .o2{background:radial-gradient(circle at 35% 30%,#ff9a8f,#FF6B5B);box-shadow:0 0 50px rgba(255,107,91,.6)}
+.oneone .sg{font:800 90px/1 var(--head);color:var(--sand)}
+.oneone .o3{width:220px;height:220px;border-radius:50%;display:grid;place-items:center;font:400 150px/1 var(--num);color:#fff;background:radial-gradient(circle at 35% 30%,#FFE7A8,#FFC85C 55%,#e09a20);box-shadow:0 0 90px rgba(255,200,92,.8)}
+.oneone.go .o1{animation:ooA .9s var(--spring) .1s both}
+.oneone.go .o2{animation:ooB .9s var(--spring) .45s both}
+.oneone.go .s1{animation:ooP .5s var(--spring) .9s both}
+.oneone.go .s2{animation:ooP .5s var(--spring) 1.5s both}
+.oneone.go .o3{animation:ooBig 1.1s var(--spring) 1.9s both}
+@keyframes ooA{from{opacity:0;transform:translateX(-800px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes ooB{from{opacity:0;transform:translateX(800px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes ooP{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes ooBig{from{opacity:0;transform:scale(0) rotate(-50deg)}to{opacity:1;transform:none}}
+/* slide 14 staggered bullets */
+.s-mind .ml li.st{transform:translateX(70px)}
+.s-mind .ml li.st.on{transform:none}
+/* band remix */
+.bandbox{position:absolute;left:880px;top:700px;width:960px;display:flex;gap:18px;align-items:center}
+.bandbox button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px;border-radius:18px;border:2px solid rgba(255,255,255,.22);background:rgba(6,26,44,.75);color:#fff;cursor:pointer;transition:transform .35s var(--spring),background .3s,border-color .3s}
+.bandbox button b{font:800 21px var(--head);letter-spacing:.1em}.bandbox button em{font:500 17px var(--body);font-style:normal;color:var(--mist)}
+.bandbox button span{font-size:44px;line-height:1}
+.bandbox button.on{background:linear-gradient(180deg,#c0473a,#7a2a22);border-color:var(--coral);animation:kdPulse .5s ease-in-out infinite}
+.bandbox .bt{flex:none;font:800 20px var(--head);letter-spacing:.14em;color:var(--sand);width:150px;text-align:center}
+.bandfx{position:absolute;left:880px;top:560px;width:960px;height:130px;pointer-events:none}
+.bandfx i{position:absolute;bottom:0;width:18px;border-radius:9px 9px 0 0;background:linear-gradient(180deg,#FFC85C,#FF6B5B);height:10px;animation:kdEq .5s ease-in-out infinite alternate;animation-play-state:paused}
+.bandfx.live i{animation-play-state:running}
+@keyframes kdEq{to{height:var(--h,80px)}}
+/* slide 15 pass-the-book ring */
+.passring{position:absolute;left:1110px;top:520px;width:640px;height:520px;pointer-events:none}
+.passring .pp{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;display:grid;place-items:center;font:800 26px var(--head);color:#fff;border:4px solid rgba(255,255,255,.5);transition:transform .25s var(--spring),box-shadow .25s}
+.passring .pp.hit{transform:scale(1.28);box-shadow:0 0 34px rgba(255,200,92,.9)}
+.passring .bk{position:absolute;width:54px;height:40px;margin:-20px 0 0 -27px;border-radius:5px;background:linear-gradient(180deg,#FFC85C,#e09a20);border:3px solid #fff;z-index:3;font:800 12px var(--head);display:grid;place-items:center;color:#5a2a1e;box-shadow:0 8px 16px rgba(0,0,0,.4)}
+.passring .lbl{position:absolute;left:0;right:0;bottom:-12px;text-align:center;font:800 26px var(--head);letter-spacing:.14em;color:var(--sand)}
+.passgo{position:absolute;left:1110px;top:470px;z-index:8;padding:12px 28px;border-radius:99px;border:2px solid rgba(255,255,255,.3);background:rgba(6,26,44,.8);color:#fff;font:800 18px var(--head);letter-spacing:.14em;cursor:pointer}
+/* slide 21 roadblock reaction */
+.rblock .rbx{position:absolute;right:18px;top:14px;font:800 15px var(--head);letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.35);padding:5px 12px;border-radius:99px}
+.rblock.st.on.r1{animation:rbWob .9s var(--spring) both}.rblock.st.on.r2{animation:rbWob .9s var(--spring) both}.rblock.st.on.r3{animation:rbWob .9s var(--spring) both}
+@keyframes rbWob{0%{transform:translateY(-50px) rotate(-3deg)}60%{transform:rotate(1.4deg)}100%{transform:none}}
+.rblock em{position:relative}
+.rblock.fix em{animation:kdPulse 1.1s ease-in-out 2}
+/* slide 8 geese */
+.s-geese .lead{position:absolute;left:1500px;top:60px;width:0;height:0}
+/* slide 10 flying chip */
+.fchip{position:absolute;z-index:30;padding:10px 20px;border-radius:99px;font:800 26px var(--head);color:#fff;white-space:nowrap;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.4);transition:left .8s cubic-bezier(.5,0,.2,1),top .8s cubic-bezier(.5,0,.2,1),opacity .3s,transform .8s}
+.fchip.is{background:#178a92}.fchip.not{background:#c0473a}
+.s-isnot li.fresh{animation:liIn .7s var(--spring) both}
+@keyframes liIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+/* bars podium crown */
+.bars b.crown::before{content:"👑";position:absolute;left:50%;top:-58px;transform:translateX(-50%);font-size:44px;animation:kdFloat 1.2s ease-in-out infinite alternate}
+.sumline{position:absolute;left:1400px;top:470px;width:440px;text-align:center;font:800 26px/1.3 var(--head);color:var(--sand);opacity:0;transform:translateY(20px);transition:opacity .6s,transform .8s var(--spring)}
+.sumline.on{opacity:1;transform:none}
+.sumline b{display:block;font:400 110px/1 var(--num);color:#fff}
+@media (prefers-reduced-motion:reduce){
+  .oneone>*{opacity:1!important}
+  .kd,.kd *,.kp,.kp *,.kdb,.kdp,.oneone *,.bandbox button,.passring *,.rblock,.fchip,.sumline,.bars b.crown::before{animation:none!important;transition:none!important}
+}
+
+.passrow{position:absolute;left:65px;top:868px;width:1000px;height:140px}
+.passrow .pk{position:absolute;width:300px;height:440px}
+.passrow .bk2{position:absolute;width:44px;height:32px;margin:0;border-radius:5px;background:linear-gradient(180deg,#FFC85C,#e09a20);border:3px solid #fff;z-index:9;box-shadow:0 8px 16px rgba(0,0,0,.4);transition:left .3s cubic-bezier(.3,.8,.4,1),top .3s}
+.passrow .tl{position:absolute;left:880px;top:24px;white-space:nowrap;font:400 64px/1 var(--num);color:var(--sand)}
+.passrow .tl small{display:block;font:800 16px var(--head);letter-spacing:.18em;color:var(--mist)}
+.passgo2{position:absolute;left:65px;top:818px;padding:10px 24px;border-radius:99px;border:2px solid rgba(255,255,255,.3);background:rgba(6,26,44,.8);color:#fff;font:800 16px var(--head);letter-spacing:.14em;cursor:pointer;z-index:8}
+.bpk{position:absolute;left:1390px;top:640px;width:470px;height:330px;pointer-events:none}
+.bpk .kd{transition:opacity .6s,left .8s var(--spring)}
 </style></head><body>
 <div id="viewport"><div id="stage">
 
@@ -2228,7 +2454,7 @@ button.cardx:active{transform:scale(.96)}
 <section class="slide bg-navy s-dq" data-id="betterway" data-title="Not your way. Not my way. A better way.">
   <div class="kicker abs center-x rise" style="top:270px;--d:.3s">Synergize</div>
   <h1 class="big abs center-x split" style="top:340px;font-size:110px;--d:.4s">Not your way. Not my way.<br><span class="c">A better way.</span></h1>
-  <p class="sub abs center-x rise" style="top:700px;left:260px;right:260px;--d:1s;color:var(--ice)">Two or more people working together to create something better than any of them could alone.</p>
+  <p class="sub abs center-x rise" style="top:880px;left:260px;right:260px;--d:1s;color:var(--ice)">Two or more people working together to create something better than any of them could alone.</p>
 </section>
 
 <!-- 10 · IS / IS NOT -->
@@ -2271,11 +2497,11 @@ button.cardx:active{transform:scale(.96)}
 </section>
 
 <!-- 14 · SYNERGY IS EVERYWHERE -->
-<section class="slide bg-navy s-mind" data-id="everywhere" data-steps="3" data-title="You've already felt it">
+<section class="slide bg-navy s-mind" data-id="everywhere" data-steps="1" data-title="You've already felt it">
   <div class="mimg"><img src="media/bfc425dbfb8c.webp" alt=""><img src="data:image/webp;base64,UklGRsQIAABXRUJQVlA4WAoAAAAQAAAARwMAZAQAQUxQSMMBAAABKTENMfrH9ikQ0f8JwPw4h0jbZvNvfMcnEZGM/pIGtZEkQdK//2ZX78KHv5EsYgISRJD//yGNiPzpD/nlPS95yTPPPHPzzM3NIzcnj5ycnNycnNycLCc3y8lycrKcLMtysizLybIsyMmyICfIsiwLgpwgC4KcIMiyIMiCLAiCIMuCIAuCIMiCEARZEARBEARBEARBELIgCEEWgiCf/5//n/+f/5//n/+f//7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvvv//++++///7777///vvv/79BAFZQOCDaBgAAkM0AnQEqSANlBD4xGIxEoiGhEAQAIAMEtLdwu7CNoAT2Ae+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32rAAP7/+C2QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" alt=""></div>
   <div class="kicker abs rise" style="left:880px;top:144px;--d:.3s">Synergy is everywhere</div>
   <h2 class="ttl abs split" style="left:880px;top:200px;font-size:84px;width:960px;--d:.35s">You’ve already <span class="c">felt it</span></h2>
-  <ul class="ml" style="top:420px"><li class="st" data-step="1">If you’ve been on any team, you’ve felt synergy</li><li class="st" data-step="2">A good song is synergy: not just the beat, the vocals or the lyrics, but the whole song together</li><li class="st" data-step="3">Each musician brings their strengths to create something better than any could alone</li></ul>
+  <ul class="ml" style="top:420px"><li class="st" data-step="1" style="--sd:0.00s">If you’ve been on any team, you’ve felt synergy</li><li class="st" data-step="1" style="--sd:0.50s">A good song is synergy: not just the beat, the vocals or the lyrics, but the whole song together</li><li class="st" data-step="1" style="--sd:1.00s">Each musician brings their strengths to create something better than any could alone</li></ul>
   <p class="mland rise" style="--d:1.2s;top:860px;font-style:normal">Bonus · Band remix: one beat on the desk, one hums, one says a line. 10 seconds.</p>
 </section>
 
@@ -3492,7 +3718,7 @@ function deck(btn, cards, onDraw) {
   const sl = byId.geese, F = $("#flock");
   const V = [[0, 0], [-70, -40], [-70, 40], [-140, -80], [-140, 80], [-210, -120], [-210, 120], [-280, -160], [-280, 160]];
   F.innerHTML = [[200, 120], [900, 880]].map(([y, d]) => V.map(([x, dy]) => `<i style="--x:${x}px;--y:${y + dy}px;--dl:-${d / 300}s"></i>`).join("")).join("");
-  $$(".tf button", sl.el).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); const n = $("i", b); n.textContent = +n.textContent + 1; SFX.tick(); }));
+  $$(".tf button", sl.el).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); const n = $("i", b); n.textContent = +n.textContent + 1; SFX.tick(); const c = elC(b); floatText(b.dataset.v === "t" ? "👍" : "👎", c.x, c.y - 70, "#fff"); }));
   H.geese = { step(st, silent) { sl.el.classList.toggle("rev", st.step >= 1); if (!silent && st.step) { SFX.right(); const c = elC($(".tt", sl.el)); sparkle(c.x, c.y, 30, ["#3fd47e", "#fff", "#FFE7A8"]); } } };
 })();
 
@@ -3502,11 +3728,12 @@ function deck(btn, cards, onDraw) {
   let order = P.map((_, i) => i).sort(() => Math.random() - 0.5), k = -1, shown = false;
   const T = $("#srt"), N = $("#srn"), IS = $("#isl"), NOT = $("#notl");
   function reset() { order = P.map((_, i) => i).sort(() => Math.random() - 0.5); k = -1; IS.innerHTML = NOT.innerHTML = ""; T.textContent = "Tap NEXT for a phrase"; T.className = ""; N.textContent = `0 / ${P.length}`; }
-  function add(i) { const li = document.createElement("li"); li.textContent = P[i][0]; (P[i][1] ? IS : NOT).append(li); }
+  const it_cols = (v) => (v ? ["#7fd3da", "#fff"] : ["#FF6B5B", "#fff"]);
+  function add(i, fly) { const li = document.createElement("li"); li.textContent = P[i][0]; (P[i][1] ? IS : NOT).append(li); if (fly && !RM) { li.style.visibility = "hidden"; const a = elC($("#srt")), b = elC(li), c = document.createElement("div"); c.className = "fchip " + (P[i][1] ? "is" : "not"); c.textContent = P[i][0]; c.style.left = a.x + "px"; c.style.top = a.y + "px"; c.style.transform = "translate(-50%,-50%)"; stage.appendChild(c); requestAnimationFrame(() => requestAnimationFrame(() => { c.style.left = (b.x + 60) + "px"; c.style.top = b.y + "px"; })); setTimeout(() => { c.remove(); li.style.visibility = ""; li.classList.add("fresh"); sparkle(b.x + 60, b.y, 8, it_cols(P[i][1])); }, 850); } }
   $("#snext").addEventListener("click", (e) => { e.stopPropagation(); if (k >= P.length - 1) { toast("All 8 sorted!"); return; } if (k >= 0 && !shown) add(order[k]); k++; shown = false; T.textContent = P[order[k]][0]; T.className = ""; N.textContent = `${k + 1} / ${P.length}`; SFX.whoosh(); });
   $("#srev").addEventListener("click", (e) => {
     e.stopPropagation(); if (k < 0 || shown) return; shown = true; const it = P[order[k]];
-    T.className = it[1] ? "is" : "not"; T.textContent = (it[1] ? "IS: " : "IS NOT: ") + it[0]; add(order[k]);
+    T.className = it[1] ? "is" : "not"; T.textContent = (it[1] ? "IS: " : "IS NOT: ") + it[0]; add(order[k], true);
     if (it[0] === "Compromise") toast("Surprise! In a compromise both sides give something up.");
     it[1] ? SFX.right() : SFX.wrong();
   });
@@ -3597,6 +3824,552 @@ H.roadblocks = { step(st, silent) { if (!silent && st.step) SFX.pop(); } };
   $$(".hwl button").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); b.classList.toggle("done"); if (b.classList.contains("done")) { SFX.pop(); const c = elC($("i", b)); sparkle(c.x, c.y, 10); } }));
   H.hwplan = { step(st, silent) { if (!silent && st.step) (st.step === 6 ? SFX.right() : SFX.pop()); } };
 })();
+
+/* ===== Synergize v2 · lifelike characters ===== */
+const KDSPEC = {
+  K: { skin: "#8D5A3B", hair: "#1b1410", shirt: "#18A0AE", dark: "#0f7f8b", style: "curly" },
+  M: { skin: "#E2B48C", hair: "#4a2c1a", shirt: "#FF6B5B", dark: "#d94f40", style: "short" },
+  R: { skin: "#6b4430", hair: "#2b1d33", shirt: "#7a5af8", dark: "#5a3fd0", style: "bun" },
+  V: { skin: "#C98F63", hair: "#101010", shirt: "#3fb06a", dark: "#2b8a4f", style: "short" },
+  D: { skin: "#B77B55", hair: "#2a1c14", shirt: "#3d5a8c", dark: "#2c4570", style: "short", glasses: 1, stache: 1 },
+  O: { skin: "#E8BE9C", hair: "#5a2e1a", shirt: "#9a5aae", dark: "#76408a", style: "long" }
+};
+function kdSVG(o) {
+  const { skin, hair, shirt, dark, style } = o;
+  const back = style === "long" ? `<path d="M68 150C58 64 108 40 150 40s92 24 82 110c4 52 12 96 18 126-34 16-66 8-78-22H128c-12 30-44 38-78 22 6-30 14-74 18-126z" fill="${hair}"/>` : style === "bun" ? `<circle cx="150" cy="58" r="30" fill="${hair}"/>` : "";
+  const front = style === "curly" ? `<g fill="${hair}"><circle cx="92" cy="112" r="30"/><circle cx="120" cy="86" r="32"/><circle cx="156" cy="78" r="33"/><circle cx="190" cy="90" r="31"/><circle cx="214" cy="118" r="24"/><circle cx="80" cy="138" r="18"/><circle cx="222" cy="140" r="14"/></g>`
+    : `<path d="M73 152C66 84 116 60 160 64c46 4 72 34 66 88-12-30-34-46-70-46-20 0-30 10-44 18-14 8-26 14-39 28z" fill="${hair}"/>`;
+  const gl = o.glasses ? `<g fill="none" stroke="#2a2a2a" stroke-width="5"><circle cx="125" cy="148" r="22"/><circle cx="175" cy="148" r="22"/><path d="M147 148h6"/></g>` : "";
+  const st = o.stache ? `<path d="M126 176q24-14 48 0q-10 10-24 6q-14 4-24-6z" fill="${hair}"/>` : "";
+  return `<svg viewBox="0 0 300 440"><g class="all"><g class="sway">
+  <ellipse cx="150" cy="428" rx="96" ry="11" fill="rgba(0,0,0,.28)"/>
+  <rect x="112" y="350" width="32" height="66" rx="15" fill="#12304d"/><rect x="156" y="350" width="32" height="66" rx="15" fill="#12304d"/>
+  <ellipse cx="124" cy="417" rx="25" ry="12" fill="#EAF4F6"/><ellipse cx="178" cy="417" rx="25" ry="12" fill="#EAF4F6"/>
+  <g class="aB"><path d="M95 252L90 300" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><g class="fB"><path d="M90 300L88 338" stroke="${dark}" stroke-width="28" stroke-linecap="round"/><circle cx="88" cy="348" r="16" fill="${skin}"/></g></g>
+  <g class="bd"><rect x="138" y="212" width="24" height="24" fill="${skin}"/>
+  <rect x="82" y="226" width="136" height="142" rx="48" fill="${shirt}"/>
+  <path d="M112 320h76v24a14 14 0 0 1-14 14h-48a14 14 0 0 1-14-14z" fill="${dark}" opacity=".45"/>
+  <path d="M140 236v34M160 236v34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></g>
+  <g class="hd"><g class="hdt">${back}
+    <circle cx="76" cy="156" r="15" fill="${skin}"/><circle cx="224" cy="156" r="15" fill="${skin}"/>
+    <circle cx="150" cy="150" r="76" fill="${skin}"/>
+    <circle class="fl2" cx="150" cy="160" r="70" fill="#ff3b2f"/>
+    ${front}
+    <g class="eyes"><ellipse cx="125" cy="148" rx="14" ry="15" fill="#fff"/><ellipse cx="175" cy="148" rx="14" ry="15" fill="#fff"/>
+      <g class="pu"><circle cx="130" cy="150" r="8" fill="#0A2E4F"/><circle cx="180" cy="150" r="8" fill="#0A2E4F"/><circle cx="133" cy="147" r="2.6" fill="#fff"/><circle cx="183" cy="147" r="2.6" fill="#fff"/></g></g>
+    ${gl}
+    <g class="br" stroke="${hair === "#1b1410" || hair === "#101010" || hair === "#2b1d33" ? "#1b1410" : hair}" stroke-width="7" stroke-linecap="round"><path class="l" d="M110 120l28-5"/><path class="r" d="M162 115l28 5"/></g>
+    <circle cx="106" cy="177" r="11" fill="#FF6B5B" opacity=".22"/><circle cx="194" cy="177" r="11" fill="#FF6B5B" opacity=".22"/>
+    <path class="ms" d="M132 181q18 16 36 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path class="mf" d="M134 195q16-13 32 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path class="mfl" d="M136 188h28" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path class="mt" d="M134 189q16 8 32-7" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse class="mO" cx="150" cy="190" rx="9" ry="12" fill="#4a1712"/>
+    <g class="mg"><path d="M124 176h52q-3 30-26 30t-26-30z" fill="#4a1712"/><path d="M136 196q14-9 28 0q-14 10-28 0z" fill="#e46a6a"/></g>
+    <g class="mo"><ellipse cx="150" cy="188" rx="18" ry="14" fill="#4a1712"/><ellipse cx="150" cy="196" rx="10" ry="5" fill="#e46a6a"/></g>
+    ${st}
+    <path class="tr" d="M120 170q-8 16 0 24q8-8 0-24z" fill="#7fd3da"/><path class="sw" d="M216 112q-9 16 0 24q9-8 0-24z" fill="#9fe3ee"/>
+    <g class="wv" stroke="#7fd3da" stroke-width="5" fill="none" stroke-linecap="round"><path d="M244 140q8 16 0 32"/><path d="M258 130q14 26 0 52"/></g>
+  </g></g>
+  <g class="aF"><path d="M205 252L210 300" stroke="${dark}" stroke-width="30" stroke-linecap="round"/><g class="fF"><path d="M210 300L212 338" stroke="${dark}" stroke-width="28" stroke-linecap="round"/><circle cx="212" cy="348" r="16" fill="${skin}"/></g></g>
+  </g></g></svg>`;
+}
+window.KIDSVG = { K: kdSVG(KDSPEC.K), M: kdSVG(KDSPEC.M), R: kdSVG(KDSPEC.R), V: kdSVG(KDSPEC.V), D: kdSVG(KDSPEC.D), O: kdSVG(KDSPEC.O) };
+
+const KDS = []; const KDM = { x: innerWidth / 2, y: innerHeight / 2 };
+addEventListener("pointermove", (e) => { KDM.x = e.clientX; KDM.y = e.clientY; }, { passive: true });
+const clamp1 = (v) => Math.max(-1, Math.min(1, v));
+function kdAim(k) {
+  if (!k.el.isConnected || !k.live()) return;
+  const r = k.el.getBoundingClientRect(); if (!r.width) return;
+  let tx, ty, f = k.focus, now = performance.now();
+  if (k.glance && now < k.glance.until) { tx = r.left + r.width / 2 + k.glance.dx * r.width; ty = r.top + r.height * 0.3 + k.glance.dy * r.width; }
+  else if (f === "cursor" || f === undefined) { tx = KDM.x; ty = KDM.y; }
+  else if (f) { const fr = (f.el || f).getBoundingClientRect(); tx = fr.left + fr.width / 2; ty = fr.top + fr.height * 0.3; }
+  else { tx = r.left + r.width / 2; ty = r.top + r.height * 0.3; }
+  const hx = r.left + r.width / 2, hy = r.top + r.height * 0.34, sc = r.width / 300;
+  k.tx = clamp1((tx - hx) / (520 * sc)); k.ty = clamp1((ty - hy) / (360 * sc));
+}
+function kdApply(k, instant) {
+  const sx = k.flip ? -1 : 1;
+  k.cx += (k.tx - k.cx) * (instant ? 1 : 0.13); k.cy += (k.ty - k.cy) * (instant ? 1 : 0.13);
+  k.pu.style.transform = `translate(${(sx * k.cx * 7).toFixed(2)}px,${(k.cy * 5).toFixed(2)}px)`;
+  k.hdt.style.transform = `rotate(${(sx * k.cx * 5).toFixed(2)}deg) translate(${(sx * k.cx * 4).toFixed(2)}px,${(k.cy * 2).toFixed(2)}px)`;
+}
+let kdRaf = 0;
+function kdLoop() {
+  const now = performance.now();
+  KDS.forEach((k) => {
+    if (!k.el.isConnected || !k.live()) return;
+    if (now > k.nextIdle && !k.el.classList.contains("talk")) {
+      k.nextIdle = now + rnd(2600, 6500);
+      const c = Math.random();
+      if (c < 0.4) { k.glance = { dx: rnd(-1.6, 1.6), dy: rnd(-0.3, 0.6), until: now + rnd(500, 1100) }; }
+      else if (c < 0.7) { k.el.classList.add("shift"); setTimeout(() => k.el.classList.remove("shift"), 1900); }
+      else { k.el.classList.remove("blink"); void k.el.offsetWidth; k.el.classList.add("blink"); }
+    }
+    kdAim(k); kdApply(k, false);
+  });
+  kdRaf = requestAnimationFrame(kdLoop);
+}
+function mkKid(host, spec, o = {}) {
+  host.classList.add("kd"); if (o.flip) host.classList.add("fl");
+  host.insertAdjacentHTML("afterbegin", kdSVG(spec));
+  const k = {
+    el: host, flip: !!o.flip, focus: o.focus === undefined ? "cursor" : o.focus, cx: 0, cy: 0, tx: 0, ty: 0, emoN: "", glance: null, nextIdle: performance.now() + rnd(1500, 5000),
+    pu: host.querySelector(".pu"), hdt: host.querySelector(".hdt"),
+    live: o.live || (() => { const s = host.closest(".slide"); return !s || s.classList.contains("active"); }),
+    emo(e) { host.className = host.className.replace(/\be-\w+\b/g, "").trim(); if (e) host.classList.add("e-" + e); k.emoN = e || ""; return k; },
+    talk(on) { host.classList.toggle("talk", !!on); return k; },
+    g(n, ms = 1400) { host.classList.remove("g-" + n); void host.offsetWidth; host.classList.add("g-" + n); if (ms) setTimeout(() => host.classList.remove("g-" + n), ms); return k; },
+    gOff(n) { host.classList.remove("g-" + n); return k; },
+    clearG() { host.className = host.className.replace(/\bg-\w+\b/g, "").replace(/\bwalk\b/g, "").trim(); return k; },
+    look(t) { k.focus = t; if (RM) { kdAim(k); kdApply(k, true); } return k; },
+    blinkNow() { host.classList.remove("blink"); void host.offsetWidth; host.classList.add("blink"); return k; }
+  };
+  KDS.push(k);
+  if (!kdRaf && !RM) kdRaf = requestAnimationFrame(kdLoop);
+  return k;
+}
+
+/* ===== act-it-out scenes: audience picks, characters play it, scene branches ===== */
+const KDCANCEL = { cancel: 1 };
+function hookMerge(id, o) {
+  const old = H[id] || {}; const n = Object.assign({}, old, o);
+  ["enter", "leave", "step"].forEach((f) => { if (old[f] && o[f]) n[f] = (...a) => { old[f](...a); o[f](...a); }; });
+  ["next", "prev"].forEach((f) => { if (old[f] && o[f]) n[f] = (...a) => old[f](...a) || o[f](...a); });
+  H[id] = n;
+}
+function addNote(id, t) { if (typeof NOTES !== "object") return; const n = NOTES[id] || "", i = n.indexOf("\n\n— — —"); NOTES[id] = i < 0 ? n + "\n\n" + t : n.slice(0, i) + "\n\n" + t + n.slice(i); }
+function mkPlay(cfg) {
+  const sl = byId[cfg.slide]; if (!sl) return null;
+  const SW = 1740, SH = 540, SX = 90, SY = 244, SCL = cfg.s || 0.8;
+  const P = document.createElement("div"); P.className = "kp"; P.setAttribute("data-nodrag", ""); P.id = "kp-" + cfg.slide;
+  P.innerHTML = `<div class="kicker kp-k">${cfg.kicker}</div><h3 class="kp-q">${cfg.q}</h3><button class="kp-x" aria-label="Close">✕ CLOSE</button>
+  <div class="kp-stage"><div class="kp-props"></div><div class="kp-bubs"></div><div class="kp-cap"></div></div>
+  <div class="kp-ch">${cfg.choices.map((c, i) => `<button data-i="${i}"><i>${i + 1}</i><b>${c.t}</b><span>${c.d || ""}</span></button>`).join("")}</div>
+  <div class="kp-foot"><button class="kp-re">↺ ${cfg.toggle ? "START OVER" : "TRY ANOTHER CHOICE"}</button><span class="kp-hint"></span></div>`;
+  sl.el.appendChild(P);
+  const stg = $(".kp-stage", P), props = $(".kp-props", P), bubs = $(".kp-bubs", P), cap = $(".kp-cap", P), chs = $(".kp-ch", P), hint = $(".kp-hint", P), re = $(".kp-re", P);
+  let tok = 0, timers = [], tried = new Set(), busy = false, introDone = false, curPick = -1;
+  const S = { k: {}, W: SW, H: SH, again: false, props, stage: stg, tried };
+  const pos0 = {};
+  cfg.cast.forEach((c) => {
+    const h = document.createElement("div"); h.style.transform = `scale(${c.s || SCL})`; h.style.zIndex = 2 + (c.z || 0); stg.insertBefore(h, props);
+    const k = mkKid(h, KDSPEC[c.who], { flip: !!c.flip, focus: null, live: () => P.classList.contains("open") }); k.sc = c.s || SCL; k.bc = c.bc || "#18A0AE";
+    k.setX = (x, ms) => { h.style.transition = ms ? `left ${ms}ms cubic-bezier(.4,0,.2,1)` : "none"; h.style.left = (x - 150 * k.sc) + "px"; k.x = x; };
+    h.style.top = (SH - 428 * k.sc - 86) + "px"; k.setX(c.x); pos0[c.id] = c.x; k.hide = (v) => { h.style.opacity = v ? 0 : 1; h.style.transition += (h.style.transition ? "," : "") + "opacity .5s"; };
+    if (c.hidden) h.style.opacity = 0;
+    S.k[c.id] = k; k.id = c.id; k.c = c;
+  });
+  const ids = Object.keys(S.k);
+  S.w = (ms) => new Promise((res, rej) => { const t = tok; const id = setTimeout(() => (t === tok ? res() : rej(KDCANCEL)), ms); timers.push(id); });
+  S.chk = () => { if (!P.classList.contains("open")) throw KDCANCEL; };
+  S.clearB = (fast) => $$(".kdb", bubs).forEach((b) => { if (fast) b.remove(); else { b.classList.add("out"); setTimeout(() => b.remove(), 320); } });
+  S.say = async (id, text, o = {}) => {
+    const k = S.k[id]; if (!o.keep) S.clearB(true);
+    const b = document.createElement("div"); b.className = "kdb" + (o.sh ? " sh" : ""); b.textContent = text; b.style.setProperty("--bc", k.bc); bubs.appendChild(b);
+    const kw = k.x, w = b.offsetWidth, left = Math.max(10, Math.min(SW - w - 10, kw - w / 2 + (k.flip ? -10 : 10))), tail = Math.max(24, Math.min(w - 50, kw - left - 14));
+    b.style.left = left + "px"; b.style.bottom = (SH - (parseFloat(k.el.style.top) + 52 * k.sc)) + "px"; b.style.setProperty("--tx", tail + "px"); b.style.setProperty("--ox", (tail + 15) + "px");
+    if (o.sh) b.style.setProperty("--r", (k.flip ? 3 : -3) + "deg");
+    SFX.pop();
+    const set = [];
+    ids.forEach((j) => { if (j === id) return; const kj = S.k[j]; kj.look(k); if (o.react && o.react[j] !== undefined) kj.emo(o.react[j]); else if (o.listen !== false && !kj.emoN && kj.el.style.opacity !== "0") { kj.emo("listen"); set.push(kj); } });
+    k.look(o.to ? S.k[o.to] : null); if (o.emo !== undefined) k.emo(o.emo); k.talk(true); if (o.g) k.g(o.g, 1200);
+    await S.w(o.ms || 900 + text.length * 48);
+    k.talk(false); set.forEach((kj) => kj.emoN === "listen" && kj.emo(""));
+    if (!o.keep && !o.hold) S.clearB();
+  };
+  S.cap = (html, cls) => { cap.className = "kp-cap" + (cls ? " " + cls : ""); if (!html) { cap.classList.remove("on"); return; } cap.innerHTML = html; void cap.offsetWidth; cap.classList.add("on"); };
+  S.prop = (html, css, cls) => { const d = document.createElement("div"); d.className = "kdp " + (cls || "pop"); d.style.cssText = css || ""; d.innerHTML = html; props.appendChild(d); return d; };
+  S.xy = (x, y) => ({ x: SX + x, y: SY + y });
+  S.sp = (x, y, n = 18, cols) => { const p = S.xy(x, y); sparkle(p.x, p.y, n, cols); };
+  S.conf = (x, y, n = 110) => { const p = S.xy(x, y); confettiAt(p.x, p.y, n); };
+  S.shake = (el) => shake(el || stg, 8, 380);
+  S.count = (el, a, b, ms) => { if (RM) { el.textContent = b; return; } const t0 = performance.now(); const f = (n) => { const q = Math.min(1, (n - t0) / ms); el.textContent = (a + (b - a) * (1 - Math.pow(1 - q, 3))).toFixed(1); if (q < 1 && P.classList.contains("open")) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  S.end = (kind, html, o = {}) => {
+    stg.classList.remove("good", "bad", "meh"); stg.classList.add(kind);
+    S.cap("<b>" + ({ good: "NICE: ", bad: "OUCH: ", meh: "HMM: " }[kind]) + "</b>" + html, kind);
+    if (kind === "good") { SFX.right(); S.conf(o.x || SW / 2, 120); } else if (kind === "bad") { SFX.wrong(); S.shake(); } else SFX.ding();
+    if (curPick >= 0) { tried.add(curPick); $$(".kp-ch button", P)[curPick].classList.add("done"); }
+    re.classList.add("pulse"); finishHint();
+  };
+  function finishHint() {
+    const n = cfg.choices.length;
+    hint.textContent = tried.size >= n ? "You tried every choice. Which one worked best, and why?" : "Tap another choice, or ↺ to reset. (Clicker: next = next untried choice)";
+  }
+  function resetScene() {
+    tok++; timers.forEach(clearTimeout); timers = []; stg.classList.remove("good", "bad", "meh"); S.clearB(true); props.innerHTML = ""; S.cap("");
+    ids.forEach((j) => { const k = S.k[j]; k.clearG(); k.emo(""); k.talk(false); k.look(null); k.setX(pos0[j]); k.el.classList.remove("shift"); k.el.style.opacity = k.c.hidden ? 0 : 1; });
+    re.classList.remove("pulse");
+    if (cfg.onReset) cfg.onReset(S);
+    if (cfg.setup) cfg.setup(S);
+  }
+  async function runSeq(fn, arg) { const t = tok; try { await fn(S, arg); } catch (e) { if (e !== KDCANCEL) console.error(e); } return t; }
+  async function begin() {
+    resetScene(); chs.classList.remove("live"); $$(".kp-ch button", P).forEach((b) => b.classList.remove("on")); curPick = -1; hint.textContent = "Watch the scene…";
+    await runSeq(cfg.intro);
+    if (!P.classList.contains("open")) return; introDone = true; chs.classList.add("live"); hint.textContent = cfg.hint || "Class decision: tap what the character should do.";
+    if (S.again) finishHint();
+  }
+  async function pick(i) {
+    if (!introDone && !cfg.toggle) return;
+    const btn = $$(".kp-ch button", P)[i];
+    if (cfg.toggle) { btn.classList.toggle("on"); await runSeq(cfg.choices[i].run, btn); if (cfg.after) cfg.after(S); return; }
+    resetScene(); S.again = true; $$(".kp-ch button", P).forEach((b) => b.classList.remove("on")); btn.classList.add("on"); curPick = i; hint.textContent = "Playing choice " + (i + 1) + "…";
+    await runSeq(cfg.choices[i].run);
+  }
+  $$(".kp-ch button", P).forEach((b, i) => b.addEventListener("click", (e) => { e.stopPropagation(); pick(i); }));
+  re.addEventListener("click", (e) => { e.stopPropagation(); S.again = true; SFX.whoosh(); if (cfg.toggle && cfg.onReset) { resetScene(); $$(".kp-ch button", P).forEach((b) => b.classList.remove("on")); return; } begin(); });
+  $(".kp-x", P).addEventListener("click", (e) => { e.stopPropagation(); close(); });
+  P.addEventListener("click", (e) => e.stopPropagation());
+  function open() {
+    if (P.classList.contains("open")) return; P.classList.add("open"); void P.offsetWidth; P.classList.add("in"); SFX.whoosh();
+    S.again = false; introDone = false; tried.clear(); $$(".kp-ch button", P).forEach((b) => b.classList.remove("done"));
+    if (cfg.toggle) { resetScene(); chs.classList.add("live"); hint.textContent = cfg.hint; runSeq(cfg.intro); } else begin();
+  }
+  function close() { if (!P.classList.contains("open")) return; tok++; timers.forEach(clearTimeout); timers = []; if (cfg.onReset) cfg.onReset(S); P.classList.remove("in"); setTimeout(() => { if (!P.classList.contains("in")) P.classList.remove("open"); }, 360); }
+  const bt = document.createElement("button"); bt.className = "kp-open"; bt.style.cssText = cfg.btn; bt.innerHTML = `<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>${cfg.btnLabel || "Act it out"}`; sl.el.appendChild(bt);
+  bt.addEventListener("click", (e) => { e.stopPropagation(); open(); });
+  if (cfg.nogate) sl.el.setAttribute("data-no-gate", "");
+  const isOpen = () => P.classList.contains("in");
+  const nextUntried = () => { const n = cfg.choices.length; for (let j = 0; j < n; j++) if (!tried.has(j)) return j; return -1; };
+  hookMerge(cfg.slide, {
+    leave() { close(); },
+    next() { if (!isOpen()) return false; if (!introDone && !cfg.toggle) return true; if (cfg.toggle) { const off = $$(".kp-ch button", P).findIndex((b) => !b.classList.contains("on")); if (off >= 0) pick(off); else close(); return true; } const j = nextUntried(); if (j >= 0) pick(j); else close(); return true; },
+    prev() { if (!isOpen()) return false; close(); return true; },
+    key(k) { if (!isOpen()) return; if (/^[1-9]$/.test(k) && +k <= cfg.choices.length) pick(+k - 1); else if (k === "r" || k === "R") re.click(); }
+  });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { e.stopImmediatePropagation(); close(); } }, true);
+  return { open, close, S };
+}
+
+/* ---------- scene content ---------- */
+const BTN = (l, t) => `left:${l}px;top:${t}px`;
+const emo = (S, o) => Object.keys(o).forEach((j) => S.k[j].emo(o[j]));
+
+/* 9 · NOT YOUR WAY. NOT MY WAY. A BETTER WAY. */
+mkPlay({
+  slide: "betterway", nogate: 1, kicker: "Act it out · Kai and Milo", q: "One class poster. Kai wants a <span>robot</span>. Milo wants a <span>dragon</span>. What should they do?", btn: BTN(1260, 930), btnLabel: "Act it out",
+  cast: [{ id: "k", who: "K", x: 470, bc: "#18A0AE" }, { id: "m", who: "M", x: 1270, flip: 1, bc: "#FF6B5B" }],
+  hint: "Class decision: pick what Kai and Milo do. Then try another and compare the endings.",
+  setup: (S) => {
+    S.prop(`<div style="width:340px;height:230px;border-radius:14px;background:#fff;border:6px solid #F1DFC0;box-shadow:0 14px 30px rgba(0,0,0,.4);display:grid;place-items:center;font:800 24px Arial;color:#8aa">CLASS POSTER</div>`, "left:700px;top:150px");
+  },
+  intro: async (S) => {
+    S.k.k.look(S.k.m); S.k.m.look(S.k.k);
+    S.cap("Two good ideas. One poster board.");
+    if (!S.again) { await S.say("k", "Let's draw a ROBOT!", { emo: "happy", g: "point" }); await S.say("m", "No way. A DRAGON!", { emo: "mad", sh: 1, react: { k: "shock" } }); }
+    else { S.k.k.emo("mad"); S.k.m.emo("mad"); await S.w(400); }
+    S.k.k.emo("mad"); S.k.m.emo("mad"); S.cap("What should they do?");
+  },
+  choices: [
+    { t: "Kai's way", d: "Draw the robot", run: async (S) => {
+      S.prop(`<div style="font-size:150px;line-height:1">🤖</div>`, "left:790px;top:170px"); S.k.k.emo("proud"); S.sp(870, 250, 14);
+      await S.say("k", "Robot it is!", { emo: "proud", react: { m: "sad" } }); S.k.m.g("sulk", 0); S.k.m.emo("sad");
+      await S.say("m", "My dragon idea is just… gone.", { emo: "sad", ms: 1800 });
+      S.end("bad", "<b>My way.</b> One idea wins, one person is left out. Not synergy."); } },
+    { t: "Milo's way", d: "Draw the dragon", run: async (S) => {
+      S.prop(`<div style="font-size:150px;line-height:1">🐉</div>`, "left:790px;top:170px"); S.k.m.emo("proud"); S.sp(870, 250, 14);
+      await S.say("m", "Dragon time!", { emo: "proud", react: { k: "sad" } }); S.k.k.g("sulk", 0); S.k.k.emo("sad");
+      await S.say("k", "Nobody even asked about my robot.", { emo: "sad", ms: 1800 });
+      S.end("bad", "<b>Your way.</b> The other person's idea disappears. Not synergy."); } },
+    { t: "Split the board", d: "Half a robot, half a dragon", run: async (S) => {
+      S.prop(`<div style="font-size:90px;line-height:1;display:flex;gap:30px">🤖<i style="width:4px;background:#F1DFC0;height:100px"></i>🐉</div>`, "left:735px;top:200px");
+      await S.say("k", "Fine. Half each.", { emo: "shrug" }); await S.say("m", "Okay… half each.", { emo: "shrug" });
+      S.end("meh", "<b>Compromise.</b> Both gave something up, and nothing new was made. Not synergy."); } },
+    { t: "A better way", d: "Listen first, then build together", run: async (S) => {
+      S.k.k.g("lean", 3500); await S.say("k", "Wait. Why a dragon?", { emo: "listen", react: { m: "" } });
+      await S.say("m", "Dragons guard treasure. They look SO cool!", { emo: "happy", react: { k: "listen" } });
+      await S.say("k", "A guard! Our robot could guard the class!", { emo: "happy", g: "idea" });
+      await S.say("m", "A ROBO-DRAGON! And it breathes light!", { emo: "happy", sh: 1 });
+      S.prop(`<div style="font-size:170px;line-height:1">🐲</div><div style="position:absolute;left:-20px;top:20px;font-size:80px">⚙️</div><div style="position:absolute;right:-30px;top:10px;font-size:70px">✨</div>`, "left:770px;top:150px"); S.sp(870, 250, 30);
+      S.k.k.emo("happy"); S.k.m.emo("happy"); S.k.k.g("cheer", 2500); S.k.m.g("cheer", 2500);
+      await S.w(1400);
+      S.end("good", "<b>A better way.</b> Listen first, then build on each other. Something neither had alone: 1 + 1 = 3."); } }
+  ]
+});
+
+/* 16 · WHOSE IDEA WAS IT? */
+mkPlay({
+  slide: "bookq", nogate: 1, kicker: "Act it out · Book pass", q: "Kai has an idea for the book pass. What does <span>Milo</span> do with it?", btn: BTN(780, 920), btnLabel: "Act it out",
+  cast: [{ id: "k", who: "K", x: 470, bc: "#18A0AE" }, { id: "m", who: "M", x: 1270, flip: 1, bc: "#FF6B5B" }],
+  hint: "Class decision: how does Milo respond to Kai's idea?",
+  setup: (S) => {
+    const t = S.prop(`<div style="font:400 120px/1 Bebas,Impact,sans-serif;color:#fff;text-align:center"><span id="kdt">6.2</span><small style="font-size:40px">s</small></div><div style="font:800 18px Arial;letter-spacing:.2em;color:#F1DFC0;text-align:center">TEAM TIME · TARGET: 1 SECOND</div>`, "left:720px;top:40px;width:300px"); S.tm = $("#kdt", t);
+    S.prop(`<div style="font-size:80px">💡</div>`, "left:380px;top:20px", "pop float");
+  },
+  intro: async (S) => {
+    S.k.k.look(S.k.m); S.k.m.look(S.k.k);
+    S.cap("The team needs to pass the book to everyone in ONE second.");
+    await S.say("k", "Idea! We line up in the order we pass in.", { emo: "happy", g: "idea", ms: 2300 });
+    S.cap("What does Milo do with Kai's idea?");
+  },
+  choices: [
+    { t: "“That won't work.”", d: "Shoot the idea down", run: async (S) => {
+      await S.say("m", "That won't work.", { emo: "mad", react: { k: "sad" }, g: "no" });
+      S.k.k.emo("sad"); $$(".kdp.float", S.props).forEach((b) => (b.style.opacity = 0.15)); await S.say("k", "…Never mind.", { emo: "sad", ms: 1300 });
+      S.end("bad", "<b>Criticism shuts ideas down.</b> Nobody builds on it, so the time never improves."); } },
+    { t: "“Yes, and…”", d: "Piggyback on it", run: async (S) => {
+      await S.say("m", "Yes, and what if we stand closer together?", { emo: "happy", react: { k: "happy" }, ms: 2200 });
+      S.prop(`<div style="font-size:80px">💡</div>`, "left:1230px;top:20px", "pop float"); S.sp(1270, 80, 12);
+      await S.say("k", "And what if we all stack our hands and the book drops through?!", { emo: "happy", g: "idea", ms: 2800 });
+      S.prop(`<div style="font-size:80px">💡</div>`, "left:560px;top:20px", "pop float"); S.sp(600, 80, 12);
+      S.count(S.tm, 6.2, 0.9, 1400); await S.w(1500); S.k.k.g("cheer", 2500); S.k.m.g("cheer", 2500); S.k.k.emo("happy"); S.k.m.emo("happy");
+      S.end("good", "<b>Brainstorm + piggyback = synergy.</b> Whose idea was it? Everybody's."); } },
+    { t: "Say nothing", d: "Stare off and do your own thing", run: async (S) => {
+      S.k.m.look(null); S.k.m.emo("shrug"); await S.w(1200); S.k.k.look(null);
+      await S.say("k", "Okay… I'll just do it myself.", { emo: "sad", ms: 1800 }); S.count(S.tm, 6.2, 5.8, 1200); await S.w(1500);
+      S.end("meh", "<b>Working alone.</b> Nobody built on the idea, so it barely improved. Not synergy."); } }
+  ]
+});
+
+/* 17 · SHUN, TOLERATE, CELEBRATE */
+mkPlay({
+  slide: "diversity", kicker: "Act it out · The new kid", q: "Milo just moved here from Ghana. How does <span>Kai</span> respond?", btn: BTN(1380, 118), btnLabel: "Act it out",
+  cast: [{ id: "k", who: "K", x: 470, bc: "#18A0AE" }, { id: "m", who: "M", x: 1270, flip: 1, bc: "#FF6B5B" }],
+  hint: "Class decision: shun, tolerate, or celebrate?",
+  intro: async (S) => {
+    S.k.k.look(S.k.m); S.k.m.look(S.k.k); S.cap("First day at a new school.");
+    S.k.m.g("wave", 2000); await S.say("m", "Hi, I'm Milo. I just moved here from Ghana.", { emo: "happy", ms: 2400 });
+    S.k.m.emo(""); S.cap("How does Kai respond?");
+  },
+  choices: [
+    { t: "Shun", d: "“I don't sit with people like you.”", run: async (S) => {
+      S.k.k.g("away", 0); await S.say("k", "I don't sit with people like you.", { emo: "mad", react: { m: "sad" }, ms: 2200 }); S.k.m.g("sulk", 0);
+      S.end("bad", "<b>Shun.</b> Afraid of differences: “my way is the only way.” Milo loses, and so does Kai."); } },
+    { t: "Tolerate", d: "“Whatever, stay out of my way.”", run: async (S) => {
+      S.k.k.g("cross", 0); await S.say("k", "Whatever, as long as you stay out of my way.", { emo: "shrug", react: { m: "shrug" }, ms: 2400 }); S.k.m.setX(1500, 1400); S.k.k.setX(380, 1400);
+      await S.w(1400);
+      S.end("meh", "<b>Tolerate.</b> No harm done, but nobody learns anything. Differences stay hurdles."); } },
+    { t: "Celebrate", d: "“Teach me how to say hi!”", run: async (S) => {
+      S.k.k.g("lean", 6000); await S.say("k", "From Ghana? Teach me how to say hi!", { emo: "happy", react: { m: "happy" }, ms: 2300 });
+      await S.say("m", "In Twi we say “Maakye” for good morning!", { emo: "happy", ms: 2400 }); await S.say("k", "Maa-kye! Say it again!", { emo: "happy", g: "cheer", ms: 1800 });
+      S.k.m.g("cheer", 2200); S.sp(870, 260, 26);
+      S.end("good", "<b>Celebrate.</b> Differences become an advantage: Kai just learned something new. Valuing it doesn't mean agreeing."); } }
+  ]
+});
+
+/* 19 · FIND YOUR OTHER HALF */
+(() => {
+  const piece = (side, col) => `<svg width="170" height="200" viewBox="0 0 170 200"><defs><linearGradient id="pg${side}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${col[0]}"/><stop offset="1" stop-color="${col[1]}"/></linearGradient></defs>${side === "L" ? `<path d="M6 6h140v70a20 20 0 1 1 0 48v70H6z" fill="url(#pgL)" stroke="#fff" stroke-width="5"/><circle cx="60" cy="70" r="26" fill="#FFE7A8"/>` : `<path d="M24 6h140v188H24v-70a20 20 0 1 0 0-48z" fill="url(#pgR)" stroke="#fff" stroke-width="5"/><path d="M40 190l40-70 30 40 24-30 30 60z" fill="rgba(10,46,79,.6)"/>`}</svg>`;
+  const wrong = `<svg width="170" height="200" viewBox="0 0 170 200"><path d="M24 6h140v188H24z" fill="#8895a0" stroke="#fff" stroke-width="5"/><text x="95" y="120" text-anchor="middle" font-size="70" fill="#fff">?</text></svg>`;
+  mkPlay({
+    slide: "otherhalf", kicker: "Act it out · Speed networking", q: "Kai holds <span>half</span> of a picture. Where is the other half? What does Kai do?", btn: BTN(1380, 118), btnLabel: "Act it out",
+    cast: [{ id: "k", who: "K", x: 330, bc: "#18A0AE" }, { id: "r", who: "R", x: 870, bc: "#7a5af8" }, { id: "m", who: "M", x: 1410, flip: 1, bc: "#FF6B5B" }],
+    hint: "Class decision: how does Kai find the other half?",
+    setup: (S) => {
+      S.prop(piece("L", ["#6fd0e0", "#18A0AE"]), "left:430px;top:130px", "kdp"); S.prop(piece("R", ["#ffb08a", "#FF6B5B"]), "left:1170px;top:130px", "kdp"); S.prop(wrong, "left:770px;top:130px;opacity:.9", "kdp");
+    },
+    intro: async (S) => {
+      S.k.k.look(S.k.r); S.k.r.look(S.k.k); S.k.m.look(S.k.k);
+      S.cap("Everyone has half a picture. Find the person with your other half.");
+      await S.say("k", "Whose half matches mine?", { emo: "think", ms: 1700 }); S.cap("What does Kai do?");
+    },
+    choices: [
+      { t: "Wait", d: "Stay put until someone comes over", run: async (S) => {
+        S.k.k.emo("think"); S.cap("…"); await S.w(1500); S.k.k.emo("sad"); await S.say("k", "…Is anyone coming?", { emo: "sad", ms: 1500 }); S.k.m.emo("sad");
+        await S.say("m", "…Is anyone coming?", { emo: "sad", ms: 1500 });
+        S.end("meh", "<b>Nobody moved.</b> Synergy starts when someone reaches out first."); } },
+      { t: "Best friend only", d: "Stick with the friend you know", run: async (S) => {
+        S.k.k.setX(650, 1200); await S.w(1300); S.k.r.emo("happy"); await S.say("r", "Hey Kai! Let's team up!", { emo: "happy" });
+        S.prop(`<div style="font:800 60px Arial;color:#ff6b5b">✗</div>`, "left:620px;top:40px"); S.k.k.emo("shrug"); S.shake();
+        await S.say("k", "Hm, your piece doesn't fit mine.", { emo: "shrug", ms: 1800 }); S.k.m.emo("sad");
+        S.end("meh", "<b>Cliques</b> keep us with the same people. Your other half is often someone you haven't met."); } },
+      { t: "Go find them", d: "Walk over, share name · hobby · fun fact", run: async (S) => {
+        S.k.k.emo("happy"); S.k.r.setX(560, 1200); S.k.m.setX(1480, 1200); S.k.k.setX(1000, 1500); S.k.k.el.classList.add("walk"); await S.w(1600);
+        await S.say("k", "Hi! I'm Kai. I love drawing. Fun fact: I can juggle!", { emo: "happy", react: { m: "happy" }, ms: 2800 });
+        await S.say("m", "I'm Milo! I love drawing too. Fun fact: I play drums!", { emo: "happy", ms: 2800 });
+        const ps = $$(".kdp", S.props); if (ps[0]) { ps[0].style.scale = ".8"; ps[0].style.left = "1085px"; ps[0].style.top = "210px"; } if (ps[1]) { ps[1].style.scale = ".8"; ps[1].style.left = "1205px"; ps[1].style.top = "210px"; } ps[2] && (ps[2].style.opacity = 0);
+        await S.w(900); S.sp(1230, 300, 30); SFX.ding(); S.k.k.g("cheer", 2200); S.k.m.g("cheer", 2200);
+        await S.say("k", "We both want to design a class mural!", { emo: "happy", g: "idea", ms: 2200 });
+        S.end("good", "<b>Name · hobby · fun fact → something in common → a goal you share.</b> Different pieces, one picture."); } }
+    ]
+  });
+})();
+
+/* 21 · ROADBLOCKS */
+mkPlay({
+  slide: "roadblocks", nogate: 1, kicker: "Act it out · Stick up for diversity", q: "Rae makes fun of Milo's lunch. What does <span>Kai</span> do?", btn: BTN(1380, 118), btnLabel: "Act it out",
+  cast: [{ id: "k", who: "K", x: 520, bc: "#18A0AE" }, { id: "m", who: "M", x: 1010, flip: 1, bc: "#FF6B5B" }, { id: "r", who: "R", x: 1440, flip: 1, bc: "#7a5af8" }],
+  hint: "Class decision: what does Kai do?",
+  setup: (S) => { S.prop(`<div style="font-size:70px">🍲</div>`, "left:930px;top:260px"); },
+  intro: async (S) => {
+    S.k.k.look(S.k.m); S.k.m.look(S.k.r); S.k.r.look(S.k.m);
+    S.cap("Lunchtime. Milo opens his lunchbox.");
+    await S.say("r", "Ew, what is THAT? Weird lunch!", { emo: "mad", react: { m: "sad" }, ms: 2200 }); S.k.m.emo("sad"); S.cap("What does Kai do?");
+  },
+  choices: [
+    { t: "Say nothing", d: "Look away and stay quiet", run: async (S) => {
+      S.k.k.look(null); S.k.k.emo("shrug"); S.k.r.emo("happy"); await S.w(1400); S.k.m.g("sulk", 0);
+      await S.say("m", "(Milo closes the lunchbox.)", { emo: "sad", ms: 1800, sh: 0 });
+      S.end("bad", "<b>Silence</b> leaves Milo alone and lets prejudice grow. It is learned, so it can be unlearned."); } },
+    { t: "Laugh along", d: "Join in so you fit in", run: async (S) => {
+      await S.say("k", "Ha ha!", { emo: "happy", sh: 1, ms: 1200, react: { m: "sad" } }); S.k.r.emo("happy"); S.k.r.g("cheer", 1500); S.k.m.g("sulk", 0);
+      await S.say("m", "…", { emo: "sad", ms: 1400 });
+      S.end("bad", "<b>Joining in</b> hurts a real person, and it spreads the label to more people."); } },
+    { t: "Speak up", d: "Ask, learn, open the circle", run: async (S) => {
+      S.k.k.g("lean", 7000); S.k.k.setX(660, 1000); await S.say("k", "Hey, that smells great. What is it, Milo?", { emo: "happy", react: { m: "happy", r: "shock" }, ms: 2500 });
+      await S.say("m", "Jollof rice! My mom makes it.", { emo: "happy", ms: 1900 });
+      await S.say("r", "…Sorry, Milo. Can I try some too?", { emo: "happy", react: { k: "happy" }, ms: 2300 });
+      S.k.k.g("cheer", 2200); S.k.m.g("cheer", 2200); S.sp(1010, 260, 28);
+      $$(".rblock", byId.roadblocks.el).forEach((b) => b.classList.add("fix"));
+      S.end("good", "<b>FIX: speak up.</b> Ask, learn, open the circle. One voice can change a whole table."); } }
+  ]
+});
+
+/* 24 · THE HIGH WAY ACTION PLAN */
+mkPlay({
+  slide: "hwplan", kicker: "Act it out · The vacation", q: "Dad wants family time, the <span>teen</span> wants friends. What should the teen do?", btn: BTN(1380, 118), btnLabel: "Act it out",
+  s: 0.72,
+  cast: [{ id: "d", who: "D", x: 330, bc: "#3d5a8c" }, { id: "o", who: "O", x: 700, bc: "#9a5aae" }, { id: "t", who: "K", x: 1180, flip: 1, bc: "#18A0AE" }, { id: "f", who: "M", x: 1520, flip: 1, bc: "#FF6B5B", hidden: 1 }],
+  hint: "Class decision: what should the teen do?",
+  setup: (S) => {
+    const steps = ["1 DEFINE", "2 THEIR WAY", "3 MY WAY", "4 BRAINSTORM", "5 HIGH WAY"];
+    S.prop(steps.map((t, i) => `<i data-n="${i}" style="display:inline-block;margin:0 8px;padding:8px 16px;border-radius:99px;font:800 20px Arial;letter-spacing:.08em;font-style:normal;background:rgba(255,255,255,.1);color:#9fb3c2;transition:all .4s">${t}</i>`).join(""), "left:0;right:0;top:14px;text-align:center", "kdp");
+  },
+  intro: async (S) => {
+    S.k.d.look(S.k.t); S.k.o.look(S.k.t); S.k.t.look(S.k.d);
+    S.cap("The vacation. Dad, Mom and the teen.");
+    await S.say("d", "You're going on this vacation. It's important that we spend time together.", { emo: "proud", ms: 3000 });
+    await S.say("t", "I want to stay with my friends.", { emo: "mad", react: { d: "mad" }, ms: 2000 });
+    await S.say("o", "I don't want you home alone. I'd worry the whole time.", { emo: "sad", ms: 2800 });
+    S.cap("What should the teen do?");
+  },
+  choices: [
+    { t: "Argue: my way!", d: "Refuse and shout", run: async (S) => {
+      S.k.t.emo("mad"); await S.say("t", "I'm NOT going!", { emo: "mad", sh: 1, ms: 1500, react: { d: "mad", o: "shock" } });
+      S.shake(); await S.say("d", "Yes, you ARE!", { emo: "mad", sh: 1, ms: 1500, react: { t: "mad" } }); S.k.o.emo("shock");
+      S.end("bad", "<b>Lose-lose.</b> Everyone pushes their own way and nobody listens. Nothing new is made."); } },
+    { t: "Give in: their way", d: "“Fine. I'll go.”", run: async (S) => {
+      await S.say("t", "Fine. I'll go.", { emo: "sad", ms: 1500, react: { d: "proud", o: "" } }); S.k.t.g("sulk", 0);
+      await S.say("d", "Good.", { emo: "proud", ms: 1100 }); S.k.o.emo("sad");
+      S.end("meh", "<b>Giving in</b> isn't synergy. The teen's needs were never heard, and Mom is still worried."); } },
+    { t: "Take the High Way", d: "Run the 5 steps together", run: async (S) => {
+      const lit = (n) => $$(".kdp i", S.props).forEach((e, i) => { const on = i <= n; e.style.background = on ? "#FF6B5B" : "rgba(255,255,255,.1)"; e.style.color = on ? "#fff" : "#9fb3c2"; });
+      lit(0); S.cap("Step 1 · Define the problem: family time AND time with friends."); await S.w(2000);
+      lit(1); S.cap("Step 2 · Their way: seek first to understand."); await S.say("t", "Dad, why does this trip matter so much?", { emo: "listen", react: { d: "listen" }, ms: 2400 });
+      await S.say("d", "We're always so busy. I miss you.", { emo: "sad", react: { t: "listen" }, ms: 2200 }); await S.say("o", "And I'd worry if you were home alone.", { emo: "sad", react: { t: "listen" }, ms: 2200 });
+      lit(2); S.cap("Step 3 · My way: seek to be understood."); await S.say("t", "I have a big week with my friends, and I'd like you to trust me.", { emo: "talk", react: { d: "listen", o: "listen" }, ms: 3000 });
+      lit(3); S.cap("Step 4 · Brainstorm: new options, no criticism, piggyback.");
+      ["💡 Stay home the first half", "💡 Bus out to join you", "💡 Earn the fare"].forEach((t, i) => S.prop(`<div style="padding:10px 18px;border-radius:14px;background:#fff;color:#0A2E4F;font:800 22px Arial;box-shadow:0 8px 20px rgba(0,0,0,.4)">${t}</div>`, `left:${560 + i * 320}px;top:${60 + (i % 2) * 40}px`, "pop float"));
+      S.sp(870, 120, 20); await S.w(3200); S.clearB(true);
+      $$(".kdp.float", S.props).forEach((e) => (e.style.opacity = 0)); lit(4); S.cap("Step 5 · The high way."); S.k.f.hide(0); S.k.f.setX(1520); S.k.f.emo("happy");
+      await S.say("t", "What if I stay home the first half of the week, then bus out with a friend to join you? I'll paint the fence to cover the bus fare.", { emo: "happy", ms: 5200, react: { d: "shock", o: "shock" } });
+      S.k.d.emo("happy"); S.k.o.emo("happy"); S.k.d.g("cheer", 2400); S.k.t.g("cheer", 2400); S.k.f.g("cheer", 2400); S.conf(870, 100, 60);
+      await S.say("d", "Deal!", { emo: "happy", ms: 1200 });
+      S.end("good", "<b>High way.</b> Better than what Dad OR the teen wanted at the start. That's synergy."); } }
+  ]
+});
+
+/* 14 · BAND REMIX (toggle layers) */
+(() => {
+  const L = { beat: 0, hum: 0, line: 0 }; let iv = [];
+  const stopAll = (S) => { iv.forEach(clearInterval); iv = []; L.beat = L.hum = L.line = 0; if (S) { S.k.k.gOff("drum"); S.k.m.gOff("sway"); S.k.r.talk(false); } };
+  const prog = [262, 330, 392, 330, 294, 349, 440, 349];
+  let hi = 0;
+  const cp = mkPlay({
+    slide: "everywhere", nogate: 1, toggle: 1, kicker: "Act it out · Band remix", q: "Add one layer at a time. Which part sounds best <span>alone</span>? Then add them all.", btn: BTN(1480, 100), btnLabel: "Band remix", s: 0.8,
+    cast: [{ id: "k", who: "K", x: 430, bc: "#18A0AE" }, { id: "m", who: "M", x: 870, bc: "#FF6B5B" }, { id: "r", who: "R", x: 1310, flip: 1, bc: "#7a5af8" }],
+    hint: "Tap BEAT, HUM and LINE to add each layer (clicker: next adds the next layer).",
+    onReset: (S) => { stopAll(S); }, after: (S) => check(S),
+    intro: async (S) => { S.cap("Kai: beat on the desk. Milo: hum. Rae: a line about teamwork."); S.k.k.look(S.k.m); S.k.m.look(S.k.r); S.k.r.look(S.k.k); },
+    choices: [
+      { t: "🥁 Beat", d: "Kai drums on the desk", run: async (S, b) => {
+        const on = b.classList.contains("on"); if (!on) { clearInterval(iv.beat); S.k.k.gOff("drum"); return; } S.k.k.g("drum", 0); S.k.k.emo("happy");
+        const id = setInterval(() => { if (!P_open()) return; tone("sine", 160, 55, 0.18, 0.28); }, 500); iv.push(id); iv.beat = id; check(S); } },
+      { t: "🎵 Hum", d: "Milo hums a melody", run: async (S, b) => {
+        const on = b.classList.contains("on"); if (!on) { clearInterval(iv.hum); S.k.m.gOff("sway"); S.k.m.emo(""); return; } S.k.m.g("sway", 0); S.k.m.emo("happy");
+        const id = setInterval(() => { if (!P_open()) return; tone("triangle", prog[hi++ % prog.length], 0, 0.45, 0.1); }, 500); iv.push(id); iv.hum = id; check(S); } },
+      { t: "🎤 Line", d: "Rae says a teamwork line", run: async (S, b) => {
+        const on = b.classList.contains("on"); if (!on) { clearInterval(iv.line); S.k.r.emo(""); S.clearB(); return; } S.k.r.emo("proud");
+        const lines = ["Together we rock!", "Alone we do so little!", "Better as a team!"]; let li = 0;
+        const say = () => { if (!P_open()) return; S.say("r", lines[li++ % 3], { ms: 1700, listen: false, sh: 1, keep: false }); tone("square", 520, 0, 0.12, 0.05); }; say();
+        const id = setInterval(say, 2600); iv.push(id); iv.line = id; check(S); } }
+    ]
+  });
+  const P_open = () => cp && cp.S && $("#kp-everywhere").classList.contains("in");
+  function check(S) {
+    const n = $$("#kp-everywhere .kp-ch button.on").length;
+    if (n === 3 && !S.stage.classList.contains("good")) { S.stage.classList.add("good"); S.cap("<b>SYNERGY!</b> The whole song is better than any one part.", "good"); SFX.right(); S.conf(870, 100); Object.values(S.k).forEach((k) => k.g("cheer", 1800)); }
+    else if (n < 3) { S.stage.classList.remove("good"); S.cap(n ? "Add the next layer…" : ""); }
+  }
+})();
+
+/* ---------- slide-level motion ---------- */
+/* 9 · 1 + 1 = 3 builds itself, tap to replay */
+(() => {
+  const sl = byId.betterway, eq = document.createElement("div"); eq.className = "oneone";
+  eq.innerHTML = `<div class="orb o1">1</div><div class="sg s1">+</div><div class="orb o2">1</div><div class="sg s2">=</div><div class="o3">3</div>`;
+  sl.el.appendChild(eq); let t1 = 0, t2 = 0;
+  const go = (silent) => { clearTimeout(t1); clearTimeout(t2); eq.classList.remove("go"); void eq.offsetWidth; eq.classList.add("go"); if (silent) return; t1 = setTimeout(() => { if (!onSlide("betterway")) return; SFX.pop(); }, 1000); t2 = setTimeout(() => { if (!onSlide("betterway")) return; SFX.right(); const c = elC($(".o3", eq)); sparkle(c.x, c.y, 34, ["#FFE7A8", "#fff", "#FFC85C"], 12); }, 3000); };
+  eq.addEventListener("click", (e) => { e.stopPropagation(); go(); });
+  hookMerge("betterway", { enter() { eq.classList.remove("go"); setTimeout(() => { if (onSlide("betterway")) go(); }, 1300); }, leave() { clearTimeout(t1); clearTimeout(t2); eq.classList.remove("go"); } });
+  addNote("betterway", "NEW · 1 + 1 = 3: the equation builds itself (teal 1, coral 1, then a gold 3 bursts out). Tap it to replay.\nNEW · ACT IT OUT (coral button, bottom right): Kai wants a robot poster, Milo wants a dragon. Class picks what they do: Kai's way, Milo's way, split the board (compromise), or a better way. Each plays a different ending. The better way ends in a ROBO-DRAGON (1 + 1 = 3). Use ↺ TRY ANOTHER CHOICE to compare endings. Clicker: next = next untried choice, back/Esc closes. Keys 1-4 pick a choice.");
+})();
+
+/* 8 · geese: thumbs fly up */
+addNote("geese", "NEW · tapping TRUE / FALSE floats a thumb up for each vote (still counts the same).");
+
+/* 14 · everywhere: bullets float in on one click */
+addNote("everywhere", "NEW · all three lines float in on ONE click (one after another). BAND REMIX button (top right) opens Kai, Milo and Rae: tap BEAT, HUM and LINE to add each layer (clicker: next adds the next layer), then they all play together = SYNERGY. Ask: which part sounds good alone? Back/Esc closes.");
+
+/* 12 · alone, pairs, fours: classmates join in, crown + sum line */
+(() => {
+  const sl = byId.bprounds, box = document.createElement("div"); box.className = "bpk"; sl.el.appendChild(box);
+  const sline = document.createElement("div"); sline.className = "sumline"; sline.innerHTML = `<b id="sumn">+0</b>MORE THAN WORKING ALONE`; sl.el.appendChild(sline);
+  const cast = ["K", "M", "R", "V"], ks = cast.map((w, i) => { const h = document.createElement("div"); h.style.transform = "scale(.5)"; h.style.left = (i * 112 - 20) + "px"; h.style.top = "100px"; box.appendChild(h); return mkKid(h, KDSPEC[w], { flip: i % 2 === 1, focus: "cursor" }); });
+  const round = () => Math.max(0, $$(".bprs button", sl.el).findIndex((b) => b.classList.contains("on")));
+  const vals = () => $$(".bars div b", sl.el).map((b) => +b.textContent || 0);
+  let prevSum = 0;
+  function show(anim) {
+    const r = round(), v = vals(), mx = Math.max(...v);
+    ks.forEach((k, i) => { const vis = r === 0 ? i === 0 : r === 1 ? i < 2 : true; k.el.style.opacity = vis ? 1 : 0; k.el.style.pointerEvents = "none"; k.emo(!vis ? "" : r === 0 ? "think" : r === 1 ? "happy" : "happy"); k.clearG(); if (vis && r === 2) k.g("cheer", 0); else if (vis && r === 1) k.g("sway", 0); });
+    $$(".bars div b", sl.el).forEach((b, i) => b.classList.toggle("crown", mx > 0 && v[i] === mx && v.filter((x) => x === mx).length === 1));
+    const d = v[2] - v[0]; sline.classList.toggle("on", d > 0 && v[2] === mx); const n = $("#sumn"); const from = prevSum; prevSum = Math.max(0, d);
+    if (d > 0) { if (anim && !RM) { const t0 = performance.now(); const f = (t) => { const q = Math.min(1, (t - t0) / 700); n.textContent = "+" + Math.round(from + (prevSum - from) * q); if (q < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } else n.textContent = "+" + prevSum; }
+    if (anim && r === 2 && d > 0 && v[2] === mx) { const c = elC($(".bars div[data-r='2'] b", sl.el)); sparkle(c.x, c.y - 40, 22, ["#FFC85C", "#fff"]); }
+  }
+  $$(".bprs button, .adj button", sl.el).forEach((b) => b.addEventListener("click", () => setTimeout(() => show(true), 30)));
+  hookMerge("bprounds", { enter() { setTimeout(() => show(false), 60); } });
+  addNote("bprounds", "NEW · Kai, Milo, Rae and Vic join as you change rounds (Kai alone and thinking, then pairs, then all four cheering). The winning bar gets a crown, and once FOURS beat ALONE a +N counter counts up: the whole is greater than the sum of its parts.");
+})();
+
+/* 15 · book pass: a team of six shows the three attempts */
+(() => {
+  const sl = byId.bookpass, row = document.createElement("div"); row.className = "passrow";
+  row.innerHTML = `<div class="tl"><small>DEMO TIME</small><b id="pdt">–</b></div><div class="bk2"></div>`; sl.el.appendChild(row);
+  const go = document.createElement("button"); go.className = "passgo2"; go.textContent = "▶ SHOW THE ATTEMPT"; sl.el.appendChild(go);
+  const spec = ["K", "M", "R", "V", "O", "D"], X0 = (i) => 40 + i * 150;
+  const ks = spec.map((w, i) => { const h = document.createElement("div"); h.className = "pk"; h.style.transform = "scale(.3)"; h.style.transformOrigin = "0 0"; h.style.left = (X0(i)) + "px"; h.style.top = "20px"; row.appendChild(h); return mkKid(h, KDSPEC[w], { flip: i % 2 === 1, focus: "cursor" }); });
+  const bk = $(".bk2", row), tl = $("#pdt"); let tok = 0;
+  const wt = (ms) => new Promise((r) => setTimeout(r, ms));
+  const place = (x, y, ms) => { bk.style.transition = ms && !RM ? `left ${ms}ms cubic-bezier(.3,.8,.4,1),top ${ms}ms` : "none"; bk.style.left = x + "px"; bk.style.top = y + "px"; };
+  async function run() {
+    const my = ++tok, a = Math.min(2, sl.step), ok = () => my === tok && onSlide("bookpass");
+    ks.forEach((k, i) => { k.clearG(); k.emo(""); k.el.style.left = X0(i) + "px"; k.el.style.transition = "none"; }); tl.textContent = "…"; place(X0(0) + 30, 10, 0); await wt(200); if (!ok()) return;
+    if (a < 2) {
+      const hop = a ? 300 : 800;
+      for (let i = 0; i < 6; i++) { if (!ok()) return; place(X0(i) + 32, 8, i ? hop : 0); ks[i].g("hold", hop + 250); SFX.tick(); await wt(i ? hop : 400); tl.textContent = ((i * hop) / 1000).toFixed(1) + " s"; }
+      await wt(300); if (!ok()) return; tl.textContent = ((5 * hop) / 1000).toFixed(1) + " s"; ks.forEach((k) => k.emo("happy")); SFX.ding();
+    } else {
+      await wt(300); ks.forEach((k, i) => { k.el.style.transition = RM ? "none" : "left .7s cubic-bezier(.4,0,.2,1)"; k.el.style.left = (X0(0) + 330 + i * 18) + "px"; k.g("hold", 0); }); await wt(900); if (!ok()) return;
+      place(X0(0) + 330 + 30, 8, 0); await wt(80); place(X0(0) + 330 + 30, 96, 300); SFX.whoosh(); await wt(380); if (!ok()) return;
+      tl.textContent = "1.0 s"; SFX.right(); ks.forEach((k) => { k.emo("happy"); k.g("cheer", 2000); }); const c = elC(tl); confettiAt(c.x, c.y, 90);
+    }
+  }
+  go.addEventListener("click", (e) => { e.stopPropagation(); run(); });
+  hookMerge("bookpass", { step(st, silent) { if (!silent) setTimeout(() => onSlide("bookpass") && run(), 700); }, enter() { tok++; ks.forEach((k, i) => { k.clearG(); k.el.style.left = X0(i) + "px"; }); tl.textContent = "–"; place(X0(0) + 30, 10, 0); }, leave() { tok++; } });
+  addNote("bookpass", "NEW · a team of six cartoon kids (bottom left) acts out each attempt: attempt 1 passes the book slowly, attempt 2 much faster, attempt 3 stacks hands and drops the book through in 1.0 s. It plays by itself on each click; ▶ SHOW THE ATTEMPT replays it. It is only a picture of the idea. Your real stopwatch times are the ones that count.");
+})();
+
+addNote("isnot", "NEW · REVEAL now flies the phrase chip into its column (teal for IS, red for IS NOT).");
+addNote("diversity", "NEW · ACT IT OUT (top right): Milo is the new kid from Ghana. Class picks how Kai responds: SHUN, TOLERATE or CELEBRATE. Each plays out differently; celebrate ends with Milo teaching Kai a Twi greeting. ↺ TRY ANOTHER CHOICE to compare. Clicker: next = next untried choice, back/Esc closes. Keys 1-3 pick.");
+addNote("otherhalf", "NEW · ACT IT OUT (top right): Kai holds half a picture. Class picks: wait, stick with a best friend, or go find the other half and share name, hobby and fun fact. The halves only snap together on the third choice. Clicker: next = next untried choice. Keys 1-3 pick.");
+addNote("roadblocks", "NEW · the three roadblock cards drop in with a bounce. ACT IT OUT (top right): Rae makes fun of Milo's lunch. Class picks what Kai does: say nothing, laugh along, or speak up. Speak up is the fix: ask, learn, open the circle. Keys 1-3 pick, back/Esc closes.");
+addNote("hwplan", "NEW · ACT IT OUT (top right): Dad, Mom and the teen (Kai) act out the vacation from the book. Class picks what the teen does: argue (lose-lose), give in (not synergy) or take the HIGH WAY. The High Way runs all 5 steps with a progress strip and ends with the book's solution: stay home the first half, bus out with a friend, paint the fence to pay the fare. Keys 1-3 pick, back/Esc closes.");
+addNote("bookq", "NEW · ACT IT OUT (bottom): Kai has an idea for the book pass. Class picks what Milo does: shoot it down, say yes-and, or say nothing. Only yes-and builds ideas into the 1-second answer: brainstorm + piggyback = synergy. Clicker: next = next untried choice, back/Esc closes. Keys 1-3 pick.");
+
 
 /* ---------------- start ---------------- */
 let started = false;
