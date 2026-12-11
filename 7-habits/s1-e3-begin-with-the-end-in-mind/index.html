@@ -2945,6 +2945,38 @@ button.boxpic{padding:0;display:block;top:330px}
 @media (prefers-reduced-motion:reduce){.kp,.dshine::after,.dpenfly,.s-decide .pens button,.wtree *{animation:none!important}}
 .s-weak .wq>div.seen{animation:none!important;opacity:1!important}
 .s-weak .wq>div.seen:not(.cur){transform:none}
+/* ===== pages on/off panel ===== */
+#pgov{position:absolute;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(3,17,29,.78);backdrop-filter:blur(6px)}
+#pgov.open{display:flex;animation:pgin .35s ease both}
+@keyframes pgin{from{opacity:0}}
+.pgbox{width:1780px;max-height:1000px;display:flex;flex-direction:column;gap:14px;padding:30px 36px;border-radius:24px;background:linear-gradient(180deg,#0f3558,#061A2C);border:1px solid rgba(140,190,225,.3);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pgbox header{display:flex;align-items:center;gap:16px}
+.pgbox header div{flex:1}
+.pgbox header small{display:block;font:800 15px var(--head);letter-spacing:.2em;color:var(--coral)}
+.pgbox header b{font:800 44px var(--head);text-transform:uppercase}
+#pgcount{font:800 20px var(--head);letter-spacing:.12em;color:#7fd3da;margin-right:10px}
+.pgb{height:58px;padding:0 24px;border-radius:999px;border:2px solid rgba(255,255,255,.3);font:800 17px var(--head);letter-spacing:.12em;color:#fff;background:rgba(3,17,29,.4)}
+.pgb.go{background:var(--coral);border-color:var(--coral)}
+.pgb:active{transform:scale(.95)}
+.pgbox>p{margin:0;font:500 22px/1.35 var(--body);color:var(--ice,#EAF4F6)}
+.pglist{display:grid;gap:10px;overflow:auto;padding:4px}
+.pgi{position:relative;display:flex;align-items:center;gap:12px;min-height:66px;padding:8px 46px 8px 12px;border-radius:14px;text-align:left;background:rgba(255,255,255,.07);border:2px solid rgba(127,211,218,.45);color:#fff;transition:opacity .25s,background .25s,border-color .25s,transform .2s}
+.pgi:active{transform:scale(.97)}
+.pgi em{flex:none;width:40px;font:400 30px/1 var(--num);font-style:normal;color:#7fd3da;text-align:center}
+.pgi span{display:flex;flex-direction:column;min-width:0}
+.pgi small{font:800 11px var(--head);letter-spacing:.14em;text-transform:uppercase;color:rgba(234,244,246,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgi b{font:700 17px/1.2 var(--head);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pgi.act{border-color:rgba(255,200,92,.7)}.pgi.act em{color:#FFC85C}
+.pgi.act::before{content:"ACTIVITY";position:absolute;right:10px;top:6px;font:800 9px var(--head);letter-spacing:.14em;color:#FFC85C}
+.pgi i{position:absolute;right:12px;bottom:12px;width:26px;height:16px;border-radius:9px;background:#5AD491;transition:background .25s}
+.pgi i::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:right .25s}
+.pgi.off{opacity:.42;background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.15);border-style:dashed}
+.pgi.off b{text-decoration:line-through}
+.pgi.off i{background:rgba(255,255,255,.25)}.pgi.off i::after{right:12px}
+.pg-hid{display:none!important}
+#pgBtn{position:relative}
+.pg-some-off #pgBtn::after{content:"";position:absolute;right:6px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--coral);box-shadow:0 0 8px var(--coral)}
+
 </style></head><body>
 <div id="viewport"><div id="stage">
 
@@ -3536,6 +3568,7 @@ button.boxpic{padding:0;display:block;top:330px}
       <button class="nb" data-act="home" aria-label="Home" title="Home (H)"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
       <button class="nb" data-act="chapters" aria-label="Chapters" title="Chapters (C)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M7 4h10M10 10.5v6l5-3z"/></svg></button>
       <button class="nb" data-act="activities" aria-label="All activities" title="Activities (A)"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 8.8l6-.7z"/></svg></button>
+      <button class="nb" id="pgBtn" aria-label="Pages on and off" title="Pages on and off"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="16.5" cy="12" r="2.6"/></svg></button>
       <button class="nb pill" data-act="back" aria-label="Back"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M15 6l-6 6 6 6"/></svg>BACK</button>
     </div>
   </div>
@@ -3708,11 +3741,11 @@ function syncUI() {
   const k = chapterOf(cur);
   $("#grain").classList.toggle("on", !!s.el.dataset.grain && !RM);
   $("#crumbTxt").textContent = k >= 0 ? CH[k][1].toUpperCase() : EPCFG.name.toUpperCase();
-  odoSet(String(cur + 1).padStart(3, "0")); $("#cntT").textContent = "/" + slides.length;
+  odoSet(String(pgPos(cur)).padStart(3, "0")); $("#cntT").textContent = "/" + pgList().length;
   const bd = $("#bdots");
   if (bd.childElementCount !== s.steps) bd.innerHTML = "<i></i>".repeat(s.steps);
   [...bd.children].forEach((d, i) => d.classList.toggle("on", i < s.step));
-  const p = slides.length > 1 ? cur / (slides.length - 1) : 0;
+  const pgN = pgList().length, p = pgN > 1 ? Math.max(0, pgPos(cur) - 1) / (pgN - 1) : 0;
   prog.style.width = (p * 100) + "%";
   $$("#srail .seg").forEach((sg, j) => {
     const a = chStart(j), b = chEnd(j);
@@ -3883,6 +3916,7 @@ function runTransition(outEl, inEl, mode, o, done) {
 
 function go(n, o = {}) {
   n = Math.max(0, Math.min(slides.length - 1, n));
+  if (!o.force && typeof pgOn === "function" && !pgOn(n)) { let v = pgVis(n, o.dir != null ? o.dir : (n >= cur ? 1 : -1)); if (v < 0 && o.dir == null) v = pgVis(n, n >= cur ? -1 : 1); if (v < 0 || v === cur) { closeOverlays(); return; } n = v; }
   if (busy) busy.finish();
   if (n === cur) { closeOverlays(); return; }
   const out = slides[cur], inn = slides[n];
@@ -4061,7 +4095,7 @@ function openPresenter() {
 function updatePresenter() {
   if (!pres || pres.closed) return;
   try {
-    const d = pres.document, s = slides[cur], nx = slides[cur + 1];
+    const d = pres.document, s = slides[cur], nx = slides[pgVis(cur + 1, 1)];
     d.getElementById("t").textContent = s.title;
     d.getElementById("n").textContent = `${cur + 1} / ${slides.length}${s.steps ? ` · build ${s.step}/${s.steps}` : ""}`;
     d.getElementById("notes").innerHTML = fmtNotes(noteOf(slides[cur]));
@@ -5503,7 +5537,7 @@ function addStage(sl, id, o) { const h = document.createElement("div"); h.id = i
 /* ---------------- start ---------------- */
 let started = false;
 function start() {
-  if (started) return; started = true;
+  if (started) return; started = true; if (window.HPPages) setTimeout(() => HPPages.open("start"), 450);
   audio(); if (window.HPClock) HPClock.start();
   $("#standby").classList.add("gone");
   if (cur === 0) H.sting.enter(slides[0]);
@@ -5512,9 +5546,63 @@ function start() {
 $("#goBtn").addEventListener("click", (e) => { e.stopPropagation(); try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); } catch (err) {} start(); });
 $("#standby").addEventListener("click", () => start());
 
+
+/* ================= Pages: turn slides on and off for this session (saved on this device, per episode) ================= */
+var PG_KEY = "hp-pages:" + location.pathname.split("/").filter(Boolean).slice(-2).join("/");
+var PG_OFF = new Set();
+try { (JSON.parse(localStorage.getItem(PG_KEY) || "[]") || []).forEach((id) => byId[id] && PG_OFF.add(id)); } catch (e) {}
+if (PG_OFF.size >= slides.length) PG_OFF.clear();
+function pgOn(i) { return !!slides[i] && !(PG_OFF && PG_OFF.has(slides[i].id)); }
+/* nearest slide that is on, starting at n and moving in dir (1 or -1); -1 if none */
+function pgVis(n, dir) { for (let i = n; i >= 0 && i < slides.length; i += dir) if (pgOn(i)) return i; return -1; }
+function pgList() { return slides.filter((s) => pgOn(s.i)); }
+function pgPos(i) { return slides.slice(0, i + 1).filter((s) => pgOn(s.i)).length; }
+function pgSave() { try { localStorage.setItem(PG_KEY, JSON.stringify([...PG_OFF])); } catch (e) {} }
+/* hide menu entries, chapter cards and scrubber segments that only lead to switched-off pages */
+function pgApply() {
+  const chOn = (k) => { const a = chStart(k), b = chEnd(k); for (let i = a; i <= b; i++) if (pgOn(i)) return true; return false; };
+  const chCount = (k) => { let n = 0; for (let i = chStart(k); i <= chEnd(k); i++) if (pgOn(i)) n++; return n; };
+  $$("#srail .seg").forEach((sg) => { const k = +sg.dataset.ch, n = chCount(k); sg.style.display = n ? "" : "none"; if (n) sg.style.setProperty("--w", n); });
+  $$("#cgrid .cg, #homeCards .ccard").forEach((g) => { g.style.display = chOn(+g.dataset.ch) ? "" : "none"; });
+  $$("[data-go]").forEach((b) => { const s = byId[b.dataset.go]; if (s) b.classList.toggle("pg-hid", !pgOn(s.i)); });
+  stage.classList.toggle("pg-some-off", PG_OFF.size > 0);
+  if (typeof syncUI === "function") syncUI();
+}
+/* the panel */
+(() => {
+  const ACTID = new Set(((typeof EPCFG !== "undefined" && EPCFG.acts) || []).map((a) => a[0]));
+  const BANKS = slides.filter((s) => /bank|checkout|store/i.test(s.id) || /bank\s*&|store|checkout/i.test(s.title)).map((s) => s.id);
+  const chName = (i) => { let k = -1; CH.forEach((c, j) => { if (i >= chStart(j)) k = j; }); return k < 0 ? "Opening" : CH[k][1]; };
+  const ov = document.createElement("div"); ov.id = "pgov"; ov.setAttribute("data-no-gate", "");
+  const cols = slides.length > 50 ? 6 : 5;
+  ov.innerHTML = `<div class="pgbox"><header><div><small id="pgkick">THIS SESSION</small><b id="pgtitle">Pages on and off</b></div><span id="pgcount"></span>${BANKS.length ? '<button class="pgb" id="pgbank">BANK OFF</button>' : ""}<button class="pgb" id="pgacts">ACTIVITIES OFF</button><button class="pgb" id="pgall">ALL ON</button><button class="pgb go" id="pgdone">DONE</button></header>
+    <p>Tap a page to turn it off for this group. The clicker, arrows, menus and page count all skip it. Your picks are saved on this device for this episode. Change them any time with the switch button at the top.</p>
+    <div class="pglist" style="grid-template-columns:repeat(${cols},1fr)">${slides.map((s) => `<button class="pgi${ACTID.has(s.id) ? " act" : ""}" data-pg="${s.i}"><em>${s.i + 1}</em><span><small>${chName(s.i)}</small><b>${s.title || s.id}</b></span><i></i></button>`).join("")}</div></div>`;
+  stage.appendChild(ov);
+  const paint = () => { const bb = $("#pgbank", ov); if (bb) bb.textContent = BANKS.every((id) => PG_OFF.has(id)) ? "BANK ON" : "BANK OFF"; $$(".pgi", ov).forEach((b) => b.classList.toggle("off", !pgOn(+b.dataset.pg))); $("#pgcount", ov).textContent = `${pgList().length} of ${slides.length} on`; };
+  function toggle(i) {
+    const id = slides[i].id;
+    if (PG_OFF.has(id)) PG_OFF.delete(id); else { if (pgList().length <= 1) { toast("Keep at least one page on"); return; } PG_OFF.add(id); }
+    pgSave(); paint(); pgApply(); if (typeof SFX !== "undefined" && SFX.pop) SFX.pop();
+  }
+  $$(".pgi", ov).forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); toggle(+b.dataset.pg); }));
+  $("#pgall", ov).addEventListener("click", (e) => { e.stopPropagation(); PG_OFF.clear(); pgSave(); paint(); pgApply(); toast("All pages on"); });
+  $("#pgacts", ov).addEventListener("click", (e) => { e.stopPropagation(); ACTID.forEach((id) => byId[id] && PG_OFF.add(id)); if (PG_OFF.size >= slides.length) PG_OFF.clear(); pgSave(); paint(); pgApply(); toast("Activities off. Tap any to bring it back."); });
+  const bb = $("#pgbank", ov); if (bb) bb.addEventListener("click", (e) => { e.stopPropagation(); const allOff = BANKS.every((id) => PG_OFF.has(id)); BANKS.forEach((id) => (allOff ? PG_OFF.delete(id) : PG_OFF.add(id))); if (PG_OFF.size >= slides.length) PG_OFF.clear(); pgSave(); paint(); pgApply(); toast(allOff ? "Bank pages on" : "Bank pages off"); });
+  const close = () => { ov.classList.remove("open"); if (!pgOn(cur)) toast("This page is off. Next skips to the next page that’s on.", 2600); };
+  $("#pgdone", ov).addEventListener("click", (e) => { e.stopPropagation(); close(); });
+  ov.addEventListener("click", (e) => { e.stopPropagation(); if (e.target === ov) close(); });
+  ov.addEventListener("pointerdown", (e) => e.stopPropagation());
+  window.HPPages = { open(mode) { closeOverlays(true); const st = mode === "start"; $("#pgkick", ov).textContent = st ? "BEFORE YOU START" : "THIS SESSION"; $("#pgtitle", ov).textContent = st ? "Which pages today?" : "Pages on and off"; $("#pgdone", ov).textContent = st ? "START ▶" : "DONE"; paint(); ov.classList.add("open"); }, close, get off() { return [...PG_OFF]; } };
+  addEventListener("keydown", (e) => { if (!ov.classList.contains("open")) return; e.stopPropagation(); if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); close(); } }, true);
+  const btn = $("#pgBtn"); if (btn) btn.addEventListener("click", (e) => { e.stopPropagation(); ov.classList.contains("open") ? close() : HPPages.open(); });
+})();
+pgApply();
+
 // initial slide (supports #s12 deep links)
 const m0 = /^#s(\d+)$/.exec(location.hash || "");
 cur = m0 ? Math.max(0, Math.min(slides.length - 1, +m0[1] - 1)) : 0;
+if (!pgOn(cur)) { const v = pgVis(cur, 1); cur = v >= 0 ? v : Math.max(0, pgVis(slides.length - 1, -1)); }
 const s0 = slides[cur];
 s0.el.classList.add("active", "instant"); applyStepSilently(s0); void s0.el.offsetWidth; s0.el.classList.remove("instant"); s0.el.classList.add("live");
 syncUI();
