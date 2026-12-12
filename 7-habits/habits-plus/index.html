@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habits+ · Season 1 · The 7 Habits</title>
+<style>
+@font-face{font-family:"Mont";src:url(../s1-e2-be-proactive/f/montserrat-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Mont";src:url(../s1-e2-be-proactive/f/montserrat-latin-800-normal.woff2) format("woff2");font-weight:800}
+@font-face{font-family:"Mont";src:url(../s1-e2-be-proactive/f/montserrat-latin-900-normal.woff2) format("woff2");font-weight:900}
+@font-face{font-family:"Int";src:url(../s1-e2-be-proactive/f/inter-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Int";src:url(../s1-e2-be-proactive/f/inter-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Int";src:url(../s1-e2-be-proactive/f/inter-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Serif";src:url(../s1-e2-be-proactive/f/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic}
+:root{--navy0:#03111D;--navy1:#061A2C;--navy2:#0A2E4F;--navy3:#12406A;--coral:#FF6B5B;--teal:#18A0AE;--sand:#F1DFC0;--ice:#EAF4F6;--mist:#BCC8CF;--line:#2B4A63;
+  --head:"Mont",system-ui,sans-serif;--body:"Int",system-ui,sans-serif;--serif:"Serif",Georgia,serif;
+  --spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--navy0);color:var(--ice);font-family:var(--body);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+#vp{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#0b2c4a 0%,var(--navy0) 70%)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+
+/* ---------- ambient background ---------- */
+.amb{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;will-change:transform}
+.b1{width:1200px;height:1200px;left:-300px;top:-420px;background:radial-gradient(circle,rgba(24,160,174,.42) 0%,rgba(24,160,174,0) 62%);animation:drift1 22s ease-in-out infinite alternate}
+.b2{width:1100px;height:1100px;right:-380px;bottom:-520px;background:radial-gradient(circle,rgba(255,107,91,.38) 0%,rgba(255,107,91,0) 62%);animation:drift2 26s ease-in-out infinite alternate}
+.b3{width:800px;height:800px;left:760px;top:420px;background:radial-gradient(circle,rgba(241,223,192,.12) 0%,rgba(241,223,192,0) 65%);animation:drift1 30s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(160px,120px) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-180px,-90px) scale(1.1)}}
+.plus{position:absolute;color:rgba(234,244,246,.22);font:800 var(--sz,28px) var(--head);animation:floaty var(--t,14s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes floaty{from{transform:translateY(0) rotate(0)}to{transform:translateY(-60px) rotate(90deg)}}
+.grain{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ---------- top bar ---------- */
+#top{position:absolute;left:0;right:0;top:0;height:120px;z-index:40;display:flex;align-items:center;padding:0 88px;gap:28px}
+.logo{display:flex;align-items:center;gap:14px;font:900 34px var(--head);letter-spacing:.06em;cursor:pointer}
+.logo i{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--coral)}
+.logo i+i{background:var(--teal);margin-left:-6px}
+.logo em{font-style:normal;color:var(--coral);font-size:30px;margin-left:-6px}
+.logo small{font:800 18px var(--head);letter-spacing:.32em;color:var(--mist);margin-left:22px}
+#crumb{position:absolute;left:50%;top:38px;transform:translateX(-50%);height:46px;padding:0 26px;border-radius:23px;border:1.5px solid rgba(234,244,246,.28);background:rgba(10,46,79,.55);backdrop-filter:blur(8px);display:flex;align-items:center;gap:14px;font:800 17px var(--head);letter-spacing:.24em;color:var(--mist);white-space:nowrap;transition:opacity .4s}
+#crumb b{color:var(--ice)}
+.sp{flex:1}
+.tb{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(18,64,106,.75);border:1.5px solid rgba(234,244,246,.18);transition:transform .25s var(--spring),background .25s}
+.tb:hover{background:rgba(24,160,174,.6)}.tb:active{transform:scale(.9)}
+.tb svg{width:28px;height:28px;fill:none;stroke:var(--ice);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tb.pill{width:auto;padding:0 26px;border-radius:31px;gap:10px;display:flex;align-items:center;font:800 17px var(--head);letter-spacing:.18em}
+#bar{position:absolute;left:88px;right:88px;bottom:44px;height:5px;border-radius:3px;background:rgba(234,244,246,.12);z-index:40;overflow:hidden}
+#bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--teal),var(--coral));border-radius:3px;transition:width .7s var(--ease)}
+.edge{position:absolute;top:140px;bottom:90px;width:110px;z-index:30;display:grid;place-items:center;opacity:.35;transition:opacity .3s}
+.edge:hover{opacity:.9}.edge svg{width:46px;height:46px;fill:none;stroke:var(--ice);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#edL{left:0}#edR{right:0}
+body.on-menu .edge,body.on-menu #bar{opacity:0;pointer-events:none}
+
+/* ---------- screens ---------- */
+.scr{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+.scr.on{visibility:visible;pointer-events:auto}
+.scr .in{opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.scr.on .in{opacity:1;transform:none;transition-delay:calc(var(--d,0) * 1s)}
+.scr.out .in{opacity:0;transform:translateY(-30px);transition:opacity .35s,transform .45s;transition-delay:0s}
+.eyebrow{font:800 22px var(--head);letter-spacing:.34em;color:var(--coral);text-transform:uppercase}
+.rule{width:84px;height:7px;border-radius:4px;background:var(--sand);margin-bottom:26px}
+.h1{font:900 150px/.92 var(--head);text-transform:uppercase;margin:22px 0 0;letter-spacing:-.01em}
+.h1 .c,.h2 .c{color:var(--coral)}.h1 .t,.h2 .t{color:var(--teal)}
+.h2{font:900 92px/1 var(--head);margin:18px 0 0;letter-spacing:-.005em}
+.serif{font:italic 64px/1.1 var(--serif);color:var(--sand);margin:26px 0 0}
+.lead{font:500 34px/1.4 var(--body);color:var(--mist);margin:22px 0 0;max-width:820px}
+.btn{height:84px;padding:0 44px;border-radius:42px;display:inline-flex;align-items:center;gap:16px;font:900 24px var(--head);letter-spacing:.2em;transition:transform .25s var(--spring),box-shadow .3s}
+.btn:active{transform:scale(.95)}
+.btn.go{background:var(--coral);color:#fff;box-shadow:0 18px 50px rgba(255,107,91,.45)}
+.btn.go:hover{transform:translateY(-3px);box-shadow:0 24px 60px rgba(255,107,91,.6)}
+.btn.ghost{border:2px solid rgba(234,244,246,.4);color:var(--ice);background:rgba(6,26,44,.4)}
+.btn svg{width:26px;height:26px;fill:currentColor}
+.row{display:flex;gap:22px;align-items:center}
+
+/* characters */
+#cast{position:absolute;inset:0;pointer-events:none;z-index:20}
+.kid{position:absolute;width:300px;height:440px;transform-origin:0 0;transform:scale(var(--sc,.8));transition:left 1.1s cubic-bezier(.45,0,.2,1),top .9s cubic-bezier(.45,0,.2,1),opacity .6s;pointer-events:auto;cursor:pointer}
+.kid.gone{opacity:0;pointer-events:none}
+.bub{position:absolute;z-index:22;padding:20px 30px;border-radius:30px;background:#fff;color:var(--navy2);font:700 32px/1.25 var(--body);box-shadow:0 14px 40px rgba(0,0,0,.35);border:5px solid var(--teal);opacity:0;transform:translateY(16px) scale(.9);transition:opacity .3s,transform .4s var(--spring);pointer-events:none;white-space:nowrap}
+.bub.m{border-color:var(--coral)}
+.bub.show{opacity:1;transform:none}
+.bub:after{content:"";position:absolute;left:var(--tx,60px);bottom:-22px;border:16px solid transparent;border-top:20px solid var(--teal);border-bottom:0}
+.bub.m:after{border-top-color:var(--coral)}
+.kid svg{position:absolute;left:0;top:0;width:300px;height:440px;overflow:visible}
+.kid.m svg{transform:scaleX(-1)}
+.kid .all,.kid .hd,.kid .aF,.kid .aB,.kid .mo,.kid .eyes,.kid .pu,.kid .wv,.kid .lid{transform-box:view-box}
+.kid .all{transform-origin:150px 425px;animation:kbreathe 3.2s ease-in-out infinite}
+.kid .hd{transform-origin:150px 230px;transition:transform .55s var(--spring);transform:rotate(calc(var(--hr,0) * 1deg))}
+.kid .aF{transform-origin:205px 252px;transition:transform .45s var(--spring)}
+.kid .aB{transform-origin:95px 252px;transition:transform .45s var(--spring)}
+.kid .br path{transform-box:fill-box;transform-origin:center;transition:transform .3s var(--spring)}
+.kid .eyes{transform-origin:150px 148px;animation:kblink 4.6s infinite}
+.kid.m .eyes{animation-delay:1.7s}
+.kid .pu{transition:transform .3s cubic-bezier(.3,.7,.3,1);transform:translate(calc(var(--lx,0) * 1px),calc(var(--ly,0) * 1px))}
+.kid .lid{transform-origin:0 133px;transform:scaleY(0);transition:transform .35s}
+.kid .mo{transform-origin:150px 180px;transform:scaleY(0);transition:transform .2s}
+.kid .ms,.kid .mf,.kid .fl,.kid .wv{transition:opacity .25s}
+.kid .mf,.kid .fl,.kid .wv{opacity:0}
+.kid .mg{opacity:0;transition:opacity .25s}
+.kid.talk .ms,.kid.yell .ms,.kid.huff .ms,.kid.happy .ms,.kid.wow .ms,.kid.bored .ms,.kid.sad .ms,.kid.shrug .ms{opacity:0}
+.kid.talk .mo{animation:kjaw .24s ease-in-out infinite alternate}
+.kid.talk .aF{animation:kexplain 1.5s ease-in-out infinite}
+.kid.yell .mo{animation:kjaw .13s linear infinite alternate}
+.kid.yell .all{animation:kshake .11s linear infinite}
+.kid.yell .aF{animation:kwave .28s ease-in-out infinite alternate}
+.kid.yell .aB{animation:kwaveb .33s ease-in-out infinite alternate}
+.kid.yell .hd{transform:translateX(10px) rotate(7deg)}
+.kid.yell .fl{opacity:.3}
+.kid.yell .br .l,.kid.huff .br .l{transform:translateY(5px) rotate(22deg)}
+.kid.yell .br .r,.kid.huff .br .r{transform:translateY(5px) rotate(-22deg)}
+.kid.huff .mf{opacity:1}
+.kid.huff .aF{transform:rotate(58deg)}
+.kid.huff .aB{transform:rotate(-58deg)}
+.kid.huff .hd{transform:rotate(-14deg) translateY(-4px)}
+.kid.huff .pu{transform:translate(-9px,-4px)}
+.kid.listen .hd{animation:knod 1.4s ease-in-out infinite}
+.kid.listen .br path{transform:translateY(-6px)}
+.kid.listen .wv{opacity:1;animation:kwv 1.2s ease-in-out infinite}
+.kid.nod .hd{animation:knod2 1.1s ease-in-out infinite}
+.kid.happy .all{animation:khop .55s ease-in-out infinite}
+.kid.happy .mg{opacity:1}
+.kid.happy .aF{transform:rotate(-150deg)}
+.kid.happy .aB{transform:rotate(150deg)}
+.kid.happy .br path{transform:translateY(-6px)}
+.kid.think .hd{transform:rotate(9deg) translateY(2px)}
+.kid.think .br .l{transform:translateY(-9px) rotate(-8deg)}
+.kid.think .pu{transform:translate(7px,-7px)}
+.kid.think .aF{transform:rotate(105deg)}
+.kid.wow .mo{transform:scaleY(.9)}
+.kid.wow .br path{transform:translateY(-11px)}
+.kid.wow .aF{transform:rotate(-38deg)}
+.kid.wow .aB{transform:rotate(38deg)}
+.kid.wow .hd{transform:translateY(-5px)}
+.kid.wow .all{animation:kwowj .5s ease-out 1}
+.kid.bored .lid{transform:scaleY(.55)}
+.kid.bored .mf{opacity:1}
+.kid.bored .hd{transform:rotate(-10deg) translateY(6px)}
+.kid.bored .pu{transform:translate(-9px,3px)}
+.kid.dream .lid{transform:scaleY(.3)}
+.kid.dream .pu{transform:translate(9px,-8px)}
+.kid.dream .hd{transform:rotate(10deg)}
+.kid.sad .mf{opacity:1}
+.kid.sad .lid{transform:scaleY(.25)}
+.kid.sad .hd{transform:rotate(-6deg) translateY(10px)}
+.kid.sad .br .l{transform:rotate(-18deg)}
+.kid.sad .br .r{transform:rotate(18deg)}
+.kid.sad .pu{transform:translate(0,6px)}
+.kid.shrug .mf{opacity:1}
+.kid.shrug .aF{transform:rotate(-40deg)}
+.kid.shrug .aB{transform:rotate(40deg)}
+.kid.shrug .hd{transform:rotate(-8deg)}
+.kid.shrug .br path{transform:translateY(-7px)}
+.kid.me .aF{transform:rotate(118deg)}
+.kid.me .hd{transform:translateY(-6px) rotate(4deg)}
+.kid.me .br path{transform:translateY(-5px)}
+.kid.point .aF{transform:rotate(-82deg)}
+.kid.lean .hd{transform:translateX(13px) rotate(5deg)}
+.kid.gs .all{animation:kshift 1.7s ease-in-out 1}
+.kid.gw .aF{animation:kwv2 1.4s ease-in-out 1}
+.kid svg{transition:filter .5s}
+.kid svg{transform:scaleX(var(--fx,1))}
+.kid.m svg{transform:scaleX(calc(-1 * var(--fx,1)))}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+@keyframes kbreathe{50%{transform:translateY(-3px) scaleY(1.012)}}
+@keyframes kblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes kjaw{from{transform:scaleY(.2)}to{transform:scaleY(.95)}}
+@keyframes kexplain{0%,100%{transform:rotate(-32deg)}50%{transform:rotate(-58deg)}}
+@keyframes kshake{0%{transform:translate(-4px,0) rotate(-1.2deg)}50%{transform:translate(4px,-3px) rotate(1.2deg)}100%{transform:translate(-2px,1px)}}
+@keyframes kwave{from{transform:rotate(-55deg)}to{transform:rotate(-110deg)}}
+@keyframes kwaveb{from{transform:rotate(35deg)}to{transform:rotate(90deg)}}
+@keyframes knod{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-8deg) translateY(7px)}}
+@keyframes kwv{50%{opacity:.35}}
+@keyframes knod2{0%,100%{transform:rotate(0)}50%{transform:translateY(8px)}}
+@keyframes khop{50%{transform:translateY(-16px)}}
+@keyframes kwowj{40%{transform:translateY(-18px)}}
+@keyframes kshift{30%{transform:translateX(-8px) rotate(-1.2deg)}70%{transform:translateX(6px) rotate(.8deg)}}
+@keyframes kwv2{20%,60%{transform:rotate(-120deg)}40%,80%{transform:rotate(-96deg)}}
+@keyframes knw{from{transform:rotate(-6deg) translate(-2px,1px)}to{transform:rotate(6deg) translate(2px,-1px)}}
+@keyframes kpulse{50%{box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 14px rgba(127,211,218,.12)}}
+@media (prefers-reduced-motion:reduce){.kid,.kid *{animation:none!important;transition:none!important}}
+
+
+/* S0 welcome */
+#s0 .copy{position:absolute;left:150px;top:250px;width:1060px}
+#s0 .row{margin-top:58px}
+/* S1 habits make or break */
+#s1 .copy{position:absolute;left:150px;top:210px;width:1500px}
+.mb{position:absolute;top:520px;width:640px;border-radius:34px;padding:34px 40px;background:rgba(6,26,44,.72);border:2px solid var(--line)}
+.mb h3{margin:0 0 20px;font:900 34px var(--head);letter-spacing:.16em;display:flex;align-items:center;gap:16px}
+.mb h3 svg{width:40px;height:40px;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.mb.brk{left:150px;border-color:rgba(255,107,91,.55)}.mb.brk h3{color:var(--coral)}.mb.brk svg{stroke:var(--coral)}
+.mb.mk{left:830px;border-color:rgba(24,160,174,.7)}.mb.mk h3{color:var(--teal)}.mb.mk svg{stroke:var(--teal)}
+.mb ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.mb li{font:600 31px/1.25 var(--body);display:flex;gap:16px;align-items:center;padding:14px 20px;border-radius:18px;background:rgba(234,244,246,.06);cursor:pointer;transition:transform .3s var(--spring),background .3s}
+.mb li:active{transform:scale(.97)}
+.mb li b{font:900 26px var(--head);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.mb.brk li b{background:rgba(255,107,91,.2);color:var(--coral)}.mb.mk li b{background:rgba(24,160,174,.22);color:var(--teal)}
+/* S2 map */
+#s2 .copy{position:absolute;left:150px;top:190px;width:1600px}
+.wins{position:absolute;left:150px;right:150px;top:460px;display:grid;grid-template-columns:1.1fr 1.1fr .8fr;gap:30px}
+.win{border-radius:34px;padding:30px 34px 34px;background:rgba(6,26,44,.74);border:2px solid var(--line);position:relative;overflow:hidden}
+.win:before{content:"";position:absolute;left:0;top:0;right:0;height:8px;background:var(--wc)}
+.win .k{font:900 20px var(--head);letter-spacing:.3em;color:var(--wc)}
+.win h3{margin:8px 0 4px;font:900 44px var(--head);white-space:nowrap;text-transform:uppercase}
+.win .sub{font:500 24px var(--body);color:var(--mist);margin-bottom:22px}
+.hab{display:flex;align-items:center;gap:18px;width:100%;text-align:left;padding:14px 16px;border-radius:18px;background:rgba(234,244,246,.06);margin-top:12px;font:700 28px/1.15 var(--body);transition:transform .3s var(--spring),background .3s}
+.hab:hover{background:rgba(234,244,246,.13)}.hab:active{transform:scale(.97)}
+.hab b{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:900 26px var(--head);background:var(--wc);color:var(--navy0)}
+.hab small{display:block;font:800 16px var(--head);letter-spacing:.2em;color:var(--mist);margin-top:4px}
+.e1note{position:absolute;left:150px;top:960px;font:600 26px var(--body);color:var(--mist)}
+.e1note b{color:var(--sand)}
+/* S3 how */
+#s3 .copy{position:absolute;left:150px;top:210px;width:1500px}
+.how{position:absolute;left:150px;top:470px;display:flex;gap:34px}
+.hw{width:400px;height:400px;border-radius:38px;padding:40px;background:rgba(6,26,44,.74);border:2px solid var(--line);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.hw>*{flex:none}
+.hw .ico{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;background:var(--hc)}
+.hw .ico svg{width:54px;height:54px;fill:none;stroke:var(--navy0);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hw h3{margin:34px 0 12px;font:900 52px var(--head);letter-spacing:.04em}
+.hw p{margin:0;font:500 31px/1.35 var(--body);color:var(--mist)}
+.hw .n{position:absolute;right:30px;top:12px;font:900 150px var(--head);color:rgba(234,244,246,.06)}
+#s3 .cta{position:absolute;left:150px;top:930px}
+
+/* ---------- S4 episode menu ---------- */
+#s4{background:var(--navy0)}
+#bd{position:absolute;inset:0}
+#bd img,#bd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s}
+#bd video{opacity:0}#bd video.ready{opacity:1}
+#bd .sh1{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,17,29,.96) 0%,rgba(3,17,29,.82) 34%,rgba(3,17,29,.2) 68%,rgba(3,17,29,.05) 100%)}
+#bd .sh2{position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,17,29,1) 0%,rgba(3,17,29,.85) 30%,rgba(3,17,29,0) 55%),linear-gradient(180deg,rgba(3,17,29,.7) 0%,rgba(3,17,29,0) 20%)}
+#info{position:absolute;left:150px;top:160px;width:1200px}
+#info .eyebrow{display:flex;gap:18px;align-items:center}
+#info .tag{font:800 16px var(--head);letter-spacing:.22em;color:var(--navy0);background:var(--sand);padding:8px 14px;border-radius:8px}
+#info .tag.nx{background:var(--teal);color:#fff}
+#etitle{font:900 104px/.95 var(--head);text-transform:uppercase;margin:16px 0 0;max-width:1150px}
+#edesc{font:500 30px/1.4 var(--body);color:var(--ice);margin:22px 0 0;max-width:1120px;min-height:84px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#info .row{margin-top:34px}
+.fadeswap{animation:fsw .55s var(--ease)}
+@keyframes fsw{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+#cards{position:absolute;left:150px;right:150px;top:700px;height:330px;display:flex;gap:22px;align-items:flex-end}
+.card{position:relative;flex:1;height:290px;border-radius:24px;overflow:hidden;background:var(--navy2);border:3px solid rgba(234,244,246,.12);transform-origin:50% 100%;transition:transform .45s var(--spring),border-color .3s,box-shadow .3s,filter .3s;filter:saturate(.75) brightness(.8)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,17,29,.95) 0%,rgba(3,17,29,.3) 50%,rgba(3,17,29,0) 70%)}
+.card .ep{position:absolute;left:16px;top:14px;z-index:2;font:900 20px var(--head);letter-spacing:.12em;background:rgba(3,17,29,.7);padding:6px 11px;border-radius:9px}
+.card .nm{position:absolute;left:16px;right:14px;bottom:24px;z-index:2;font:800 21px/1.15 var(--head);text-align:left;text-transform:uppercase}
+.card .nm small{display:block;font:800 13px var(--head);letter-spacing:.2em;color:var(--sand);margin-bottom:5px}
+.card .pr{position:absolute;left:0;bottom:0;height:6px;z-index:3;background:var(--coral);width:0}
+.card .bd{position:absolute;right:12px;top:14px;z-index:2;font:800 12px var(--head);letter-spacing:.16em;padding:6px 9px;border-radius:7px;background:var(--teal);color:#fff;display:none}
+.card.next .bd{display:block}
+.card.sel{transform:scale(1.13) translateY(-8px);border-color:var(--coral);box-shadow:0 22px 60px rgba(0,0,0,.6),0 0 0 6px rgba(255,107,91,.25);filter:none;z-index:5}
+.card:not(.sel):hover{filter:none}
+#menuHint{position:absolute;right:150px;top:650px;font:700 18px var(--head);letter-spacing:.2em;color:var(--mist)}
+
+/* ---------- player ---------- */
+#player{position:fixed;inset:0;z-index:100;background:#000;visibility:hidden;opacity:0;transform:scale(.96);transition:opacity .45s var(--ease),transform .55s var(--ease),visibility 0s .55s}
+#player.open{visibility:visible;opacity:1;transform:none;transition:opacity .45s var(--ease),transform .55s var(--ease),visibility 0s}
+#player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--navy0)}
+#loading{position:fixed;inset:0;z-index:99;display:none;place-items:center;background:var(--navy0)}
+#loading.on{display:grid}
+#loading div{width:70px;height:70px;border-radius:50%;border:6px solid rgba(234,244,246,.15);border-top-color:var(--coral);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#toast{position:fixed;left:50%;bottom:60px;transform:translate(-50%,30px);z-index:200;padding:16px 26px;border-radius:16px;background:rgba(6,26,44,.95);border:1.5px solid var(--line);font:600 20px var(--body);opacity:0;transition:.35s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.blob,.plus{animation:none}}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+  <div class="amb" id="amb">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- top bar -->
+  <div id="top">
+    <div class="logo" id="logo" title="Back to the start"><i></i><i></i>&nbsp;HABITS<em>+</em><small>SEASON 1</small></div>
+    <div id="crumb"><span id="crumbA">WELCOME</span><span>·</span><b id="crumbB">1 / 4</b></div>
+    <span class="sp"></span>
+    <button class="tb pill" id="toMenu" title="All episodes (E)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>EPISODES</button>
+    <button class="tb" id="toIntro" title="Season intro" style="display:none"><svg viewBox="0 0 24 24"><path d="M5 4v16l14-8z"/></svg></button>
+    <button class="tb" id="fsBtn" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+
+  <!-- S0 · welcome -->
+  <section class="scr" id="s0" data-crumb="WELCOME">
+    <div class="copy">
+      <div class="rule in" style="--d:.15"></div>
+      <div class="eyebrow in" style="--d:.25">The 7 Habits of Highly Effective Teens</div>
+      <h1 class="h1 in" style="--d:.4">Get in<br><span class="c">the habit</span></h1>
+      <p class="serif in" style="--d:.65">Eight episodes. Seven habits. One season.</p>
+      <div class="row in" style="--d:.9">
+        <button class="btn go" data-go="1"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>LET'S GO</button>
+        <button class="btn ghost" data-go="4">SKIP TO EPISODES</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S1 · what is a habit -->
+  <section class="scr" id="s1" data-crumb="WHAT'S A HABIT?">
+    <div class="copy">
+      <div class="eyebrow in" style="--d:.1">What's a habit?</div>
+      <h2 class="h2 in" style="--d:.25">Habits <span class="t">make</span> you<br>or <span class="c">break</span> you.</h2>
+      <p class="lead in" style="--d:.45;max-width:1000px">The stuff you do on autopilot, every single day.</p>
+    </div>
+    <div class="mb brk in" style="--d:.65">
+      <h3><svg viewBox="0 0 24 24"><path d="M3 6l7 7 4-4 7 8"/><path d="M15 17h6v-6"/></svg>BREAKS YOU</h3>
+      <ul><li data-say="k:Guilty. Snooze is my best friend."><b>1</b>Hit snooze five times</li><li data-say="k:It was totally Milo's fault."><b>2</b>Blame everyone else</li><li data-say="k:One more video. Okay, ten more."><b>3</b>Scroll until 2am</li></ul>
+    </div>
+    <div class="mb mk in" style="--d:.85">
+      <h3><svg viewBox="0 0 24 24"><path d="M3 18l7-7 4 4 7-8"/><path d="M15 7h6v6"/></svg>MAKES YOU</h3>
+      <ul><li data-say="m:First alarm. Every time."><b>1</b>Up on the first alarm</li><li data-say="m:My choice, my move."><b>2</b>Own your choices</li><li data-say="m:Lights out. Big day tomorrow."><b>3</b>Sleep like it matters</li></ul>
+    </div>
+  </section>
+
+  <!-- S2 · season map -->
+  <section class="scr" id="s2" data-crumb="THE SEASON">
+    <div class="copy">
+      <div class="eyebrow in" style="--d:.1">The season</div>
+      <h2 class="h2 in" style="--d:.25">7 habits. <span class="c">3 big wins.</span></h2>
+      <p class="lead in" style="--d:.45">Tap a habit to jump to its episode.</p>
+    </div>
+    <div class="wins">
+      <div class="win in" style="--d:.55;--wc:var(--teal)">
+        <div class="k">HABITS 1 to 3</div><h3>Win with you</h3><div class="sub">The private victory</div>
+        <button class="hab" data-ep="2"><b>1</b><span>Be Proactive<small>EPISODE 2</small></span></button>
+        <button class="hab" data-ep="3"><b>2</b><span>Begin with the End in Mind<small>EPISODE 3</small></span></button>
+        <button class="hab" data-ep="4"><b>3</b><span>Put First Things First<small>EPISODE 4</small></span></button>
+      </div>
+      <div class="win in" style="--d:.75;--wc:var(--coral)">
+        <div class="k">HABITS 4 to 6</div><h3>Win with others</h3><div class="sub">The public victory</div>
+        <button class="hab" data-ep="5"><b>4</b><span>Think Win-Win<small>EPISODE 5</small></span></button>
+        <button class="hab" data-ep="6"><b>5</b><span>Seek First to Understand<small>EPISODE 6</small></span></button>
+        <button class="hab" data-ep="7"><b>6</b><span>Synergize<small>EPISODE 7</small></span></button>
+      </div>
+      <div class="win in" style="--d:.95;--wc:var(--sand)">
+        <div class="k">HABIT 7</div><h3>Recharge</h3><div class="sub">Keep the other six alive</div>
+        <button class="hab" data-ep="8"><b>7</b><span>Sharpen the Saw<small>EPISODE 8 · FINALE</small></span></button>
+        <div class="k" style="margin-top:34px;color:var(--mist)">START HERE</div>
+        <button class="hab" data-ep="1" style="--wc:var(--ice)"><b>★</b><span>Get in the Habit<small>EPISODE 1 · INTRO</small></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 · how an episode works -->
+  <section class="scr" id="s3" data-crumb="HOW IT WORKS">
+    <div class="copy">
+      <div class="eyebrow in" style="--d:.1">Every episode</div>
+      <h2 class="h2 in" style="--d:.25">Watch it. Play it.<br><span class="t">Live it.</span></h2>
+    </div>
+    <div class="how">
+      <div class="hw in" style="--d:.45;--hc:var(--teal)"><span class="n">1</span><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2.5"/><path d="M10 9v5l4-2.5z"/></svg></div><h3>WATCH</h3><p>Kai and Milo act it out. Then it's your turn.</p></div>
+      <div class="hw in" style="--d:.6;--hc:var(--coral)"><span class="n">2</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></div><h3>PLAY</h3><p>Games and challenges. Somebody's winning.</p></div>
+      <div class="hw in" style="--d:.75;--hc:var(--sand)"><span class="n">3</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20c2-6 6-9 12-10M14 6l3 4-4 3"/><circle cx="5" cy="19" r="1.6"/></svg></div><h3>LIVE IT</h3><p>One baby step to try before next time.</p></div>
+    </div>
+    <div class="cta in" style="--d:.95"><button class="btn go" data-go="4"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>PICK AN EPISODE</button></div>
+  </section>
+
+  <!-- S4 · episodes -->
+  <section class="scr" id="s4" data-crumb="EPISODES">
+    <div id="bd"><img id="bdImg" alt=""><video id="bdVid" muted loop playsinline preload="none"></video><div class="sh1"></div><div class="sh2"></div></div>
+    <div id="info">
+      <div class="eyebrow" id="eeyebrow"></div>
+      <h2 id="etitle"></h2>
+      <p id="edesc"></p>
+      <div class="row">
+        <button class="btn go" id="playBtn"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>PLAY EPISODE</button>
+        <button class="btn ghost" id="introBtn">SEASON INTRO</button>
+      </div>
+    </div>
+    <div id="menuHint">TAP AN EPISODE · CLICKER MOVES · ENTER PLAYS</div>
+    <div id="cards"></div>
+  </section>
+
+  <!-- characters -->
+  <div id="cast">
+    <div class="bub" id="bubK"></div><div class="bub m" id="bubM"></div>
+    <div class="kid k" id="kai" style="--sc:.8;left:1250px;top:520px"><svg viewBox="0 0 300 440"><g class="all">
+    <ellipse cx="150" cy="428" rx="96" ry="11" fill="rgba(0,0,0,.28)"></ellipse>
+    <rect x="112" y="350" width="32" height="66" rx="15" fill="#12304d"></rect><rect x="156" y="350" width="32" height="66" rx="15" fill="#12304d"></rect>
+    <ellipse cx="124" cy="417" rx="25" ry="12" fill="#EAF4F6"></ellipse><ellipse cx="178" cy="417" rx="25" ry="12" fill="#EAF4F6"></ellipse>
+    <rect x="138" y="212" width="24" height="24" fill="#8D5A3B"></rect>
+    <rect x="82" y="226" width="136" height="142" rx="48" fill="#18A0AE"></rect>
+    <path d="M112 320h76v24a14 14 0 0 1-14 14h-48a14 14 0 0 1-14-14z" fill="#0f7f8b" opacity=".45"></path>
+    <path d="M140 236v34M160 236v34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"></path>
+    <g class="aB"><path d="M95 252L88 338" stroke="#0f7f8b" stroke-width="30" stroke-linecap="round"></path><circle cx="88" cy="346" r="16" fill="#8D5A3B"></circle></g>
+    <g class="aF"><path d="M205 252L212 338" stroke="#0f7f8b" stroke-width="30" stroke-linecap="round"></path><circle cx="212" cy="346" r="16" fill="#8D5A3B"></circle></g>
+    <g class="hd">
+      <circle cx="76" cy="156" r="15" fill="#8D5A3B"></circle><circle cx="224" cy="156" r="15" fill="#8D5A3B"></circle>
+      <circle cx="150" cy="150" r="76" fill="#8D5A3B"></circle>
+      <circle class="fl" cx="150" cy="160" r="70" fill="#ff3b2f"></circle>
+      <g fill="#1b1410"><circle cx="92" cy="112" r="30"></circle><circle cx="120" cy="86" r="32"></circle><circle cx="156" cy="78" r="33"></circle><circle cx="190" cy="90" r="31"></circle><circle cx="214" cy="118" r="24"></circle><circle cx="80" cy="138" r="18"></circle><circle cx="222" cy="140" r="14"></circle></g>
+      <g class="eyes"><ellipse cx="125" cy="148" rx="14" ry="15" fill="#fff"></ellipse><ellipse cx="175" cy="148" rx="14" ry="15" fill="#fff"></ellipse>
+        <g class="pu"><circle cx="130" cy="150" r="8" fill="#0A2E4F"></circle><circle cx="180" cy="150" r="8" fill="#0A2E4F"></circle><circle cx="133" cy="147" r="2.6" fill="#fff"></circle><circle cx="183" cy="147" r="2.6" fill="#fff"></circle></g>
+        <rect class="lid" x="109" y="132" width="32" height="32" fill="#8D5A3B"></rect><rect class="lid" x="159" y="132" width="32" height="32" fill="#8D5A3B"></rect></g>
+      <g class="br" stroke="#1b1410" stroke-width="7" stroke-linecap="round"><path class="l" d="M110 120l28-5"></path><path class="r" d="M162 115l28 5"></path></g>
+      <circle cx="106" cy="177" r="11" fill="#FF6B5B" opacity=".22"></circle><circle cx="194" cy="177" r="11" fill="#FF6B5B" opacity=".22"></circle>
+      <path class="ms" d="M132 181q18 16 36 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"></path>
+      <path class="mf" d="M134 193q16-12 32 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"></path>
+      <path class="mg" d="M124 176h52q-3 30-26 30t-26-30z" fill="#4a1712"></path><path class="mg" d="M136 196q14-9 28 0q-14 10-28 0z" fill="#e46a6a"></path><g class="mo"><ellipse cx="150" cy="188" rx="18" ry="14" fill="#4a1712"></ellipse><ellipse cx="150" cy="196" rx="10" ry="5" fill="#e46a6a"></ellipse></g>
+      <g class="wv" stroke="#7fd3da" stroke-width="5" fill="none" stroke-linecap="round"><path d="M244 140q8 16 0 32"></path><path d="M258 130q14 26 0 52"></path></g>
+    </g></g></svg></div>
+    <div class="kid m" id="milo" style="--sc:.8;left:1560px;top:520px"><svg viewBox="0 0 300 440"><g class="all">
+    <ellipse cx="150" cy="428" rx="96" ry="11" fill="rgba(0,0,0,.28)"></ellipse>
+    <rect x="112" y="350" width="32" height="66" rx="15" fill="#12304d"></rect><rect x="156" y="350" width="32" height="66" rx="15" fill="#12304d"></rect>
+    <ellipse cx="124" cy="417" rx="25" ry="12" fill="#EAF4F6"></ellipse><ellipse cx="178" cy="417" rx="25" ry="12" fill="#EAF4F6"></ellipse>
+    <rect x="138" y="212" width="24" height="24" fill="#E2B48C"></rect>
+    <rect x="82" y="226" width="136" height="142" rx="48" fill="#FF6B5B"></rect>
+    <path d="M112 320h76v24a14 14 0 0 1-14 14h-48a14 14 0 0 1-14-14z" fill="#d94f40" opacity=".45"></path>
+    <path d="M140 236v34M160 236v34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"></path>
+    <g class="aB"><path d="M95 252L88 338" stroke="#d94f40" stroke-width="30" stroke-linecap="round"></path><circle cx="88" cy="346" r="16" fill="#E2B48C"></circle></g>
+    <g class="aF"><path d="M205 252L212 338" stroke="#d94f40" stroke-width="30" stroke-linecap="round"></path><circle cx="212" cy="346" r="16" fill="#E2B48C"></circle></g>
+    <g class="hd">
+      <circle cx="76" cy="156" r="15" fill="#E2B48C"></circle><circle cx="224" cy="156" r="15" fill="#E2B48C"></circle>
+      <circle cx="150" cy="150" r="76" fill="#E2B48C"></circle>
+      <circle class="fl" cx="150" cy="160" r="70" fill="#ff3b2f"></circle>
+      <path d="M73 152C66 84 116 60 160 64c46 4 72 34 66 88-12-30-34-46-70-46-20 0-30 10-44 18-14 8-26 14-39 28z" fill="#4a2c1a"></path>
+      <g class="eyes"><ellipse cx="125" cy="148" rx="14" ry="15" fill="#fff"></ellipse><ellipse cx="175" cy="148" rx="14" ry="15" fill="#fff"></ellipse>
+        <g class="pu"><circle cx="130" cy="150" r="8" fill="#0A2E4F"></circle><circle cx="180" cy="150" r="8" fill="#0A2E4F"></circle><circle cx="133" cy="147" r="2.6" fill="#fff"></circle><circle cx="183" cy="147" r="2.6" fill="#fff"></circle></g>
+        <rect class="lid" x="109" y="132" width="32" height="32" fill="#E2B48C"></rect><rect class="lid" x="159" y="132" width="32" height="32" fill="#E2B48C"></rect></g>
+      <g class="br" stroke="#4a2c1a" stroke-width="7" stroke-linecap="round"><path class="l" d="M110 120l28-5"></path><path class="r" d="M162 115l28 5"></path></g>
+      <circle cx="106" cy="177" r="11" fill="#FF6B5B" opacity=".22"></circle><circle cx="194" cy="177" r="11" fill="#FF6B5B" opacity=".22"></circle>
+      <path class="ms" d="M132 181q18 16 36 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"></path>
+      <path class="mf" d="M134 193q16-12 32 0" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"></path>
+      <path class="mg" d="M124 176h52q-3 30-26 30t-26-30z" fill="#4a1712"></path><path class="mg" d="M136 196q14-9 28 0q-14 10-28 0z" fill="#e46a6a"></path><g class="mo"><ellipse cx="150" cy="188" rx="18" ry="14" fill="#4a1712"></ellipse><ellipse cx="150" cy="196" rx="10" ry="5" fill="#e46a6a"></ellipse></g>
+      <g class="wv" stroke="#7fd3da" stroke-width="5" fill="none" stroke-linecap="round"><path d="M244 140q8 16 0 32"></path><path d="M258 130q14 26 0 52"></path></g>
+    </g></g></svg></div>
+  </div>
+
+  <button class="edge" id="edL" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="edge" id="edR" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="bar"><i></i></div>
+</div></div>
+
+<div id="loading"><div></div></div>
+<div id="player"><iframe id="frame" title="Episode" allow="autoplay"></iframe></div>
+<div id="toast"></div>
+
+<script>
+(function () {
+"use strict";
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+/* ---------- the season (one place to change episode files, art and blurbs) ---------- */
+var EPS = [
+  { n: 1, habit: "Intro", title: "Get in the Habit", file: "../e1-get-in-the-habit.html", vid: "../media/5dadb05822cc.mp4",
+    desc: "Habits run on autopilot, and they make you or break you. Meet the 7 Habits, their flip side, and the bank account nobody told you about." },
+  { n: 2, habit: "Habit 1", title: "Be Proactive", file: "../s1-e2-be-proactive/", vid: "../s1-e2-be-proactive/a/home.mp4",
+    desc: "Life is going to shake you up. Proactive people don't explode. They push pause and choose their next move." },
+  { n: 3, habit: "Habit 2", title: "Begin with the End in Mind", file: "../s1-e3-begin-with-the-end-in-mind/", vid: "../s1-e3-begin-with-the-end-in-mind/a/home.mp4",
+    desc: "Start at the finish line. The class picks Kai's goal, then rewinds from the end back to today to build the plan." },
+  { n: 4, habit: "Habit 3", title: "Put First Things First", file: "../s1-e4-put-first-things-first/", vid: "../s1-e4-put-first-things-first/a/home.mp4",
+    desc: "Too much to do, not enough time. Four characters, one jar of rocks, and the power to say no." },
+  { n: 5, habit: "Habit 4", title: "Think Win-Win", file: "../e5-think-win-win.html", vid: "../media/aa4878b9c44b.mp4",
+    desc: "The Public Victory begins. A tower of cards, a trap nobody sees coming, and a buffet with room for everyone." },
+  { n: 6, habit: "Habit 5", title: "Seek First to Understand", file: "../e6-seek-first-to-understand.html", vid: "../media/238064cbc4ef.mp4",
+    desc: "You have two ears and one mouth. Find out why, and which of the five bad listeners you secretly are." },
+  { n: 7, habit: "Habit 6", title: "Synergize", file: "../e7-synergize.html", vid: "../media/724d5cc45d64.mp4",
+    desc: "Not your way. Not my way. A better way. The whole room becomes one team, and finds out what that's worth." },
+  { n: 8, habit: "Habit 7 · Finale", title: "Sharpen the Saw", file: "../s1-e8-sharpen-the-saw/", vid: "../s1-e8-sharpen-the-saw/a/home.mp4",
+    desc: "The season finale. Body, brain, heart and soul, and the habit that keeps the other six alive." }
+];
+var INTRO = 4;          /* screens 0..3 are the intro, 4 is the episode menu */
+var KEY = "hp-season1";
+
+/* ---------- saved progress (this device) ---------- */
+var store = { last: 0, prog: {} };
+try { var raw = JSON.parse(localStorage.getItem(KEY) || "null"); if (raw && typeof raw === "object") { store.last = raw.last || 0; store.prog = raw.prog || {}; } } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+function upNext() {
+  var l = store.last; if (!l) return 1;
+  var p = store.prog[l]; if (p && p.n && (p.cur + 1) / p.n >= 0.8 && l < 8) return l + 1;
+  return l;
+}
+
+/* ---------- fit the 1920x1080 stage to the screen ---------- */
+var stage = $("#stage");
+function fit() {
+  var w = innerWidth, h = innerHeight, s = Math.min(w / 1920, h / 1080);
+  stage.style.transform = "translate(" + ((w - 1920 * s) / 2) + "px," + ((h - 1080 * s) / 2) + "px) scale(" + s + ")";
+}
+addEventListener("resize", fit); fit();
+
+/* floating plus signs */
+(function () { var a = $("#amb"); for (var i = 0; i < 14; i++) { var p = document.createElement("span"); p.className = "plus"; p.textContent = "+";
+  p.style.left = (Math.random() * 1860) + "px"; p.style.top = (60 + Math.random() * 960) + "px";
+  p.style.setProperty("--sz", (18 + Math.random() * 34) + "px"); p.style.setProperty("--t", (10 + Math.random() * 12) + "s"); p.style.setProperty("--dl", (-Math.random() * 10) + "s"); a.appendChild(p); } })();
+
+/* ---------- Kai and Milo ---------- */
+var kai = $("#kai"), milo = $("#milo"), bubK = $("#bubK"), bubM = $("#bubM");
+var MOODS = ["talk","yell","huff","listen","nod","happy","think","wow","bored","dream","sad","shrug","me","point","lean"];
+var timers = [];
+function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+function clearLater() { timers.forEach(clearTimeout); timers = []; }
+function mood(el, m) { MOODS.forEach(function (x) { el.classList.remove(x); }); if (m) m.split(" ").forEach(function (x) { el.classList.add(x); }); }
+function place(el, x, y, sc) { el.style.left = x + "px"; el.style.top = y + "px"; if (sc) el.style.setProperty("--sc", sc); }
+function bubbleFor(who) { return who === "k" ? bubK : bubM; }
+function kidOf(who) { return who === "k" ? kai : milo; }
+function say(who, text, ms, after) {
+  var el = kidOf(who), b = bubbleFor(who), other = who === "k" ? "m" : "k";
+  bubbleFor(other).classList.remove("show");
+  var sc = parseFloat(getComputedStyle(el).getPropertyValue("--sc")) || .8;
+  var x = parseFloat(el.style.left), y = parseFloat(el.style.top);
+  b.textContent = text;
+  var bw = Math.min(b.scrollWidth || 300, 1000);
+  var left = Math.max(40, Math.min(1880 - bw, x + 150 * sc - bw / 2));
+  b.style.left = left + "px"; b.style.top = (y + 30 * sc - 110) + "px";
+  b.style.setProperty("--tx", Math.max(30, Math.min(bw - 60, x + 150 * sc - left - 16)) + "px");
+  b.classList.add("show"); mood(el, "talk"); mood(kidOf(other), "listen");
+  later(function () { b.classList.remove("show"); mood(el, after || ""); mood(kidOf(other), ""); }, ms || 2200);
+}
+function quiet() { clearLater(); bubK.classList.remove("show"); bubM.classList.remove("show"); mood(kai, ""); mood(milo, ""); }
+var POKES = { k: ["Hey!", "That tickles.", "I'm proactive. Mostly.", "Pick an episode!"], m: ["Hi there!", "Listen first, talk second.", "Win-win, always.", "Let's go!"] };
+[kai, milo].forEach(function (el) {
+  el.addEventListener("click", function (e) { e.stopPropagation(); var w = el === kai ? "k" : "m"; var a = POKES[w];
+    clearLater(); say(w, a[Math.floor(Math.random() * a.length)], 1800, "happy"); later(function () { mood(el, ""); }, 2600); });
+});
+
+/* what each screen does with the characters */
+var CAST = {
+  0: function () { place(kai, 1270, 470, .95); place(milo, 1570, 470, .95); kai.classList.remove("gone"); milo.classList.remove("gone");
+       later(function () { say("k", "Hey! I'm Kai.", 2000); }, 1100);
+       later(function () { say("m", "And I'm Milo. We act it all out.", 2600, "happy"); }, 3300);
+       later(function () { mood(milo, ""); }, 6600); },
+  1: function () { place(kai, 1500, 560, .62); place(milo, 1700, 560, .62); kai.classList.remove("gone"); milo.classList.remove("gone");
+       later(function () { mood(kai, "bored"); mood(milo, "happy"); }, 900);
+       later(function () { say("k", "Wait. Snooze counts?", 2200, "shrug"); }, 2200);
+       later(function () { say("m", "Tap one. We'll own up.", 2400); }, 4700); },
+  2: function () { place(kai, 1330, 222, .5); place(milo, 1500, 222, .5); kai.classList.remove("gone"); milo.classList.remove("gone");
+       later(function () { say("m", "Me first, then we.", 2200, "point"); }, 1300); },
+  3: function () { place(kai, 1590, 520, .9); place(milo, 1590, 520, .9); kai.classList.remove("gone"); milo.classList.remove("gone");
+       place(kai, 1440, 560, .85); place(milo, 1680, 560, .85);
+       later(function () { say("k", "I'm winning the games.", 2100); }, 1300);
+       later(function () { say("m", "Not if we synergize.", 2300, "happy"); }, 3600);
+       later(function () { mood(kai, "wow"); }, 3700); later(function () { mood(kai, ""); mood(milo, ""); }, 6400); },
+  4: function () { kai.classList.add("gone"); milo.classList.add("gone"); }
+};
+$$("[data-say]").forEach(function (li) { li.addEventListener("click", function (e) { e.stopPropagation(); var p = li.dataset.say.split(":"); clearLater(); say(p[0], p.slice(1).join(":"), 2300, p[0] === "k" ? "shrug" : "happy"); }); });
+
+/* ---------- screens ---------- */
+var cur = -1, busy = false;
+var scrs = $$(".scr");
+function show(n, opts) {
+  opts = opts || {};
+  n = Math.max(0, Math.min(INTRO, n));
+  if (n === cur) { if (n === INTRO && opts.ep) sel(opts.ep); return; }
+  var prev = cur >= 0 ? scrs[cur] : null; cur = n;
+  quiet();
+  if (prev) { prev.classList.add("out"); setTimeout(function () { prev.classList.remove("on", "out"); }, 380); }
+  var el = scrs[n];
+  setTimeout(function () { el.classList.add("on"); }, prev ? 220 : 0);
+  document.body.classList.toggle("on-menu", n === INTRO);
+  $("#crumbA").textContent = el.dataset.crumb;
+  $("#crumbB").textContent = n < INTRO ? (n + 1) + " / " + INTRO : "SEASON 1";
+  $("#bar i").style.width = (n < INTRO ? ((n + 1) / INTRO) * 100 : 100) + "%";
+  $("#toMenu").style.display = n === INTRO ? "none" : "";
+  $("#toIntro").style.display = n === INTRO ? "" : "none";
+  CAST[n] && CAST[n]();
+  if (n === INTRO) { menuIn(opts.ep); } else { stopVid(); }
+  if (!opts.noHash) setHash(n === INTRO ? "episodes" : (n === 0 ? "" : "intro" + (n + 1)));
+}
+function next() { if (cur < INTRO) show(cur + 1); else sel(selN < 8 ? selN + 1 : 8); }
+function prev() { if (cur < INTRO) show(cur - 1); else if (selN > 1) sel(selN - 1); }
+
+$$("[data-go]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); show(+b.dataset.go); }); });
+$$("[data-ep]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); show(INTRO, { ep: +b.dataset.ep }); }); });
+$("#edL").addEventListener("click", prev); $("#edR").addEventListener("click", next);
+$("#toMenu").addEventListener("click", function () { show(INTRO); });
+$("#toIntro").addEventListener("click", function () { show(0); });
+$("#introBtn").addEventListener("click", function () { show(0); });
+$("#logo").addEventListener("click", function () { show(0); });
+
+/* ---------- episode menu ---------- */
+var selN = 1, cardsEl = $("#cards");
+EPS.forEach(function (ep) {
+  var c = document.createElement("button"); c.className = "card"; c.dataset.n = ep.n;
+  c.innerHTML = '<img src="a/e' + ep.n + '.webp" alt=""><span class="ep">E' + ep.n + '</span><span class="bd">UP NEXT</span>' +
+    '<span class="nm"><small>' + ep.habit.split(" · ")[0].toUpperCase() + '</small>' + ep.title + '</span><i class="pr"></i>';
+  c.addEventListener("click", function () { if (selN === ep.n && cur === INTRO) play(ep.n); else sel(ep.n); });
+  cardsEl.appendChild(c);
+});
+function badge(n) { return (store.last && n === store.last && n === upNext()) ? "LAST TIME" : "UP NEXT"; }
+function paintCards() {
+  var nx = upNext();
+  $$(".card").forEach(function (c) { var n = +c.dataset.n, p = store.prog[n];
+    c.classList.toggle("sel", n === selN); c.classList.toggle("next", n === nx);
+    $(".bd", c).textContent = badge(n);
+    $(".pr", c).style.width = p && p.n ? Math.round(((p.cur + 1) / p.n) * 100) + "%" : "0"; });
+}
+var vidT;
+function stopVid() { var v = $("#bdVid"); clearTimeout(vidT); try { v.pause(); } catch (e) {} v.classList.remove("ready"); }
+function sel(n) {
+  selN = n; var ep = EPS[n - 1];
+  paintCards();
+  var nx = upNext();
+  $("#eeyebrow").innerHTML = "S1:E" + n + " · " + ep.habit.toUpperCase() + (n === nx ? ' <span class="tag nx">' + badge(n) + '</span>' : "");
+  var t = $("#etitle"); t.textContent = ep.title; t.style.fontSize = ep.title.length > 20 ? "86px" : "104px";
+  $("#edesc").textContent = ep.desc;
+  ["#eeyebrow", "#etitle", "#edesc"].forEach(function (s) { var e = $(s); e.classList.remove("fadeswap"); void e.offsetWidth; e.classList.add("fadeswap"); });
+  $("#bdImg").src = "a/bg" + n + ".webp";
+  var v = $("#bdVid"); stopVid();
+  vidT = setTimeout(function () { if (cur !== INTRO || selN !== n) return; v.src = ep.vid; v.oncanplay = function () { v.classList.add("ready"); }; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }, 650);
+  if (cur === INTRO) setHash("e" + n, true);
+}
+function menuIn(ep) { sel(ep || selN || upNext()); }
+$("#playBtn").addEventListener("click", function () { play(selN); });
+
+/* ---------- player: every episode plays inside this page ---------- */
+var player = $("#player"), frame = $("#frame"), loading = $("#loading"), playing = 0, pollT;
+function play(n) {
+  var ep = EPS[n - 1]; if (!ep) return;
+  playing = n; selN = n; store.last = n; save();
+  stopVid(); quiet();
+  loading.classList.add("on");
+  frame.onload = function () { if (playing !== n) return; loading.classList.remove("on"); player.classList.add("open"); hook(); try { frame.contentWindow.focus(); } catch (e) {} };
+  frame.src = ep.file;
+  setHash("play-e" + n);
+  clearInterval(pollT); pollT = setInterval(track, 2000);
+}
+function closePlayer() {
+  if (!playing) return;
+  track(); clearInterval(pollT);
+  var n = playing; playing = 0;
+  player.classList.remove("open");
+  setTimeout(function () { if (!playing) frame.src = "about:blank"; }, 600);
+  if (cur !== INTRO) show(INTRO, { ep: n }); else { sel(n); }
+  setHash("e" + n);
+  focus();
+}
+function track() {
+  if (!playing) return;
+  try { var w = frame.contentWindow, d = frame.contentDocument; if (!w || !w.HP) return;
+    var c = typeof w.HP.cur === "number" ? w.HP.cur : -1; var total = d.querySelectorAll("section.slide").length;
+    if (c >= 0 && total) { var o = store.prog[playing] || { cur: 0, n: total }; o.n = total; o.cur = Math.max(o.cur || 0, c); store.prog[playing] = o; save(); } } catch (e) {}
+}
+/* add an "All episodes" button to the episode's own top bar, and route its full screen to this page */
+var GRID = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>';
+function hook() {
+  var w, d; try { w = frame.contentWindow; d = frame.contentDocument; if (!d || !d.body) return; } catch (e) { return; }
+  var st = d.createElement("style");
+  st.textContent = "#hpsEp svg rect{fill:none}" +
+    "#hpsBack{position:fixed;left:40px;top:36px;z-index:2147483000;height:58px;padding:0 26px;border-radius:29px;display:flex;align-items:center;gap:12px;" +
+    "background:rgba(18,64,106,.85);border:1.5px solid rgba(234,244,246,.25);color:#EAF4F6;font:800 17px Mont,system-ui,sans-serif;letter-spacing:.18em;cursor:pointer}" +
+    "#hpsBack svg{width:26px;height:26px;fill:none;stroke:#EAF4F6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}" +
+    "body.hps-started #hpsBack{display:none}";
+  d.head.appendChild(st);
+  var nav = d.querySelector(".navbtns");
+  if (nav && !d.getElementById("hpsEp")) {
+    var b = d.createElement("button"); b.className = "nb"; b.id = "hpsEp"; b.title = "All episodes (E)"; b.setAttribute("aria-label", "All episodes"); b.innerHTML = GRID;
+    b.addEventListener("click", function (e) { e.stopPropagation(); e.preventDefault(); closePlayer(); }, true);
+    nav.insertBefore(b, nav.firstChild);
+  }
+  var back = d.createElement("button"); back.id = "hpsBack"; back.innerHTML = GRID + "ALL EPISODES";
+  back.addEventListener("click", function (e) { e.stopPropagation(); e.preventDefault(); closePlayer(); }, true);
+  back.addEventListener("pointerdown", function (e) { e.stopPropagation(); }, true);
+  d.body.appendChild(back);
+  var go = d.getElementById("goBtn"), sb = d.getElementById("standby");
+  var started = function () { d.body.classList.add("hps-started"); goFS(); };
+  if (go) go.addEventListener("click", started, true);
+  if (sb) sb.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#hpsBack")) return; started(); }, true);
+  try { w.toggleFS = toggleFS; } catch (e) {}
+  w.addEventListener("keydown", function (e) {
+    if ((e.key === "e" || e.key === "E") && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA/.test((e.target && e.target.tagName) || "") && !(e.target && e.target.isContentEditable)) { e.preventDefault(); e.stopPropagation(); closePlayer(); }
+  }, true);
+}
+
+/* ---------- full screen (the whole page, so the episode menu comes along) ---------- */
+function goFS() { try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {} }
+function toggleFS() { try { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); else goFS(); } catch (e) {} }
+$("#fsBtn").addEventListener("click", toggleFS);
+
+/* ---------- keys and clicker ---------- */
+addEventListener("keydown", function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var k = e.key;
+  if (playing) {
+    /* focus wandered out of the episode: send the key back in */
+    try { frame.contentWindow.focus(); var ev = new KeyboardEvent("keydown", { key: k, code: e.code, bubbles: true, cancelable: true }); frame.contentDocument.dispatchEvent(ev); } catch (err) {}
+    e.preventDefault(); return;
+  }
+  if (["ArrowRight", "PageDown", "ArrowDown", " "].indexOf(k) > -1) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "PageUp", "ArrowUp", "Backspace"].indexOf(k) > -1) { e.preventDefault(); prev(); }
+  else if (k === "Enter") { e.preventDefault(); if (cur === INTRO) play(selN); else next(); }
+  else if (k === "e" || k === "E") show(INTRO);
+  else if (k === "Home") show(0);
+  else if (k === "f" || k === "F") toggleFS();
+  else if (/^[1-8]$/.test(k)) show(INTRO, { ep: +k });
+});
+/* swipe on the intro */
+var sw = null;
+stage.addEventListener("pointerdown", function (e) { sw = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+addEventListener("pointerup", function (e) { if (!sw) return; var dx = e.clientX - sw.x, dy = e.clientY - sw.y, dt = Date.now() - sw.t; sw = null;
+  if (dt < 800 && Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 1.4) { dx < 0 ? next() : prev(); } });
+
+/* ---------- links: #episodes, #e3 (pick), #play-e3 (play) ---------- */
+var hashLock = false;
+function setHash(h, replace) { hashLock = true; var u = location.pathname + location.search + (h ? "#" + h : "");
+  try { if (replace) history.replaceState(null, "", u); else if (location.hash.slice(1) !== h) history.pushState(null, "", u); } catch (e) {} setTimeout(function () { hashLock = false; }, 0); }
+function route() {
+  var h = location.hash.slice(1), m;
+  if ((m = /^play-e([1-8])$/.exec(h))) { if (playing !== +m[1]) { show(INTRO, { ep: +m[1], noHash: true }); play(+m[1]); } return; }
+  if (playing) { closePlayer(); }
+  if ((m = /^e([1-8])$/.exec(h))) return show(INTRO, { ep: +m[1], noHash: true });
+  if (h === "episodes") return show(INTRO, { noHash: true });
+  if ((m = /^intro([1-4])$/.exec(h))) return show(+m[1] - 1, { noHash: true });
+  show(0, { noHash: true });
+}
+addEventListener("popstate", function () { if (!hashLock) route(); });
+selN = upNext();
+route();
+})();
+</script>
+</body>
+</html>
